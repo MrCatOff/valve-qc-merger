@@ -1,3 +1,213 @@
 {
-  "_comment": "Per-weapon grip tuning, keyed by weapon folder basename. grip_offset: palm-frame axes per side (X fingers-forward, Y toward thumb, Z palm normal), units. Calibrated against authored CSO models in examples/ (palm-to-weapon standoff 0.66-1.25). CLI --grip-offset overrides this."
+  "_comment": "Per-weapon grip tuning, keyed by weapon folder basename. grip_offset: palm-frame axes per side (X fingers-forward, Y toward thumb, Z palm normal), units. Calibrated against authored CSO models in examples/ (palm-to-weapon standoff 0.66-1.25). CLI --grip-offset overrides this.",
+  "v_ak47": {
+    "weapon_offset": [
+      0.2,
+      -0.8,
+      0.0
+    ]
+  },
+  "v_aug": {
+    "weapon_offset": [
+      0.2,
+      -0.8,
+      0.0
+    ]
+  },
+  "v_awp": {
+    "weapon_offset": [
+      0.2,
+      -0.8,
+      0.0
+    ]
+  },
+  "v_c4": {
+    "weapon_offset": [
+      0.2,
+      -0.8,
+      0.0
+    ]
+  },
+  "v_deagle": {
+    "weapon_offset": [
+      0.2,
+      -0.8,
+      0.0
+    ]
+  },
+  "v_elite": {
+    "weapon_offset": [
+      0.0,
+      -0.6,
+      0.0
+    ]
+  },
+  "v_famas": {
+    "weapon_offset": [
+      0.2,
+      -0.8,
+      0.0
+    ]
+  },
+  "v_fiveseven": {
+    "weapon_offset": [
+      0.2,
+      -0.8,
+      0.0
+    ],
+    "grip_offset": {
+      "left": [
+        0.2,
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "v_flashbang": {
+    "weapon_offset": [
+      0.2,
+      -0.8,
+      0.0
+    ]
+  },
+  "v_g3sg1": {
+    "weapon_offset": [
+      0.2,
+      -0.8,
+      0.0
+    ]
+  },
+  "v_galil": {
+    "weapon_offset": [
+      0.2,
+      -0.8,
+      0.0
+    ]
+  },
+  "v_glock18": {
+    "weapon_offset": [
+      0.2,
+      -0.8,
+      0.0
+    ]
+  },
+  "v_hegrenade": {
+    "weapon_offset": [
+      0.2,
+      -0.8,
+      0.0
+    ]
+  },
+  "v_knife": {
+    "weapon_offset": [
+      0.2,
+      -0.8,
+      0.0
+    ]
+  },
+  "v_m249": {
+    "weapon_offset": [
+      0.2,
+      -0.8,
+      0.0
+    ]
+  },
+  "v_m3": {
+    "weapon_offset": [
+      0.2,
+      -0.8,
+      0.0
+    ]
+  },
+  "v_m4a1": {
+    "weapon_offset": [
+      0.2,
+      -0.8,
+      0.0
+    ]
+  },
+  "v_mac10": {
+    "weapon_offset": [
+      0.2,
+      -0.8,
+      0.0
+    ]
+  },
+  "v_mp5": {
+    "weapon_offset": [
+      0.2,
+      -0.8,
+      0.0
+    ]
+  },
+  "v_p228": {
+    "weapon_offset": [
+      0.2,
+      -0.8,
+      0.0
+    ]
+  },
+  "v_p90": {
+    "weapon_offset": [
+      0.2,
+      -0.8,
+      0.0
+    ]
+  },
+  "v_scout": {
+    "weapon_offset": [
+      0.2,
+      -0.8,
+      0.0
+    ]
+  },
+  "v_sg550": {
+    "weapon_offset": [
+      0.2,
+      -0.8,
+      0.0
+    ]
+  },
+  "v_sg552": {
+    "weapon_offset": [
+      0.2,
+      -0.8,
+      0.0
+    ]
+  },
+  "v_smokegrenade": {
+    "weapon_offset": [
+      0.2,
+      -0.8,
+      0.0
+    ]
+  },
+  "v_tmp": {
+    "weapon_offset": [
+      0.2,
+      -0.8,
+      0.0
+    ]
+  },
+  "v_ump45": {
+    "weapon_offset": [
+      0.2,
+      -0.8,
+      0.0
+    ]
+  },
+  "v_usp": {
+    "weapon_offset": [
+      0.2,
+      -0.8,
+      0.0
+    ]
+  },
+  "v_xm1014": {
+    "weapon_offset": [
+      0.2,
+      -0.8,
+      0.0
+    ]
+  }
 }
