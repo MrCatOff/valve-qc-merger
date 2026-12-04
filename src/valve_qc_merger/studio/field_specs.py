@@ -136,6 +136,7 @@ SPECS: dict[str, FieldSpec] = {
     "retarget.snug_max_deg": FieldSpec("Max finger fit (°)", "Per-joint limit of the automatic "
                                        "fit, in degrees.",
                                        placeholder="weapon's grip tuning, else 35"),
+    "retarget.hand_variant": HIDDEN,  # Project ▸ Settings ▸ Hands
     "retarget.weapon_aware": FieldSpec("Keep hands out of the weapon", "Treat the weapon as "
                                        "solid: the palm moves clear of it and the fingers fit "
                                        "against its surface, never deeper than the original "

@@ -18,8 +18,10 @@ from valve_qc_merger import limits
 from valve_qc_merger.merge_players.discovery import (
     Donor,
     PlayerModel,
+    _proportion_vector,
     bind_positions,
     donor_body_mesh,
+    proportion_label,
 )
 from valve_qc_merger.merge_players.sequences import build_sequences
 from valve_qc_merger.merge_players.skeleton import reduce_body
@@ -58,10 +60,13 @@ def _clone(mesh: Smd) -> Smd:
 
 def _donor_skin(donor: Donor) -> PlayerModel:
     """Wrap the donor body as a skin (skin 0 under ``--include-base``)."""
+    body = donor_body_mesh(donor)
+    vector = _proportion_vector(body)
     return PlayerModel(
         name="base", directory=donor.directory, qc_path=donor.qc_path,
-        qc_text=donor.qc_text, body_meshes=[donor_body_mesh(donor)],
-        body_stems=[donor.body_stem], hitbox_sig="", height=0.0,
+        qc_text=donor.qc_text, body_meshes=[body],
+        body_stems=[donor.body_stem], hitbox_sig="", proportions=vector,
+        proportion_sig=proportion_label(vector), height=0.0,
     )
 
 

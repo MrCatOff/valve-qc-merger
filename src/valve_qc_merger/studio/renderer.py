@@ -177,6 +177,9 @@ FP_FOV = 74.0  # the game's view-model FOV (vertical)
 FP_FOV_BY_KIND = {"zhands": 84.0}  # defaults per asset kind
 
 
+FIRST_PERSON_NEAR = 4.0  # the engine's near clip (gl_znear)
+
+
 @dataclass
 class Camera:
     """Orbit camera around ``target`` (Z up) or a fixed first-person eye."""
@@ -221,7 +224,9 @@ class Camera:
         if self.walk_eye is not None:
             m.perspective(self.fov, max(aspect, 1e-3), 2.0, 16000.0)
             return m
-        near = 0.5 if self.first_person else max(self.distance * 0.01, 0.05)
+        # first person clips like the game (gl_znear 4): what is nearer the eye
+        # is not drawn there either (an arm passing by the eye in a draw)
+        near = FIRST_PERSON_NEAR if self.first_person else max(self.distance * 0.01, 0.05)
         far = 4000.0 if self.first_person else max(self.distance * 20.0, 100.0)
         fov = self.fp_fov if self.first_person else self.fov
         m.perspective(fov, max(aspect, 1e-3), near, far)

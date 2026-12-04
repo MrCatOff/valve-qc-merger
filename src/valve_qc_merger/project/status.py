@@ -182,7 +182,7 @@ def project_status(project: Project) -> dict[str, AssetStatus]:
         status = statuses[name]
         if asset.kind == "v":
             status.hands = "ours" if ours[name] else "own"
-        status.outdated = outdated_swap(asset)
+        status.outdated = outdated_swap(asset, project.settings.hand_variants)
         audit = (asset.derived or {}).get("audit") or {}
         status.problems += [f"retarget check: {p}" for p in audit.get("problems", [])]
         status.checks = list(audit.get("warnings", []))

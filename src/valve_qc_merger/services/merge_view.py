@@ -399,7 +399,8 @@ def _merge_parts(
             n.name: (name_of.get(n.parent) if n.parent >= 0 else None)
             for n in fullest.nodes
         }
-    budget = PartBudget(textures=opts.texture_budget, sequences=sequence_budget)
+    budget = PartBudget(textures=opts.texture_budget, sequences=sequence_budget,
+                        pack=opts.pack_textures, no_pack=tuple(opts.no_pack_texture))
     part_split = split_parts(merged_pairs, budget, model_bones=all_bones,
                              shared=shared, shared_hands=opts.shared_hands)
 

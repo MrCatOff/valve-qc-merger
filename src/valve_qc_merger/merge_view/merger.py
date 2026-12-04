@@ -65,6 +65,8 @@ class MergeReport:
     textures: int = 0
     attachments: int = 0
     pev_body: dict[str, int] = field(default_factory=dict)
+    # shared hands: model -> {hand name: pev_body with that hand} (male, female, …)
+    hand_bodies: dict[str, dict[str, int]] = field(default_factory=dict)
     atlas: dict[str, str] = field(default_factory=dict)
     manifest: dict[str, dict[str, int | str]] = field(default_factory=dict)
     warnings: list[str] = field(default_factory=list)
@@ -377,6 +379,35 @@ def _unique_sequence_names(models: list[ModelInput]) -> dict[tuple[str, str], st
     return out
 
 
+
+def _hand_labels(directory: Path, studios: list[str]) -> list[str]:
+    """What the manifest calls each shared hand (``pev_body_<label>``): the
+    names the retarget gave them (Project ▸ Settings ▸ Hands, kept in the
+    model's conversion_info.json), numbered like their studios when a name
+    repeats; else told by the mesh name (CSO's ``…Female…`` / ``…Male…``)."""
+    named: dict[str, str] = {}
+    info = directory / "conversion_info.json"
+    if info.is_file():
+        try:
+            for entry in json.loads(info.read_text(encoding="utf-8")).get("hand_variants", []):
+                studio, name = str(entry["studio"]), str(entry["name"])
+                suffix = studio[len(f"hands_{name}"):] if studio.startswith(f"hands_{name}") else ""
+                named[studio.lower()] = name + suffix
+        except (OSError, ValueError, KeyError, TypeError):
+            named = {}
+    labels: list[str] = []
+    for studio in studios:
+        label = named.get(studio.lower())
+        if label is None:
+            lower = studio.lower()
+            label = ("female" if "female" in lower else "male" if "male" in lower
+                     else re.sub(r"[^a-z0-9_]+", "_", lower).strip("_") or "hands")
+        base, number = label, 2
+        while label in labels:
+            label, number = f"{base}{number}", number + 1
+        labels.append(label)
+    return labels
+
 def merge_models(
     pairs: list[tuple[ModelInput, ModelParts]],
     out_dir: Path,
@@ -524,6 +555,8 @@ def merge_models(
             )
             shared_hand_paths.append(f"hands/{variant}")
             written[pairs[0][0].name].append(mesh)  # count toward overrun checks
+    hand_labels = _hand_labels(pairs[0][0].directory,
+                               [p.split("/", 1)[1] for p in shared_hand_paths])
 
     # --- animations (deduped within the part) -----------------------------
     # Recolour variants of one weapon ship byte-identical animations (and a
@@ -656,6 +689,13 @@ def merge_models(
             value += index * stride
             stride *= len(entries)
         report.pev_body[model.name] = value
+        if shared_hand_paths:
+            # the same weapon with each hand: the hands group is the low-order
+            # one (stride 1), so a hand only swaps its own index
+            first = groups[0][1].index(shared_hand_paths[0])
+            report.hand_bodies[model.name] = {
+                label: value - first + groups[0][1].index(path)
+                for label, path in zip(hand_labels, shared_hand_paths, strict=True)}
 
     # --- QC ---------------------------------------------------------------
     lines: list[str] = [
@@ -707,6 +747,8 @@ def merge_models(
     report.manifest = {
         model.name: {
             "pev_body": report.pev_body.get(model.name, 0),
+            **{f"pev_body_{label}": body
+               for label, body in report.hand_bodies.get(model.name, {}).items()},
             **{f"anim_{k}": v for k, v in manifest_anim[model.name].items()},
         }
         for model in models

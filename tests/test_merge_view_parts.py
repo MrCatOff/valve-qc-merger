@@ -80,3 +80,38 @@ def test_split_shared_hands_counts_one_hands_group(tmp_path: Path) -> None:
     parts = split_parts(pairs, PartBudget(submodels=32, textures=80),
                         shared_hands=True)
     assert [len(p) for p in parts] == [27, 13]  # N + blank + 4 hands entries <= 32
+
+
+def _bmp(path: Path) -> None:
+    from valve_qc_merger.merge_view.bmp8 import Bmp8, write_bmp8
+    shade = sum(path.name.encode()) % 256  # a different file each texture
+    path.write_bytes(write_bmp8(Bmp8(4, 4, [(i, i, i) for i in range(256)],
+                                     bytearray([shade] * 16))))
+
+
+def test_split_counts_textures_as_packed_into_atlases(tmp_path: Path) -> None:
+    # six textures pack 4 + 2 into two atlases: with packing on, a 2-texture
+    # budget holds all six models (v_default_weapons: 134 textures split it in
+    # two, 40 once packed)
+    pairs = [_model(f"m{i}", tmp_path, f"tex{i}.bmp", hands=False) for i in range(6)]
+    for model, _parts in pairs:
+        _bmp(model.directory / f"tex{model.name[1:]}.bmp")
+    assert [len(p) for p in split_parts(pairs, PartBudget(textures=2))] == [2, 2, 2]
+    assert [len(p) for p in split_parts(pairs, PartBudget(textures=2, pack=True))] == [6]
+
+
+def test_split_keeps_unpackable_textures_standalone(tmp_path: Path) -> None:
+    # additive textures never pack (atlas.pack_textures); neither do no_pack globs
+    pairs = [_model(f"m{i}", tmp_path, f"tex{i}.bmp", hands=False) for i in range(4)]
+    for model, _parts in pairs:
+        _bmp(model.directory / f"tex{model.name[1:]}.bmp")
+    pairs[0][0].qc_text = '$texrendermode "tex0.bmp" additive\n'
+    budget = PartBudget(textures=2, pack=True, no_pack=("tex1*",))
+    # tex0 and tex1 standalone, tex2 + tex3 one atlas: three textures, two fit
+    assert [len(p) for p in split_parts(pairs, budget)] == [2, 2]
+
+
+def test_packed_count() -> None:
+    from valve_qc_merger.merge_view.parts import packed_count
+    assert packed_count(["plain"] * 5) == 2  # 4 + a lone leftover
+    assert packed_count(["plain"] * 6 + ["masked"] * 2 + ["single"]) == 4

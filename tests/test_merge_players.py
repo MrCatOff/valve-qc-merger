@@ -185,8 +185,10 @@ def test_end_to_end_merge_passes_gate(tmp_path):
     ])
     assert code == 0  # gate passed for every part
 
-    qcs = list(out.rglob("pl_*.qc"))
+    qcs = list(out.rglob("pl*.qc"))
     assert qcs, "no QC emitted"
+    # one group: named like merge-v, the output name alone (no 3_4_4_… key)
+    assert [q.relative_to(out).as_posix() for q in qcs] == ["pl/pl.qc"]
     qc = qcs[0].read_text()
     # Canonical sequence order preserved; mouth controller dropped (Bone01 pruned).
     assert qc.index('"idle"') < qc.index('"walk"') < qc.index('"ref_aim_shieldgun"')
@@ -206,3 +208,11 @@ def test_max_skins_splits_into_parts(tmp_path):
     ])
     assert code == 0
     assert len(list(out.rglob("pl_*.qc"))) >= 3  # one part per skin
+
+
+def test_donor_body_wraps_as_a_skin_with_its_proportions() -> None:
+    # --include-base: the donor's own body is skin 0 (it lacked the grouping
+    # fields once and the build failed with a TypeError)
+    from valve_qc_merger.merge_players.merger import _donor_skin
+    skin = _donor_skin(load_donor(Path("storage/players_donor")))
+    assert skin.name == "base" and skin.proportions and skin.proportion_sig

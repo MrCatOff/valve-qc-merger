@@ -561,8 +561,10 @@ def bind_frame(asm: Assembly, model: WeaponModel) -> dict:
 
 
 def build_hands_reference(asm: Assembly, model: WeaponModel,
-                          plan: RetargetPlan) -> Smd:
-    """CSO mesh re-skinned into the setup grip, rigid per vertex."""
+                          plan: RetargetPlan, material: str | None = None) -> Smd:
+    """CSO mesh re-skinned into the setup grip, rigid per vertex.
+    ``material``: the texture file instead of the asset's (a hand variant's
+    skin)."""
     asset = plan.asset
     present = set(asm.cso_bones)
     world = asm.setup_world_cso
@@ -585,7 +587,7 @@ def build_hands_reference(asm: Assembly, model: WeaponModel,
             u, v = corner["uv"]
             verts.append(Vertex(bone=asm.id_of[dom], pos=pos, normal=nrm,
                                 uv=(u, v)))
-        tris.append(Triangle(tri["mat"], verts))
+        tris.append(Triangle(material or tri["mat"], verts))
     frame = bind_frame(asm, model)
     return Smd(nodes=asm.nodes, frames=[frame], triangles=tris)
 

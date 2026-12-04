@@ -278,8 +278,23 @@ def build_scene(directory: Path, model: ModelInput | None = None) -> ModelScene:
     fullest = max(model.meshes.values(), key=lambda m: len(m.nodes))
     names = [n.name for n in fullest.nodes]
     by_index = {n.index: i for i, n in enumerate(fullest.nodes)}
-    parents = np.array([by_index.get(n.parent, -1) if n.parent >= 0 else -1
-                        for n in fullest.nodes])
+    parent_list = [by_index.get(n.parent, -1) if n.parent >= 0 else -1
+                   for n in fullest.nodes]
+    # meshes with skeletons of their own (merge-players: each part reduced to
+    # its bones) — studiomdl unions them by name, so does the preview
+    extra_from: dict[str, Smd] = {}
+    for mesh in model.meshes.values():
+        if mesh is fullest:
+            continue
+        name_of = {n.index: n.name for n in mesh.nodes}
+        for node in mesh.nodes:
+            if node.name in names:
+                continue
+            parent = name_of.get(node.parent) if node.parent >= 0 else None
+            names.append(node.name)
+            parent_list.append(names.index(parent) if parent in names else -1)
+            extra_from[node.name] = mesh
+    parents = np.array(parent_list)
     order: list[int] = []
     seen: set[int] = set()
 
@@ -295,6 +310,10 @@ def build_scene(directory: Path, model: ModelInput | None = None) -> ModelScene:
         visit(i)
     zero = (np.zeros((len(names), 3)), np.tile([0.0, 0.0, 0.0, 1.0], (len(names), 1)))
     bind_pos, bind_quat = _smd_locals(fullest, names, zero)[0]
+    for mesh in {id(m): m for m in extra_from.values()}.values():
+        pos, quat = _smd_locals(mesh, names, zero)[0]
+        own = [names.index(n) for n, m in extra_from.items() if m is mesh]
+        bind_pos[own], bind_quat[own] = pos[own], quat[own]
 
     from valve_qc_merger.studio.model_info import _RENDERMODE_RE  # noqa: PLC0415
     modes = {n.lower(): m for n, m in _RENDERMODE_RE.findall(model.qc_text)}

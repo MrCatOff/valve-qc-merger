@@ -106,6 +106,35 @@ bodygroups and merges the reference hands with the weapon into a single SMD).
 | `--blender PATH` | Blender executable (else `VQM_BLENDER`, `PATH`, then the macOS default) |
 | `--jobs N` | reserved (workers currently run sequentially) |
 
+## Hand variants (male, female, skins)
+
+By default the retarget puts one hand on the weapon: our hand with
+`storage/hands/male.bmp` (`hands.smd` + `hands.bmp`). It can put several, all
+in the model's `hands` bodygroup:
+
+```
+valve-qc-merger retarget --weapon-dir … \
+    --hand-variant male \
+    --hand-variant female:storage/hands/textures/female/hunter.bmp
+```
+
+Each variant is a name and a skin of **our** hand: the same mesh, bones and
+animation under another texture (`hands.smd`, `hands_female.smd`,
+`hands_female2.smd`, … with their `.bmp`). The first is always `hands`. A name
+alone takes its default skin (`male`: `storage/hands/male.bmp`, `female`:
+`storage/hands/textures/female/classic.bmp`).
+
+`storage/hands/textures/` holds the 64 skins of the *CSO Hands Texture Pack*
+(GameBanana, GNU GPL): `male/` and `female/`, `tattoo_` with tattoos and
+sleeves. Male and female skins alike are painted for our hand's UV layout,
+so every one fits.
+
+In Studio it is a project setting: **Project ▸ Settings ▸ Hands** (Add male
+hand / Add female hand, a skin each). Every retarget of the project uses it;
+changing it marks the swap-hands assets outdated, and the next build makes
+them again. A merge-v with shared hands then offers all the variants as one
+choice (the male / female `+2` of `pev_body`).
+
 ## Exit codes
 
 | Code | Meaning |

@@ -108,8 +108,15 @@ compiles as-is with the bundled macOS `tmp/studiomdl` — no backslash/CRLF fixu
 `geometry/` + `anims/` + textures); compile inside it:
 
 ```sh
-cd out/players/<group>/ && studiomdl pl_<group>.qc
+cd out/players/pl/ && studiomdl pl.qc
 ```
+
+Names follow merge-v: one group, one part → `pl/pl.qc` (`pl.mdl`, deployed as
+`models/player/pl/pl.mdl`); several groups → `<group>/pl_<group>.qc`, the group
+by its team / sex (`ct`, `female`, …) or, grouped by size, its number (`1`, `2`,
+…); a group split into parts → `…_p1`, `…_p2`. The manifest keys are the skin
+names (`<group>/<skin>` with several groups). In a project an unnamed
+merge-players build takes its category's name.
 
 The stock 32-submodel cap holds unless you compile with a raised-limit
 players-specific studiomdl (then set `--submodel-limit` to match, e.g. 254).

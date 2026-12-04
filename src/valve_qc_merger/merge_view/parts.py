@@ -9,12 +9,16 @@ cap at ``MAXSTUDIOSKINS`` (100) and degrade in tools well before that.
 
 So the merge is split into parts: each part compiles to its own .mdl whose
 submodel count (weapon groups + blanks + hand meshes) and texture count
-stay inside the budget. Models are packed greedily in input order.
+stay inside the budget. Models are packed greedily in input order. With
+texture packing on, a part's textures are counted as they compile: four to
+an atlas where the atlas stage would pack them (``atlas.pack_textures``).
 """
 
 from __future__ import annotations
 
+import fnmatch
 import hashlib
+import re
 from dataclasses import dataclass, field
 
 from valve_qc_merger import limits
@@ -47,6 +51,8 @@ class PartBudget:
     textures: int = TEXTURE_BUDGET
     bones: int = BONE_BUDGET
     sequences: int = SEQUENCE_BUDGET
+    pack: bool = False  # textures are packed into atlases after the split
+    no_pack: tuple[str, ...] = ()  # globs kept standalone (--no-pack-texture)
 
 
 def _texture_keys(model: ModelInput, parts: ModelParts) -> set[tuple[str, str]]:
@@ -70,6 +76,53 @@ def _texture_keys(model: ModelInput, parts: ModelParts) -> set[tuple[str, str]]:
 
 # (material, digest) -> bytes in a compiled .mdl, filled by _texture_keys
 TEXTURE_SIZES: dict[tuple[str, str], int] = {}
+
+_RENDER_MODE_RE = re.compile(r'^\s*\$texrendermode\s+"?([^"\r\n]+?)"?\s+(\w+)\s*$',
+                             re.MULTILINE)
+_UNPACKED_MODES = ("additive", "chrome", "fullbright", "flatshade")
+_UV_EPSILON = 1e-3
+
+
+def _pack_kinds(model: ModelInput, parts: ModelParts, keys: set[tuple[str, str]],
+                no_pack: tuple[str, ...]) -> dict[tuple[str, str], str]:
+    """How the atlas stage would treat each texture of ``keys``: "plain" or
+    "masked" (packed four to an atlas with its own kind) or "single" (render
+    modes that never pack, tiling UVs, ``no_pack`` globs, no readable BMP) —
+    the rules of ``atlas.pack_textures``."""
+    modes = {name.lower(): mode for name, mode in _RENDER_MODE_RE.findall(model.qc_text)}
+    stems = [stem for group in parts.weapon_stems for stem in group]
+    if parts.hands_stem is not None:
+        stems.append(parts.hands_stem)
+    tiling: set[str] = set()
+    for stem in stems:
+        for triangle in model.meshes[stem].triangles:
+            material = triangle.material.lower()
+            if material in tiling:
+                continue
+            if any(not (-_UV_EPSILON <= v.uv.u <= 1 + _UV_EPSILON
+                        and -_UV_EPSILON <= v.uv.v <= 1 + _UV_EPSILON)
+                   for v in triangle.vertices):
+                tiling.add(material)
+    kinds = {}
+    for key in keys:
+        material, digest = key
+        mode = modes.get(material)
+        if (not digest or mode in _UNPACKED_MODES or material in tiling
+                or any(fnmatch.fnmatch(material, glob.lower()) for glob in no_pack)):
+            kinds[key] = "single"
+        else:
+            kinds[key] = "masked" if mode == "masked" else "plain"
+    return kinds
+
+
+def packed_count(kinds: list[str]) -> int:
+    """Textures a part compiles to once packed: each kind four to an atlas,
+    a lone leftover standalone."""
+    count = kinds.count("single")
+    for kind in ("plain", "masked"):
+        n = kinds.count(kind)
+        count += n // 4 + (1 if n % 4 else 0)
+    return count
 
 
 def texture_bytes(keys: set[tuple[str, str]]) -> int:
@@ -101,6 +154,7 @@ def _part_counts(
     seq_keys: dict[str, list[tuple[str, float | None, tuple[str, ...]]]],
     *,
     shared_hands: bool = False,
+    kinds: dict[str, dict[tuple[str, str], str]] | None = None,
 ) -> tuple[int, int, int]:
     """(submodels, textures, sequences) a part would compile to.
 
@@ -130,7 +184,15 @@ def _part_counts(
     for model, _ in part:
         materials |= textures[model.name]
         sequences.update(seq_keys[model.name])
-    return submodels, len(materials), len(sequences)
+    if kinds is None:
+        return submodels, len(materials), len(sequences)
+    # packing on: a texture packs unless some model keeps it standalone
+    rank = {"plain": 0, "masked": 1, "single": 2}
+    merged: dict[tuple[str, str], str] = {}
+    for model, _ in part:
+        for key, kind in kinds[model.name].items():
+            merged[key] = max(merged.get(key, kind), kind, key=rank.__getitem__)
+    return submodels, packed_count(list(merged.values())), len(sequences)
 
 
 _MESH_BYTES: dict[int, int] = {}  # id(model) -> its kept meshes' bytes (estimated)
@@ -195,9 +257,13 @@ def split_parts(
         budget = PartBudget()
     textures: dict[str, set[tuple[str, str]]] = {}
     seq_keys: dict[str, list[tuple[str, float | None, tuple[str, ...]]]] = {}
+    kinds: dict[str, dict[tuple[str, str], str]] | None = {} if budget.pack else None
     for model, parts in pairs:
         textures[model.name] = _texture_keys(model, parts)
         seq_keys[model.name] = _sequence_keys(model)
+        if kinds is not None:
+            kinds[model.name] = _pack_kinds(model, parts, textures[model.name],
+                                            budget.no_pack)
 
     def bones_fit(part: list[Pair]) -> bool:
         if model_bones is None or shared is None:
@@ -215,7 +281,7 @@ def split_parts(
     for pair in pairs:
         trial = current + [pair]
         submodels, texcount, seqcount = _part_counts(
-            trial, textures, seq_keys, shared_hands=shared_hands)
+            trial, textures, seq_keys, shared_hands=shared_hands, kinds=kinds)
         if current and (submodels > budget.submodels
                         or texcount > budget.textures
                         or seqcount > budget.sequences
@@ -233,5 +299,5 @@ def split_parts(
 
 
 __all__ = ["PartBudget", "SEQUENCE_BUDGET", "SHARED_HANDS_SEQUENCE_BUDGET", "SUBMODEL_LIMIT",
-           "TEXTURE_BUDGET", "TEXTURE_SIZES", "part_bytes", "split_parts", "texture_bytes",
-           "view_body_range"]
+           "TEXTURE_BUDGET", "TEXTURE_SIZES", "packed_count", "part_bytes", "split_parts",
+           "texture_bytes", "view_body_range"]

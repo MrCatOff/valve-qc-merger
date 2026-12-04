@@ -104,7 +104,7 @@ def parse(path: str) -> QcInfo:
 def rewrite(qc: QcInfo, *, drop_studios: set[str],
             attachment_fixes: dict[int, tuple[str, tuple] | None],
             survivors: set[str], modelname: str | None = None,
-            hands_studio: str = "hands") -> str:
+            hands_studio: str | list[str] = "hands") -> str:
     """Original text -> output QC text (see module docstring)."""
     text = qc.text.replace("\\", "/")
 
@@ -143,7 +143,9 @@ def rewrite(qc: QcInfo, *, drop_studios: set[str],
     text = re.sub(r'(?im)^(\s*\$cd\s+)\S+.*$', r'\1"."', text)
     text = re.sub(r'(?im)^(\s*\$cdtexture\s+)\S+.*$', r'\1"."', text)
 
-    hands_block = '$bodygroup "hands"\n{\n\tstudio "%s"\n}\n' % hands_studio
+    studios = [hands_studio] if isinstance(hands_studio, str) else list(hands_studio)
+    hands_block = ('$bodygroup "hands"\n{\n'
+                   + "".join('\tstudio "%s"\n' % s for s in studios) + '}\n')
     state = {"replaced": False}
 
     def _norm(studio_tok):

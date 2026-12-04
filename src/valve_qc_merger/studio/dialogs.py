@@ -4,7 +4,8 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from PySide6.QtCore import QSize
+from PySide6.QtCore import QSize, Qt
+from PySide6.QtGui import QPixmap
 from PySide6.QtWidgets import (
     QCheckBox,
     QComboBox,
@@ -12,9 +13,12 @@ from PySide6.QtWidgets import (
     QDialogButtonBox,
     QFileDialog,
     QHBoxLayout,
+    QLabel,
     QLineEdit,
+    QPushButton,
     QSpinBox,
     QToolButton,
+    QVBoxLayout,
     QWidget,
 )
 
@@ -140,6 +144,124 @@ class ImportServerDialog(QDialog):
             self.folder_edit.setText(folder)
 
 
+class HandsEditor(QWidget):
+    """The project's hands (Settings ▸ Hands): each a name and the skin of
+    our hand it wears; the retarget puts them all in the "hands" bodygroup.
+    No row: one hand, our default skin."""
+
+    def __init__(self, variants: list[str], parent: QWidget | None = None) -> None:
+        super().__init__(parent)
+        self._rows: list[tuple[QWidget, QLineEdit, QLineEdit]] = []
+        layout = QVBoxLayout(self)
+        layout.setContentsMargins(0, 0, 0, 0)
+        self._list = QVBoxLayout()
+        layout.addLayout(self._list)
+        buttons = QHBoxLayout()
+        add_male = QPushButton(icon("hand"), "Add male hand")
+        add_male.clicked.connect(lambda: self.add_row("male", ""))
+        add_female = QPushButton(icon("hand"), "Add female hand")
+        add_female.clicked.connect(lambda: self.add_row("female", ""))
+        buttons.addWidget(add_male)
+        buttons.addWidget(add_female)
+        buttons.addStretch(1)
+        layout.addLayout(buttons)
+        from valve_qc_merger.handswap.variants import parse
+        for spec in variants:
+            try:
+                name, texture = parse(spec)
+            except ValueError:
+                name, _sep, texture = spec.partition(":")
+            self.add_row(name, spec.partition(":")[2] and texture)
+
+    def add_row(self, name: str, texture: str) -> None:
+        row = QWidget()
+        line = QHBoxLayout(row)
+        line.setContentsMargins(0, 0, 0, 0)
+        thumb = QLabel()
+        thumb.setFixedSize(40, 40)
+        thumb.setAlignment(Qt.AlignmentFlag.AlignCenter)
+        name_edit = QLineEdit(name)
+        name_edit.setFixedWidth(90)
+        name_edit.setToolTip("Its name: male, female, … (letters, digits, _)")
+        texture_edit = QLineEdit(texture)
+        from valve_qc_merger.handswap.variants import DEFAULT_TEXTURES
+        texture_edit.setPlaceholderText(
+            "default skin" if name in DEFAULT_TEXTURES else "skin of our hand (.bmp)")
+        texture_edit.textChanged.connect(lambda _t: self._preview(thumb, name_edit, texture_edit))
+        name_edit.textChanged.connect(lambda _t: self._preview(thumb, name_edit, texture_edit))
+        remove = QToolButton()
+        remove.setIcon(icon("trash-2"))
+        remove.setToolTip("Remove this hand")
+        remove.clicked.connect(lambda: self._remove(row))
+        line.addWidget(thumb)
+        line.addWidget(name_edit)
+        line.addWidget(_path_row(texture_edit, lambda: self._pick(texture_edit)), 1)
+        line.addWidget(remove)
+        self._list.addWidget(row)
+        self._rows.append((row, name_edit, texture_edit))
+        self._preview(thumb, name_edit, texture_edit)
+
+    def _remove(self, row: QWidget) -> None:
+        self._rows = [r for r in self._rows if r[0] is not row]
+        row.setParent(None)
+        row.deleteLater()
+
+    def _pick(self, edit: QLineEdit) -> None:
+        from valve_qc_merger.resources import resource_path
+        start = edit.text() or str(resource_path(Path("storage/hands/textures")))
+        path, _ = QFileDialog.getOpenFileName(self, "Skin of our hand", start, "BMP (*.bmp)")
+        if path:
+            edit.setText(_portable(path))
+
+    def _preview(self, thumb: QLabel, name_edit: QLineEdit, texture_edit: QLineEdit) -> None:
+        from valve_qc_merger.handswap.variants import DEFAULT_TEXTURES
+        from valve_qc_merger.resources import resource_path
+        text = texture_edit.text().strip()
+        path = (resource_path(Path(text)) if text
+                else Path(DEFAULT_TEXTURES.get(name_edit.text().strip().lower(), "")))
+        pixmap = QPixmap(str(path)) if text or path.name else QPixmap()
+        thumb.setPixmap(pixmap.scaled(40, 40, Qt.AspectRatioMode.KeepAspectRatio,
+                                      Qt.TransformationMode.SmoothTransformation)
+                        if not pixmap.isNull() else QPixmap())
+        thumb.setText("" if not pixmap.isNull() else "?")
+
+    def variants(self) -> list[str]:
+        """``name[:skin]`` per row (a row without a name is left out)."""
+        out = []
+        for _row, name_edit, texture_edit in self._rows:
+            name = name_edit.text().strip().lower()
+            if not name:
+                continue
+            texture = texture_edit.text().strip()
+            out.append(f"{name}:{texture}" if texture else name)
+        return out
+
+    def problems(self) -> list[str]:
+        from valve_qc_merger.handswap.variants import parse
+        from valve_qc_merger.resources import resource_path
+        found = []
+        for spec in self.variants():
+            try:
+                _name, texture = parse(spec)
+            except ValueError as exc:
+                found.append(str(exc))
+                continue
+            if not resource_path(Path(texture)).is_file():
+                found.append(f"{spec}: skin not found")
+        return found
+
+
+def _portable(path: str) -> str:
+    """A path under the program's folder (storage/hands/textures/...) is kept
+    relative to it, so the project works on another computer and in the exe."""
+    from valve_qc_merger.resources import resource_path
+    root = resource_path(Path("."))
+    try:
+        return Path(path).resolve().relative_to(root.resolve()).as_posix()
+    except ValueError:
+        return path
+
+
 class SettingsDialog(QDialog):
     """Project tools: studiomdl (compile), HLAM (preview), the game (deploy)."""
 
@@ -179,6 +301,15 @@ class SettingsDialog(QDialog):
         layout.addLayout(tools)
         layout.addWidget(kit.hint("studiomdl compiles builds (Compile, Run and compile); "
                                   "the model viewer opens compiled models."))
+        layout.addWidget(kit.section("Hands"))
+        self.hands_editor = HandsEditor(settings.hand_variants)
+        layout.addWidget(self.hands_editor)
+        layout.addWidget(kit.hint(
+            "The hands the retarget puts on every weapon, all in its \"hands\" bodygroup: "
+            "a merge with shared hands offers them as one choice (pev_body). Each is our "
+            "hand in a skin — male and female skins of storage/hands/textures alike. "
+            "None listed: one hand, the default skin. Changing them retargets the "
+            "weapons again on the next build."))
         layout.addWidget(kit.section("Game"))
         game = kit.form()
         game.addRow("Game folder", _path_row(self.game_edit, self._pick_game))
@@ -199,11 +330,19 @@ class SettingsDialog(QDialog):
             "them."))
         buttons = QDialogButtonBox(QDialogButtonBox.StandardButton.Save
                                    | QDialogButtonBox.StandardButton.Cancel)
-        buttons.accepted.connect(self.accept)
+        buttons.accepted.connect(self._accept)
         buttons.rejected.connect(self.reject)
         layout.addSpacing(6)
         layout.addWidget(buttons)
         self.resize(580, self.sizeHint().height())
+
+    def _accept(self) -> None:
+        problems = self.hands_editor.problems()
+        if problems:
+            from PySide6.QtWidgets import QMessageBox
+            QMessageBox.warning(self, "Hands", "\n".join(problems))
+            return
+        self.accept()
 
     def _pick(self, edit: QLineEdit) -> None:
         path, _ = QFileDialog.getOpenFileName(self, "Choose program", edit.text())
@@ -230,9 +369,10 @@ class SettingsDialog(QDialog):
         settings.server_folder = self.folder_edit.text().strip().strip("/\\") or None
         settings.deploy_after_compile = self.deploy_box.isChecked()
         settings.workers = self.workers_spin.value()
+        settings.hand_variants = self.hands_editor.variants()
 
 
-__all__ = ["NewProjectDialog", "SettingsDialog"]
+__all__ = ["HandsEditor", "NewProjectDialog", "SettingsDialog"]
 
 
 PREVIEW_SIZES = [(256, 128), (384, 192), (512, 256), (768, 384), (1024, 512)]

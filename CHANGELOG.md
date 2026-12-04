@@ -6,6 +6,48 @@ downloads (CLI, Studio, studiomdl for Windows, macOS and Linux) are on its
 
 ## [Unreleased]
 
+### Retarget
+- **Several hands on every weapon** (Project ▸ Settings ▸ Hands, `retarget
+  --hand-variant name[:skin.bmp]`): our hand in more than one skin — e.g. male
+  and female — all in the model's `hands` bodygroup, the same mesh, bones and
+  animation; a merge-v with shared hands offers them as one choice. The 64
+  skins of the *CSO Hands Texture Pack* (GameBanana, GNU GPL) are in
+  `storage/hands/textures/`, male and female, every one painted for our
+  hand's UV layout. Changing the hands marks the swap-hands assets outdated;
+  any build re-makes outdated swap-hands assets before it takes them (not only
+  builds that retarget).
+- Hand skins are edge-padded as the retarget copies them (their islands grown
+  into the background): the female skins of the pack, painted a little
+  tighter than our hand's UV layout, showed black seams.
+- The merge-v manifest gives every weapon's body with each shared hand:
+  `pev_body_male`, `pev_body_female`, … (named as in Settings ▸ Hands; a CSO
+  model's own pair by its mesh names) next to `pev_body` (the first hand).
+- **Shoulders stay off screen**: the shoulder half of the upper arm never
+  shows, and while the original hand is still below the screen our forearm
+  shows no more than the original's (v_ak47's draw: our support arm came in by
+  the eye before the original's). Retargeted assets are redone on the next
+  build.
+
+### Players
+- **Readable model names** like merge-v's: one group → the output name alone
+  (`sp_woman.mdl`, not `players_3_4_4_4_2_3_16_17_3_10_3_10.mdl`); several
+  groups → `<name>_<group>`, a size group by its number; split parts `_p1`,
+  `_p2`. An unnamed project build takes its category's name.
+- merge-players with the donor's own body (Include base) failed with a TypeError
+  (the base skin lacked its proportions).
+
+### Studio
+- The preview unites the skeletons of a model's meshes by bone name, as
+  studiomdl does: a merge-players output without the donor's body failed
+  to preview ("'Bip01 L Finger1' is not in list").
+- The first-person preview clips like the game (near plane 4 units): what the
+  engine does not draw by the eye, the preview does not either.
+
+### Merges
+- merge-v counts a part's textures as packed into atlases when texture packing
+  is on: 29 stock weapons (134 textures, 40 once packed) now merge into one
+  model instead of two.
+
 ## [0.23.0] - 2026-11-26
 
 ### Maps

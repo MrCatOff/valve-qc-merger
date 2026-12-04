@@ -51,7 +51,9 @@ FALLBACK_ARM_DIR = np.array([0.0, 8.0, -6.0])  # behind and below the view
 #    pinky for the thumb: every finger of that hand crossed); unnamed hands are sided by position
 #    (the left one farther along +x), not by palm chirality (v_ddeagle's hands were swapped)
 # 10: the same, for projects already redone at 9 during development
-RETARGET_REVISION = 10
+# 11: the shoulder half of the upper arm never on screen; an original arm out of view measured at
+#     its own forearm length (v_ak47's draw: our arm came into the view by the eye)
+RETARGET_REVISION = 11
 
 # Wrist kink of OUR hand mesh as CSO's own animators pose it: the forearm
 # direction in the palm frame, relative to the rest pose, (pitch, yaw) in
@@ -882,6 +884,32 @@ def _forearm_seen(wrist: np.ndarray, d: np.ndarray, length: float) -> bool:
     return _segment_seen(wrist, d, length, (0.4, 0.55, 0.7, 0.85, 1.0))
 
 
+FOREARM_FRACTIONS = (0.4, 0.55, 0.7, 0.85, 1.0)
+
+
+def _forearm_seen_count(wrist: np.ndarray, d: np.ndarray, length: float) -> int:
+    """How many of the forearm's elbow-half sections are on screen."""
+    return sum(_segment_seen(wrist, d, length, (f,)) for f in FOREARM_FRACTIONS)
+
+
+def _no_more_seen(wrist: np.ndarray, d: np.ndarray, d_orig: np.ndarray, length: float,
+                  allowed: int) -> np.ndarray:
+    """``d`` turned back toward the original forearm just as far as it takes
+    for no more of ours to be on screen than of the original's (``allowed``
+    sections) — while the original hand is still below the screen (a draw
+    rising into view: v_ak47's support arm came in before the original's)."""
+    if _forearm_seen_count(wrist, d, length) <= allowed:
+        return d
+    low, high = 0.0, 1.0
+    for _ in range(16):
+        mid = (low + high) / 2
+        if _forearm_seen_count(wrist, _slerp_dir(d, d_orig, mid), length) > allowed:
+            low = mid
+        else:
+            high = mid
+    return _slerp_dir(d, d_orig, high)
+
+
 def _keep_forearm_hidden(wrist: np.ndarray, d: np.ndarray, d_orig: np.ndarray,
                          length: float) -> np.ndarray:
     """``d`` (the natural forearm), turned back toward the original one just
@@ -930,7 +958,10 @@ def _hidden_shoulder(elbow: np.ndarray, d: np.ndarray, upper_len: float,
     must be, not only the shoulder."""
 
     def _shoulder_seen(shoulder: np.ndarray, up_dir: np.ndarray) -> bool:
-        if whole and _segment_seen(elbow, up_dir, upper_len, (0.0, 0.25, 0.5, 0.75)):
+        # the shoulder half of the upper arm never shows (a CS view model
+        # has no shoulders on screen); all of it when the original arm is out
+        upper_part = (0.0, 0.25, 0.5, 0.75) if whole else (0.5, 0.75)
+        if _segment_seen(elbow, up_dir, upper_len, upper_part):
             return True
         return _shoulder_cap_seen(shoulder, up_dir)
 
@@ -995,15 +1026,19 @@ def solve_frame(plan: RetargetPlan,
         if np.linalg.norm(d) < 1e-3:
             d = sp._prev_dir if sp._prev_dir is not None \
                 else FALLBACK_ARM_DIR.copy()
+        orig_len = (float(np.linalg.norm(world[sp.elbow_ref][:3, 3] - w_orig))
+                    if sp.elbow_ref is not None else 0.0)
         d = normalized(d)
         sp._prev_dir = d
         d_orig = d
         fore_len = float(np.linalg.norm(asset.head(rig.wrist) - asset.head(rig.arm[1])))
         # the original's whole arm out of view (a draw rising from below the
         # screen) — then ours stays out too; not when only its forearm is
-        # (a reload's: switching there would jerk the arm about)
-        arm_hidden = (not _on_screen(w_target)
-                      and not _forearm_seen(w_target, d_orig, fore_len))
+        # (a reload's: switching there would jerk the arm about). Its forearm
+        # is measured at its own length: ours is longer, and at ours a forearm
+        # passing by the eye counted as seen (v_ak47's draw: our arm came in)
+        arm_hidden = (not _on_screen(w_orig)
+                      and not _forearm_seen(w_orig, d_orig, orig_len or fore_len))
         if NATURAL_WRIST:
             palm_now = hand_w @ rig.palm_local
             palm_rest = rig.palm_world
@@ -1011,6 +1046,9 @@ def solve_frame(plan: RetargetPlan,
             d = _natural_arm(palm_now, d, _palm_angles(palm_rest, back_rest), sp.side)
             if arm_hidden:
                 d = _keep_forearm_hidden(w_target, d, d_orig, fore_len)
+            elif not _on_screen(w_orig):
+                d = _no_more_seen(w_target, d, d_orig, fore_len, _forearm_seen_count(
+                    w_orig, d_orig, orig_len or fore_len))
         # continuity: the forearm turns no faster than the original one (plus
         # a margin) — the wrist-angle clamp could flip it in one frame when
         # the original wrist folded past 90 deg (v_holysword: 7.8 u elbow jump)

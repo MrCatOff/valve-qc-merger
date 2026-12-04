@@ -74,6 +74,13 @@ def parse_args(argv=None):
                     help="shift the palm relative to the weapon, in palm "
                          "axes (X fingers-forward, Y toward thumb, Z palm "
                          "normal), e.g. 'left:0,0,-0.4' (repeatable)")
+    ap.add_argument("--hand-variant", action="append", default=[],
+                    metavar="name[:texture.bmp]",
+                    help="the hands to put in the 'hands' bodygroup, in order "
+                         "(repeatable): a name and the skin of our hand it "
+                         "wears, e.g. 'male' 'female:storage/hands/textures/"
+                         "female/hunter.bmp' (default: one hand with "
+                         "--hands-texture)")
     ap.add_argument("--weapon-aware", action="store_true", default=False,
                     help="keep the hands' skin out of the weapon: seat the "
                          "palm clear of it and fit the fingers against it "
@@ -239,8 +246,19 @@ def convert(args, log=log) -> dict:
     log("Merged skeleton: %d CSO + %d weapon bones (%d original removed)"
         % (len(asm.cso_bones), len(asm.kept_weapon), len(asm.deleted)))
 
-    # references
-    out_refs = {"hands": buildmod.build_hands_reference(asm, model, plan)}
+    # references: the hands (each variant of them) and the kept meshes
+    from . import variants as variantsmod
+    specs = list(getattr(args, "hand_variant", None) or [])
+    if specs and os.path.abspath(args.asset) != os.path.abspath(assetmod.DEFAULT_ASSET):
+        log("Hand variants need our hands asset; %s keeps its own hands" % args.asset)
+        specs = []
+    hand_variants = variantsmod.plan(specs) if specs else []
+    out_refs = {}
+    for variant in hand_variants:
+        out_refs[variant.studio] = buildmod.build_hands_reference(
+            asm, model, plan, material=variant.studio + ".bmp")
+    if not hand_variants:
+        out_refs["hands"] = buildmod.build_hands_reference(asm, model, plan)
     for mesh in kept:
         out_refs[mesh] = buildmod.rebuild_weapon_reference(
             asm, model, plan, mesh, log=log)
@@ -263,7 +281,8 @@ def convert(args, log=log) -> dict:
     drop_studios = {d.lower() for d in dropped}
     qc_text = qcmod.rewrite(model.qc, drop_studios=drop_studios,
                             attachment_fixes=fixes, survivors=survivors,
-                            modelname=args.modelname)
+                            modelname=args.modelname,
+                            hands_studio=[v.studio for v in hand_variants] or "hands")
     if asset.render_modes:  # an asset with its own textures (zombie hands)
         lines = "".join(f'$texrendermode "{mat}" {mode}\n'
                         for mat, mode in sorted(asset.render_modes.items()))
@@ -297,7 +316,17 @@ def convert(args, log=log) -> dict:
                 "no hands texture found (looked for %s and storage/hands/*.bmp)"
                 % hands_bmp)
         hands_bmp = sorted(cands)[0]
-    shutil.copy2(hands_bmp, os.path.join(out_dir, "hands.bmp"))
+    if hand_variants:
+        for variant in hand_variants:
+            if not os.path.isfile(variant.texture):
+                raise FileNotFoundError("hand texture not found: %s" % variant.texture)
+            # grown into its background: no black seams at the islands' edges
+            variantsmod.pad_skin(variant.texture, os.path.join(out_dir, variant.studio + ".bmp"))
+        log("Hand variants: %s" % ", ".join(
+            "%s (%s, %s)" % (v.studio, v.name, os.path.basename(v.texture))
+            for v in hand_variants))
+    else:
+        shutil.copy2(hands_bmp, os.path.join(out_dir, "hands.bmp"))
     for mat, path in sorted(asset.textures.items()):  # the hands' own textures
         if os.path.isfile(path):
             shutil.copy2(path, os.path.join(out_dir, mat))
@@ -318,6 +347,10 @@ def convert(args, log=log) -> dict:
         "cso_bones": asm.cso_bones,
         "kept_weapon_bones": asm.kept_weapon,
     }
+    if hand_variants:  # what a merge names each hand in its manifest
+        info["hand_variants"] = [{"studio": v.studio, "name": v.name,
+                                  "texture": os.path.basename(v.texture)}
+                                 for v in hand_variants]
     with open(os.path.join(out_dir, "conversion_info.json"), "w") as f:
         json.dump(info, f, indent=1)
 

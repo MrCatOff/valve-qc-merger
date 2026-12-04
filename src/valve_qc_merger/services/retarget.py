@@ -34,9 +34,21 @@ class RetargetOptions:
     contact_seat: bool = False  # seat the palm where the original hand touched
     coupled_curl: bool = False  # the last finger joint follows the middle one
     one_fit_mesh: bool = False  # old fit: the first hand mesh only
+    # the hands in the "hands" bodygroup, "name[:skin.bmp]" each (variants.py);
+    # empty: one hand with hands_texture
+    hand_variant: list[str] = field(default_factory=list)
     curl: list[str] = field(default_factory=list)
     grip_offset: list[str] = field(default_factory=list)
     weapon_offset: list[float] = field(default_factory=list)  # [dx, dy, dz], model space
+
+
+def _resolved_variant(spec: str) -> str:
+    """``name:skin.bmp`` with the skin found from the program's folder
+    (``storage/hands/textures/...`` works in the exe as in the repository)."""
+    name, sep, texture = spec.partition(":")
+    if not sep or not texture.strip():
+        return spec
+    return f"{name}:{resource_path(Path(texture.strip()))}"
 
 
 def resolve_out_dir(opts: RetargetOptions) -> Path:
@@ -93,6 +105,7 @@ def run_retarget(opts: RetargetOptions, reporter: Reporter | None = None) -> Ser
         contact_seat=opts.contact_seat,
         coupled_curl=opts.coupled_curl,
         one_fit_mesh=opts.one_fit_mesh,
+        hand_variant=[_resolved_variant(v) for v in opts.hand_variant],
         curl=opts.curl,
         grip_offset=opts.grip_offset,
         weapon_offset=list(opts.weapon_offset) or None,

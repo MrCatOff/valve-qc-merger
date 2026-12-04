@@ -43,6 +43,13 @@ def _slug(text: str) -> str:
     return re.sub(r"[^0-9A-Za-z]+", "_", text).strip("_") or "group"
 
 
+def _group_slug(key: str, index: int, group_by: str) -> str:
+    """A group's suffix: its team / sex (ct, female, …) — readable as it is —
+    or, for size groups (whose key is the skeleton's bone lengths, 3_4_4_…),
+    its number."""
+    return str(index + 1) if group_by == "size" else _slug(key).lower()
+
+
 @dataclass
 class MergePlayersOptions:
     models_dir: Path
@@ -155,12 +162,16 @@ def run_merge_players(opts: MergePlayersOptions,  # noqa: C901 - orchestration
     for gnum, (key, members) in enumerate(groups):
         reporter.check()
         reporter.progress(gnum, len(groups), key)
-        gslug = _slug(key)
+        gslug = _group_slug(key, gnum, opts.group_by)
         parts = parts_of(members)
         multi = len(parts) > 1
         for pnum, part in enumerate(parts, 1):
-            stem = f"{opts.name}_{gslug}" + (f"_p{pnum}" if multi else "")
-            part_out = opts.out / gslug / (f"p{pnum}" if multi else "")
+            # like merge-v: the output name, a group's own suffix only when
+            # there are several groups, _p<n> only when a group is split
+            stem = opts.name + (f"_{gslug}" if len(groups) > 1 else "") + (
+                f"_p{pnum}" if multi else "")
+            part_out = opts.out / (gslug if len(groups) > 1 else opts.name) / (
+                f"p{pnum}" if multi else "")
             include_base = opts.include_base and pnum == 1
             try:
                 report = merge_players_part(
@@ -181,7 +192,8 @@ def run_merge_players(opts: MergePlayersOptions,  # noqa: C901 - orchestration
             for warning in report.warnings:
                 reporter.log(f"      warn: {warning}")
             for skin, body in report.manifest.items():
-                aggregate[f"{gslug}/{skin}"] = {"model": f"{stem}.mdl", **body}
+                key = f"{gslug}/{skin}" if len(groups) > 1 else skin
+                aggregate[key] = {"model": f"{stem}.mdl", **body}
 
             if not opts.no_verify:
                 skins = ([("base", donor.directory, [donor.body_stem])]

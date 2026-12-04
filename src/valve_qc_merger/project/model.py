@@ -180,6 +180,9 @@ class Settings:
     sound_aliases: dict[str, str] = field(default_factory=dict)
     # worker processes for retarget / import / compile: 0 = cores minus one
     workers: int = 0
+    # the hands the retarget puts on every weapon ("name:skin.bmp", see
+    # handswap.variants): empty = one, our hand with storage/hands/male.bmp
+    hand_variants: list[str] = field(default_factory=list)
 
 
 # where Deploy puts a build's models, under the game folder
@@ -437,6 +440,7 @@ class Project:
             unprecache_replace=str(settings.get("unprecache_replace", "")),
             count_stock=bool(settings.get("count_stock", True)),
             workers=int(settings.get("workers", 0)),
+            hand_variants=[str(v) for v in settings.get("hand_variants", [])],
             sound_precache={str(k): str(v) for k, v in
                             dict(settings.get("sound_precache", {})).items()},
             sound_aliases={str(k): str(v) for k, v in
@@ -477,6 +481,7 @@ class Project:
                          "unprecache_replace": self.settings.unprecache_replace,
                          "count_stock": self.settings.count_stock,
                          "workers": self.settings.workers,
+                         "hand_variants": list(self.settings.hand_variants),
                          "sound_precache": dict(sorted(
                              self.settings.sound_precache.items())),
                          "sound_aliases": dict(sorted(
@@ -863,7 +868,9 @@ class Project:
             name = f"{slug}_{prefix}"
             if name in self.builds:
                 continue
-            options = ({"name": f"{prefix}_{slug}"} if prefix in ("v", "p", "w") else {})
+            options = ({"name": f"{prefix}_{slug}"} if prefix in ("v", "p", "w")
+                       else {"name": _player_name(slug)} if kind_name == "merge-players"
+                       else {})
             build = Build(name=name, kind=kind_name, category=category, options=options,
                           retarget=kind_name == "merge-v")
             self._validate_build(build)
@@ -873,6 +880,15 @@ class Project:
         return made
 
     # -- derived assets ----------------------------------------------------
+    def with_hand_variants(self, options: dict[str, Any]) -> dict[str, Any]:
+        """Retarget ``options`` with the project's hands (Settings ▸ Hands):
+        set when the project asks for more than the default hand, absent
+        otherwise — so an asset made before the setting stays current."""
+        out = {k: v for k, v in options.items() if k != "hand_variant"}
+        if self.settings.hand_variants:
+            out["hand_variant"] = list(self.settings.hand_variants)
+        return out
+
     def derive_asset(self, source: str, mode: str, options: dict[str, Any] | None = None,
                      *, name: str | None = None,
                      reporter: Reporter | None = None) -> tuple[ServiceResult, Asset | None]:
@@ -898,6 +914,8 @@ class Project:
         if spec is None:
             raise ProjectError(f"unknown derive mode {mode!r}")
         stored = {k: v for k, v in (options or {}).items() if k not in _DERIVE_FIXED}
+        if mode == "hands":
+            stored = self.with_hand_variants(stored)
         options_from_dict(spec.options, {**stored, spec.input_field: ".", "out": "."})
         prepared: list[tuple[str, str, Path, dict[str, Any]]] = []
         refused: dict[int, str] = {}  # job index -> why it cannot start
@@ -1208,6 +1226,8 @@ class Project:
         if not assets:
             reporter.log(f"error: build {name!r} has no assets")
             return None
+        if not build.retarget:  # a retarget build re-makes them itself
+            self._refresh_swaps(assets, reporter)
         staged = work / "input"
         for directory in (staged, work / "retarget"):
             shutil.rmtree(directory, ignore_errors=True)
@@ -1346,6 +1366,10 @@ class Project:
         if staged is None:
             return ServiceResult(exit_code=EXIT_DISCOVERY)
         _assets, models_dir, options, notes = staged
+        if build.kind == "merge-players" and not options.get("name"):
+            # the models are models/player/<name>/<name>.mdl: named after the
+            # build's category (or the build), not the generic "players"
+            options = {**options, "name": _player_name(build.category or name)}
         opts = options_from_dict(kind.options, {
             **options, "models_dir": str(models_dir), "out": str(output),
         })
@@ -1522,6 +1546,34 @@ class Project:
         write_manifest_data(output, data, opts.manifest_format)
         extra.unlink()
 
+    def _refresh_swaps(self, assets: list[Asset], reporter: Reporter) -> None:
+        """Swap-hands assets of a build made by an older retarget or with other
+        hands than the project's (Settings ▸ Hands): made again from their
+        source with the options they were made with, before the build takes
+        them."""
+        stale = [a for a in assets if outdated_swap(a, self.settings.hand_variants)
+                 and a.derived.get("from") in self.assets]
+        by_options: dict[str, list[Asset]] = {}
+        for asset in stale:
+            options = {k: v for k, v in asset.derived.get("options", {}).items()
+                       if k != "hand_variant"}
+            by_options.setdefault(repr(sorted(options.items())), []).append(asset)
+        for group in by_options.values():
+            options = {k: v for k, v in group[0].derived.get("options", {}).items()
+                       if k != "hand_variant"}
+            for asset in group:
+                reporter.log(f"  retarget {asset.name}: older retarget or other hands — "
+                             f"again from {asset.derived['from']}")
+            outcomes = self.derive_many([(a.derived["from"], a.name) for a in group], "hands",
+                                        options, reporter=reporter)
+            for asset, (result, made) in zip(group, outcomes, strict=True):
+                if made is None:
+                    why = result.failures[-1] if result.failures else f"exit {result.exit_code}"
+                    reporter.log(f"  warn: retarget {asset.name} failed ({why}); the build "
+                                 "takes the one made before")
+        for index, asset in enumerate(assets):  # the re-made assets replace the old
+            assets[index] = self.assets.get(asset.name, asset)
+
     def hands_asset(self, source: str) -> Asset | None:
         """The Retarget (swap hands) asset made from ``source``, if any."""
         for asset in self.assets.values():
@@ -1545,7 +1597,8 @@ class Project:
         from valve_qc_merger.retarget.config import DEFAULT_SHARED_HANDS_REFERENCE
         reference = resource_path(Path(DEFAULT_SHARED_HANDS_REFERENCE))
         retargeted.mkdir(parents=True, exist_ok=True)
-        wanted = {k: v for k, v in build.retarget_options.items() if k not in _DERIVE_FIXED}
+        wanted = self.with_hand_variants(
+            {k: v for k, v in build.retarget_options.items() if k not in _DERIVE_FIXED})
         notes: list[str] = []
         ready = converted = reused = 0
 
@@ -1557,7 +1610,7 @@ class Project:
             source = staged / asset.name
             origin = (self.assets.get(asset.derived.get("from", ""))
                       if asset.derived else None)
-            if outdated_swap(asset) and origin is not None:
+            if outdated_swap(asset, self.settings.hand_variants) and origin is not None:
                 # made by an older retarget: made again from its source
                 reporter.log(f"  retarget {asset.name}: made by an older retarget — again "
                              f"from {origin.name}")
@@ -1570,6 +1623,7 @@ class Project:
                 ready += 1
                 continue
             existing = self.hands_asset(asset.name)
+            # the options carry the project's hands too (with_hand_variants)
             current = existing is not None and not outdated_swap(existing) \
                 and existing.derived.get("options", {}) == wanted
             bones = _mesh_bones(self.asset_dir(existing.name)) if current else 0
@@ -1609,7 +1663,7 @@ class Project:
                 # nothing to swap: the model has no hands, or they are all of it
                 # (a zombie's emote: hands, no weapon; a gauntlet)
                 asset.hands_model = True
-                if existing is not None and outdated_swap(existing):
+                if existing is not None and outdated_swap(existing, self.settings.hand_variants):
                     # an older retarget swapped what it should not have
                     self.remove_asset(existing.name)
                     reporter.log(f"  retarget {asset.name}: {existing.name} (an older "
@@ -1956,16 +2010,27 @@ def _import_task(source: str, out: str, *, reporter: Reporter) -> dict[str, Any]
             "hands": hands}
 
 
+
+def _player_name(text: str) -> str:
+    """A player model's name: [a-z0-9_] (the folder and the file under
+    models/player/, and the name a server sets)."""
+    return re.sub(r"[^0-9a-z]+", "_", text.lower()).strip("_") or "players"
+
 def _retarget_revision() -> int:
     from valve_qc_merger.handswap.retarget import RETARGET_REVISION
     return RETARGET_REVISION
 
 
-def outdated_swap(asset: Asset) -> bool:
-    """A swap-hands asset made by an older retarget (see RETARGET_REVISION)."""
+def outdated_swap(asset: Asset, hand_variants: list[str] | None = None) -> bool:
+    """A swap-hands asset made by an older retarget (see RETARGET_REVISION),
+    or (``hand_variants``: the project's Settings ▸ Hands) with other hands."""
     derived = asset.derived or {}
-    return (derived.get("mode") == "hands"
-            and int(derived.get("revision", 1)) < _retarget_revision())
+    if derived.get("mode") != "hands":
+        return False
+    if int(derived.get("revision", 1)) < _retarget_revision():
+        return True
+    return (hand_variants is not None
+            and list(derived.get("options", {}).get("hand_variant") or []) != list(hand_variants))
 
 
 _STUDIO_BONES = 127  # studiomdl refuses a model using 128 ("used 128, max 128")

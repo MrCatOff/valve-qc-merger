@@ -64,6 +64,13 @@ class RetargetCommand(Command):
         parser.add_argument("--snug-max-deg", type=float, default=None,
                             help="per-joint clamp for the automatic snug curl "
                                  "(default: the weapon's grip tuning, else 35)")
+        parser.add_argument("--hand-variant", action="append", default=[],
+                            metavar="name[:skin.bmp]",
+                            help="the hands in the 'hands' bodygroup, in order "
+                                 "(repeatable): a name and the skin of our hand "
+                                 "it wears, e.g. 'male' 'female:storage/hands/"
+                                 "textures/female/hunter.bmp' (default: one "
+                                 "hand with --hands-texture)")
         parser.add_argument("--weapon-aware", action="store_true",
                             help="keep the hands' skin out of the weapon: seat "
                                  "the palm clear of it and fit the fingers "
