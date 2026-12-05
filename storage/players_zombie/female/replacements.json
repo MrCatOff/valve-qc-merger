@@ -2,6 +2,242 @@
  "recipe": "female.json",
  "sequences": [
   {
+   "slot": 7,
+   "name": "ref_aim_skullaxe",
+   "replaces": "longjump",
+   "source": "tmp/alin.mdl:ref_aim_skullaxe",
+   "lines": [
+    "\"anims/alin_ref_aim_skullaxe_blend1\"",
+    "\"anims/alin_ref_aim_skullaxe_blend2\"",
+    "\"anims/alin_ref_aim_skullaxe_blend3\"",
+    "\"anims/alin_ref_aim_skullaxe_blend4\"",
+    "\"anims/alin_ref_aim_skullaxe_blend5\"",
+    "\"anims/alin_ref_aim_skullaxe_blend6\"",
+    "\"anims/alin_ref_aim_skullaxe_blend7\"",
+    "\"anims/alin_ref_aim_skullaxe_blend8\"",
+    "\"anims/alin_ref_aim_skullaxe_blend9\"",
+    "fps 12",
+    "loop",
+    "blend XR -90 90"
+   ]
+  },
+  {
+   "slot": 54,
+   "name": "crouch_aim_skullaxe",
+   "replaces": "I_am_a_stupid_placeholder",
+   "source": "tmp/alin.mdl:crouch_aim_skullaxe",
+   "lines": [
+    "\"anims/alin_crouch_aim_skullaxe_blend1\"",
+    "\"anims/alin_crouch_aim_skullaxe_blend2\"",
+    "\"anims/alin_crouch_aim_skullaxe_blend3\"",
+    "\"anims/alin_crouch_aim_skullaxe_blend4\"",
+    "\"anims/alin_crouch_aim_skullaxe_blend5\"",
+    "\"anims/alin_crouch_aim_skullaxe_blend6\"",
+    "\"anims/alin_crouch_aim_skullaxe_blend7\"",
+    "\"anims/alin_crouch_aim_skullaxe_blend8\"",
+    "\"anims/alin_crouch_aim_skullaxe_blend9\"",
+    "fps 12",
+    "loop",
+    "blend XR -90 90"
+   ]
+  },
+  {
+   "slot": 55,
+   "name": "crouch_shoot_skullaxe",
+   "replaces": "so_am_I",
+   "source": "tmp/alin.mdl:crouch_shoot_skullaxe",
+   "lines": [
+    "\"anims/alin_crouch_shoot_skullaxe_blend1\"",
+    "\"anims/alin_crouch_shoot_skullaxe_blend2\"",
+    "\"anims/alin_crouch_shoot_skullaxe_blend3\"",
+    "\"anims/alin_crouch_shoot_skullaxe_blend4\"",
+    "\"anims/alin_crouch_shoot_skullaxe_blend5\"",
+    "\"anims/alin_crouch_shoot_skullaxe_blend6\"",
+    "\"anims/alin_crouch_shoot_skullaxe_blend7\"",
+    "\"anims/alin_crouch_shoot_skullaxe_blend8\"",
+    "\"anims/alin_crouch_shoot_skullaxe_blend9\"",
+    "fps 15",
+    "blend XR -90 90"
+   ]
+  },
+  {
+   "slot": 64,
+   "name": "ref_shoot_skullaxe",
+   "replaces": "ref_reload_c4",
+   "source": "tmp/alin.mdl:ref_shoot_skullaxe",
+   "lines": [
+    "\"anims/alin_ref_shoot_skullaxe_blend1\"",
+    "\"anims/alin_ref_shoot_skullaxe_blend2\"",
+    "\"anims/alin_ref_shoot_skullaxe_blend3\"",
+    "\"anims/alin_ref_shoot_skullaxe_blend4\"",
+    "\"anims/alin_ref_shoot_skullaxe_blend5\"",
+    "\"anims/alin_ref_shoot_skullaxe_blend6\"",
+    "\"anims/alin_ref_shoot_skullaxe_blend7\"",
+    "\"anims/alin_ref_shoot_skullaxe_blend8\"",
+    "\"anims/alin_ref_shoot_skullaxe_blend9\"",
+    "fps 30",
+    "loop",
+    "blend XR -90 90"
+   ]
+  },
+  {
+   "slot": 65,
+   "name": "crouch_aim_chainsaw",
+   "replaces": "crouch_aim_dualpistols",
+   "source": "tmp/alin.mdl:crouch_aim_chainsaw",
+   "lines": [
+    "\"anims/alin_crouch_aim_chainsaw_blend1\"",
+    "\"anims/alin_crouch_aim_chainsaw_blend2\"",
+    "\"anims/alin_crouch_aim_chainsaw_blend3\"",
+    "\"anims/alin_crouch_aim_chainsaw_blend4\"",
+    "\"anims/alin_crouch_aim_chainsaw_blend5\"",
+    "\"anims/alin_crouch_aim_chainsaw_blend6\"",
+    "\"anims/alin_crouch_aim_chainsaw_blend7\"",
+    "\"anims/alin_crouch_aim_chainsaw_blend8\"",
+    "\"anims/alin_crouch_aim_chainsaw_blend9\"",
+    "fps 30",
+    "loop",
+    "blend XR -90 90"
+   ]
+  },
+  {
+   "slot": 66,
+   "name": "crouch_shoot_chainsaw",
+   "replaces": "crouch_shoot_dualpistols",
+   "source": "tmp/alin.mdl:crouch_shoot2_chainsaw",
+   "lines": [
+    "\"anims/alin_crouch_shoot_chainsaw_blend1\"",
+    "\"anims/alin_crouch_shoot_chainsaw_blend2\"",
+    "\"anims/alin_crouch_shoot_chainsaw_blend3\"",
+    "\"anims/alin_crouch_shoot_chainsaw_blend4\"",
+    "\"anims/alin_crouch_shoot_chainsaw_blend5\"",
+    "\"anims/alin_crouch_shoot_chainsaw_blend6\"",
+    "\"anims/alin_crouch_shoot_chainsaw_blend7\"",
+    "\"anims/alin_crouch_shoot_chainsaw_blend8\"",
+    "\"anims/alin_crouch_shoot_chainsaw_blend9\"",
+    "fps 30",
+    "blend XR -90 90"
+   ]
+  },
+  {
+   "slot": 67,
+   "name": "ref_aim_chainsaw",
+   "replaces": "crouch_shoot2_dualpistols",
+   "source": "tmp/alin.mdl:ref_aim_chainsaw",
+   "lines": [
+    "\"anims/alin_ref_aim_chainsaw_blend1\"",
+    "\"anims/alin_ref_aim_chainsaw_blend2\"",
+    "\"anims/alin_ref_aim_chainsaw_blend3\"",
+    "\"anims/alin_ref_aim_chainsaw_blend4\"",
+    "\"anims/alin_ref_aim_chainsaw_blend5\"",
+    "\"anims/alin_ref_aim_chainsaw_blend6\"",
+    "\"anims/alin_ref_aim_chainsaw_blend7\"",
+    "\"anims/alin_ref_aim_chainsaw_blend8\"",
+    "\"anims/alin_ref_aim_chainsaw_blend9\"",
+    "fps 30",
+    "loop",
+    "blend XR -90 90"
+   ]
+  },
+  {
+   "slot": 68,
+   "name": "ref_shoot_chainsaw",
+   "replaces": "crouch_reload_dualpistols",
+   "source": "tmp/alin.mdl:ref_shoot2_chainsaw",
+   "lines": [
+    "\"anims/alin_ref_shoot_chainsaw_blend1\"",
+    "\"anims/alin_ref_shoot_chainsaw_blend2\"",
+    "\"anims/alin_ref_shoot_chainsaw_blend3\"",
+    "\"anims/alin_ref_shoot_chainsaw_blend4\"",
+    "\"anims/alin_ref_shoot_chainsaw_blend5\"",
+    "\"anims/alin_ref_shoot_chainsaw_blend6\"",
+    "\"anims/alin_ref_shoot_chainsaw_blend7\"",
+    "\"anims/alin_ref_shoot_chainsaw_blend8\"",
+    "\"anims/alin_ref_shoot_chainsaw_blend9\"",
+    "fps 30",
+    "loop",
+    "blend XR -90 90"
+   ]
+  },
+  {
+   "slot": 69,
+   "name": "crouch_aim_katana",
+   "replaces": "ref_aim_dualpistols",
+   "source": "tmp/alin.mdl:crouch_aim_katana",
+   "lines": [
+    "\"anims/alin_crouch_aim_katana_blend1\"",
+    "\"anims/alin_crouch_aim_katana_blend2\"",
+    "\"anims/alin_crouch_aim_katana_blend3\"",
+    "\"anims/alin_crouch_aim_katana_blend4\"",
+    "\"anims/alin_crouch_aim_katana_blend5\"",
+    "\"anims/alin_crouch_aim_katana_blend6\"",
+    "\"anims/alin_crouch_aim_katana_blend7\"",
+    "\"anims/alin_crouch_aim_katana_blend8\"",
+    "\"anims/alin_crouch_aim_katana_blend9\"",
+    "fps 12",
+    "loop",
+    "blend XR -90 90"
+   ]
+  },
+  {
+   "slot": 70,
+   "name": "crouch_shoot_katana",
+   "replaces": "ref_shoot_dualpistols",
+   "source": "tmp/alin.mdl:crouch_shoot_katana",
+   "lines": [
+    "\"anims/alin_crouch_shoot_katana_blend1\"",
+    "\"anims/alin_crouch_shoot_katana_blend2\"",
+    "\"anims/alin_crouch_shoot_katana_blend3\"",
+    "\"anims/alin_crouch_shoot_katana_blend4\"",
+    "\"anims/alin_crouch_shoot_katana_blend5\"",
+    "\"anims/alin_crouch_shoot_katana_blend6\"",
+    "\"anims/alin_crouch_shoot_katana_blend7\"",
+    "\"anims/alin_crouch_shoot_katana_blend8\"",
+    "\"anims/alin_crouch_shoot_katana_blend9\"",
+    "fps 30",
+    "blend XR -90 90"
+   ]
+  },
+  {
+   "slot": 71,
+   "name": "ref_aim_katana",
+   "replaces": "ref_shoot2_dualpistols",
+   "source": "tmp/alin.mdl:ref_aim_katana",
+   "lines": [
+    "\"anims/alin_ref_aim_katana_blend1\"",
+    "\"anims/alin_ref_aim_katana_blend2\"",
+    "\"anims/alin_ref_aim_katana_blend3\"",
+    "\"anims/alin_ref_aim_katana_blend4\"",
+    "\"anims/alin_ref_aim_katana_blend5\"",
+    "\"anims/alin_ref_aim_katana_blend6\"",
+    "\"anims/alin_ref_aim_katana_blend7\"",
+    "\"anims/alin_ref_aim_katana_blend8\"",
+    "\"anims/alin_ref_aim_katana_blend9\"",
+    "fps 12",
+    "loop",
+    "blend XR -90 90"
+   ]
+  },
+  {
+   "slot": 72,
+   "name": "ref_shoot_katana",
+   "replaces": "ref_reload_dualpistols",
+   "source": "tmp/alin.mdl:ref_shoot_katana",
+   "lines": [
+    "\"anims/alin_ref_shoot_katana_blend1\"",
+    "\"anims/alin_ref_shoot_katana_blend2\"",
+    "\"anims/alin_ref_shoot_katana_blend3\"",
+    "\"anims/alin_ref_shoot_katana_blend4\"",
+    "\"anims/alin_ref_shoot_katana_blend5\"",
+    "\"anims/alin_ref_shoot_katana_blend6\"",
+    "\"anims/alin_ref_shoot_katana_blend7\"",
+    "\"anims/alin_ref_shoot_katana_blend8\"",
+    "\"anims/alin_ref_shoot_katana_blend9\"",
+    "fps 30",
+    "blend XR -90 90"
+   ]
+  },
+  {
    "slot": 83,
    "name": "crouch_aim_hammer",
    "replaces": "crouch_aim_shieldgren",
@@ -279,2045 +515,6 @@
    "source": "tmp/alin.mdl:ref_reload_at4",
    "lines": [
     "\"anims/alin_ref_reload_at4\"",
-    "fps 30"
-   ]
-  },
-  {
-   "slot": 54,
-   "name": "ref_aim_mountgun",
-   "replaces": "I_am_a_stupid_placeholder",
-   "source": "tmp/alin.mdl:ref_aim_mountgun",
-   "lines": [
-    "\"anims/alin_ref_aim_mountgun_blend1\"",
-    "\"anims/alin_ref_aim_mountgun_blend2\"",
-    "\"anims/alin_ref_aim_mountgun_blend3\"",
-    "\"anims/alin_ref_aim_mountgun_blend4\"",
-    "\"anims/alin_ref_aim_mountgun_blend5\"",
-    "\"anims/alin_ref_aim_mountgun_blend6\"",
-    "\"anims/alin_ref_aim_mountgun_blend7\"",
-    "\"anims/alin_ref_aim_mountgun_blend8\"",
-    "\"anims/alin_ref_aim_mountgun_blend9\"",
-    "fps 10",
-    "loop",
-    "blend XR -90 90"
-   ]
-  },
-  {
-   "slot": 55,
-   "name": "ref_shoot_mountgun",
-   "replaces": "so_am_I",
-   "source": "tmp/alin.mdl:ref_shoot_mountgun",
-   "lines": [
-    "\"anims/alin_ref_shoot_mountgun_blend1\"",
-    "\"anims/alin_ref_shoot_mountgun_blend2\"",
-    "\"anims/alin_ref_shoot_mountgun_blend3\"",
-    "\"anims/alin_ref_shoot_mountgun_blend4\"",
-    "\"anims/alin_ref_shoot_mountgun_blend5\"",
-    "\"anims/alin_ref_shoot_mountgun_blend6\"",
-    "\"anims/alin_ref_shoot_mountgun_blend7\"",
-    "\"anims/alin_ref_shoot_mountgun_blend8\"",
-    "\"anims/alin_ref_shoot_mountgun_blend9\"",
-    "fps 30",
-    "loop",
-    "blend XR -90 90",
-    "{ event 5001 0 \"50\" }"
-   ]
-  },
-  {
-   "slot": 111,
-   "name": "crouch_aim_katana",
-   "replaces": "",
-   "source": "tmp/alin.mdl:crouch_aim_katana",
-   "lines": [
-    "\"anims/alin_crouch_aim_katana_blend1\"",
-    "\"anims/alin_crouch_aim_katana_blend2\"",
-    "\"anims/alin_crouch_aim_katana_blend3\"",
-    "\"anims/alin_crouch_aim_katana_blend4\"",
-    "\"anims/alin_crouch_aim_katana_blend5\"",
-    "\"anims/alin_crouch_aim_katana_blend6\"",
-    "\"anims/alin_crouch_aim_katana_blend7\"",
-    "\"anims/alin_crouch_aim_katana_blend8\"",
-    "\"anims/alin_crouch_aim_katana_blend9\"",
-    "fps 12",
-    "loop",
-    "blend XR -90 90"
-   ]
-  },
-  {
-   "slot": 112,
-   "name": "crouch_shoot_katana",
-   "replaces": "",
-   "source": "tmp/alin.mdl:crouch_shoot_katana",
-   "lines": [
-    "\"anims/alin_crouch_shoot_katana_blend1\"",
-    "\"anims/alin_crouch_shoot_katana_blend2\"",
-    "\"anims/alin_crouch_shoot_katana_blend3\"",
-    "\"anims/alin_crouch_shoot_katana_blend4\"",
-    "\"anims/alin_crouch_shoot_katana_blend5\"",
-    "\"anims/alin_crouch_shoot_katana_blend6\"",
-    "\"anims/alin_crouch_shoot_katana_blend7\"",
-    "\"anims/alin_crouch_shoot_katana_blend8\"",
-    "\"anims/alin_crouch_shoot_katana_blend9\"",
-    "fps 30",
-    "blend XR -90 90"
-   ]
-  },
-  {
-   "slot": 113,
-   "name": "ref_aim_katana",
-   "replaces": "",
-   "source": "tmp/alin.mdl:ref_aim_katana",
-   "lines": [
-    "\"anims/alin_ref_aim_katana_blend1\"",
-    "\"anims/alin_ref_aim_katana_blend2\"",
-    "\"anims/alin_ref_aim_katana_blend3\"",
-    "\"anims/alin_ref_aim_katana_blend4\"",
-    "\"anims/alin_ref_aim_katana_blend5\"",
-    "\"anims/alin_ref_aim_katana_blend6\"",
-    "\"anims/alin_ref_aim_katana_blend7\"",
-    "\"anims/alin_ref_aim_katana_blend8\"",
-    "\"anims/alin_ref_aim_katana_blend9\"",
-    "fps 12",
-    "loop",
-    "blend XR -90 90"
-   ]
-  },
-  {
-   "slot": 114,
-   "name": "ref_shoot_katana",
-   "replaces": "",
-   "source": "tmp/alin.mdl:ref_shoot_katana",
-   "lines": [
-    "\"anims/alin_ref_shoot_katana_blend1\"",
-    "\"anims/alin_ref_shoot_katana_blend2\"",
-    "\"anims/alin_ref_shoot_katana_blend3\"",
-    "\"anims/alin_ref_shoot_katana_blend4\"",
-    "\"anims/alin_ref_shoot_katana_blend5\"",
-    "\"anims/alin_ref_shoot_katana_blend6\"",
-    "\"anims/alin_ref_shoot_katana_blend7\"",
-    "\"anims/alin_ref_shoot_katana_blend8\"",
-    "\"anims/alin_ref_shoot_katana_blend9\"",
-    "fps 30",
-    "blend XR -90 90"
-   ]
-  },
-  {
-   "slot": 115,
-   "name": "crouch_aim_skullaxe",
-   "replaces": "",
-   "source": "tmp/alin.mdl:crouch_aim_skullaxe",
-   "lines": [
-    "\"anims/alin_crouch_aim_skullaxe_blend1\"",
-    "\"anims/alin_crouch_aim_skullaxe_blend2\"",
-    "\"anims/alin_crouch_aim_skullaxe_blend3\"",
-    "\"anims/alin_crouch_aim_skullaxe_blend4\"",
-    "\"anims/alin_crouch_aim_skullaxe_blend5\"",
-    "\"anims/alin_crouch_aim_skullaxe_blend6\"",
-    "\"anims/alin_crouch_aim_skullaxe_blend7\"",
-    "\"anims/alin_crouch_aim_skullaxe_blend8\"",
-    "\"anims/alin_crouch_aim_skullaxe_blend9\"",
-    "fps 12",
-    "loop",
-    "blend XR -90 90"
-   ]
-  },
-  {
-   "slot": 116,
-   "name": "crouch_shoot_skullaxe",
-   "replaces": "",
-   "source": "tmp/alin.mdl:crouch_shoot_skullaxe",
-   "lines": [
-    "\"anims/alin_crouch_shoot_skullaxe_blend1\"",
-    "\"anims/alin_crouch_shoot_skullaxe_blend2\"",
-    "\"anims/alin_crouch_shoot_skullaxe_blend3\"",
-    "\"anims/alin_crouch_shoot_skullaxe_blend4\"",
-    "\"anims/alin_crouch_shoot_skullaxe_blend5\"",
-    "\"anims/alin_crouch_shoot_skullaxe_blend6\"",
-    "\"anims/alin_crouch_shoot_skullaxe_blend7\"",
-    "\"anims/alin_crouch_shoot_skullaxe_blend8\"",
-    "\"anims/alin_crouch_shoot_skullaxe_blend9\"",
-    "fps 15",
-    "blend XR -90 90"
-   ]
-  },
-  {
-   "slot": 117,
-   "name": "ref_aim_skullaxe",
-   "replaces": "",
-   "source": "tmp/alin.mdl:ref_aim_skullaxe",
-   "lines": [
-    "\"anims/alin_ref_aim_skullaxe_blend1\"",
-    "\"anims/alin_ref_aim_skullaxe_blend2\"",
-    "\"anims/alin_ref_aim_skullaxe_blend3\"",
-    "\"anims/alin_ref_aim_skullaxe_blend4\"",
-    "\"anims/alin_ref_aim_skullaxe_blend5\"",
-    "\"anims/alin_ref_aim_skullaxe_blend6\"",
-    "\"anims/alin_ref_aim_skullaxe_blend7\"",
-    "\"anims/alin_ref_aim_skullaxe_blend8\"",
-    "\"anims/alin_ref_aim_skullaxe_blend9\"",
-    "fps 12",
-    "loop",
-    "blend XR -90 90"
-   ]
-  },
-  {
-   "slot": 118,
-   "name": "ref_shoot_skullaxe",
-   "replaces": "",
-   "source": "tmp/alin.mdl:ref_shoot_skullaxe",
-   "lines": [
-    "\"anims/alin_ref_shoot_skullaxe_blend1\"",
-    "\"anims/alin_ref_shoot_skullaxe_blend2\"",
-    "\"anims/alin_ref_shoot_skullaxe_blend3\"",
-    "\"anims/alin_ref_shoot_skullaxe_blend4\"",
-    "\"anims/alin_ref_shoot_skullaxe_blend5\"",
-    "\"anims/alin_ref_shoot_skullaxe_blend6\"",
-    "\"anims/alin_ref_shoot_skullaxe_blend7\"",
-    "\"anims/alin_ref_shoot_skullaxe_blend8\"",
-    "\"anims/alin_ref_shoot_skullaxe_blend9\"",
-    "fps 30",
-    "loop",
-    "blend XR -90 90"
-   ]
-  },
-  {
-   "slot": 119,
-   "name": "ref_aim_dragontail",
-   "replaces": "",
-   "source": "tmp/alin.mdl:ref_aim_dragontail",
-   "lines": [
-    "\"anims/alin_ref_aim_dragontail_blend1\"",
-    "\"anims/alin_ref_aim_dragontail_blend2\"",
-    "\"anims/alin_ref_aim_dragontail_blend3\"",
-    "\"anims/alin_ref_aim_dragontail_blend4\"",
-    "\"anims/alin_ref_aim_dragontail_blend5\"",
-    "\"anims/alin_ref_aim_dragontail_blend6\"",
-    "\"anims/alin_ref_aim_dragontail_blend7\"",
-    "\"anims/alin_ref_aim_dragontail_blend8\"",
-    "\"anims/alin_ref_aim_dragontail_blend9\"",
-    "fps 5",
-    "loop",
-    "blend XR -90 90"
-   ]
-  },
-  {
-   "slot": 120,
-   "name": "ref_shoot_dragontail",
-   "replaces": "",
-   "source": "tmp/alin.mdl:ref_shoot_dragontail",
-   "lines": [
-    "\"anims/alin_ref_shoot_dragontail_blend1\"",
-    "\"anims/alin_ref_shoot_dragontail_blend2\"",
-    "\"anims/alin_ref_shoot_dragontail_blend3\"",
-    "\"anims/alin_ref_shoot_dragontail_blend4\"",
-    "\"anims/alin_ref_shoot_dragontail_blend5\"",
-    "\"anims/alin_ref_shoot_dragontail_blend6\"",
-    "\"anims/alin_ref_shoot_dragontail_blend7\"",
-    "\"anims/alin_ref_shoot_dragontail_blend8\"",
-    "\"anims/alin_ref_shoot_dragontail_blend9\"",
-    "fps 30",
-    "loop",
-    "blend XR -90 90"
-   ]
-  },
-  {
-   "slot": 121,
-   "name": "crouch_aim_dragontail",
-   "replaces": "",
-   "source": "tmp/alin.mdl:crouch_aim_dragontail",
-   "lines": [
-    "\"anims/alin_crouch_aim_dragontail_blend1\"",
-    "\"anims/alin_crouch_aim_dragontail_blend2\"",
-    "\"anims/alin_crouch_aim_dragontail_blend3\"",
-    "\"anims/alin_crouch_aim_dragontail_blend4\"",
-    "\"anims/alin_crouch_aim_dragontail_blend5\"",
-    "\"anims/alin_crouch_aim_dragontail_blend6\"",
-    "\"anims/alin_crouch_aim_dragontail_blend7\"",
-    "\"anims/alin_crouch_aim_dragontail_blend8\"",
-    "\"anims/alin_crouch_aim_dragontail_blend9\"",
-    "fps 5",
-    "loop",
-    "blend XR -90 90"
-   ]
-  },
-  {
-   "slot": 122,
-   "name": "crouch_shoot_dragontail",
-   "replaces": "",
-   "source": "tmp/alin.mdl:crouch_shoot_dragontail",
-   "lines": [
-    "\"anims/alin_crouch_shoot_dragontail_blend1\"",
-    "\"anims/alin_crouch_shoot_dragontail_blend2\"",
-    "\"anims/alin_crouch_shoot_dragontail_blend3\"",
-    "\"anims/alin_crouch_shoot_dragontail_blend4\"",
-    "\"anims/alin_crouch_shoot_dragontail_blend5\"",
-    "\"anims/alin_crouch_shoot_dragontail_blend6\"",
-    "\"anims/alin_crouch_shoot_dragontail_blend7\"",
-    "\"anims/alin_crouch_shoot_dragontail_blend8\"",
-    "\"anims/alin_crouch_shoot_dragontail_blend9\"",
-    "fps 30",
-    "blend XR -90 90"
-   ]
-  },
-  {
-   "slot": 123,
-   "name": "crouch_aim_slingshot",
-   "replaces": "",
-   "source": "tmp/alin.mdl:crouch_aim_slingshot",
-   "lines": [
-    "\"anims/alin_crouch_aim_slingshot_blend1\"",
-    "\"anims/alin_crouch_aim_slingshot_blend2\"",
-    "\"anims/alin_crouch_aim_slingshot_blend3\"",
-    "\"anims/alin_crouch_aim_slingshot_blend4\"",
-    "\"anims/alin_crouch_aim_slingshot_blend5\"",
-    "\"anims/alin_crouch_aim_slingshot_blend6\"",
-    "\"anims/alin_crouch_aim_slingshot_blend7\"",
-    "\"anims/alin_crouch_aim_slingshot_blend8\"",
-    "\"anims/alin_crouch_aim_slingshot_blend9\"",
-    "fps 30",
-    "loop",
-    "blend XR -90 90"
-   ]
-  },
-  {
-   "slot": 124,
-   "name": "crouch_shoot_slingshot",
-   "replaces": "",
-   "source": "tmp/alin.mdl:crouch_shoot_slingshot",
-   "lines": [
-    "\"anims/alin_crouch_shoot_slingshot_blend1\"",
-    "\"anims/alin_crouch_shoot_slingshot_blend2\"",
-    "\"anims/alin_crouch_shoot_slingshot_blend3\"",
-    "\"anims/alin_crouch_shoot_slingshot_blend4\"",
-    "\"anims/alin_crouch_shoot_slingshot_blend5\"",
-    "\"anims/alin_crouch_shoot_slingshot_blend6\"",
-    "\"anims/alin_crouch_shoot_slingshot_blend7\"",
-    "\"anims/alin_crouch_shoot_slingshot_blend8\"",
-    "\"anims/alin_crouch_shoot_slingshot_blend9\"",
-    "fps 30",
-    "blend XR -90 90",
-    "{ event 5001 1 \"50\" }"
-   ]
-  },
-  {
-   "slot": 125,
-   "name": "crouch_reload_slingshot",
-   "replaces": "",
-   "source": "tmp/alin.mdl:crouch_reload_slingshot",
-   "lines": [
-    "\"anims/alin_crouch_reload_slingshot\"",
-    "fps 30"
-   ]
-  },
-  {
-   "slot": 126,
-   "name": "ref_aim_slingshot",
-   "replaces": "",
-   "source": "tmp/alin.mdl:ref_aim_slingshot",
-   "lines": [
-    "\"anims/alin_ref_aim_slingshot_blend1\"",
-    "\"anims/alin_ref_aim_slingshot_blend2\"",
-    "\"anims/alin_ref_aim_slingshot_blend3\"",
-    "\"anims/alin_ref_aim_slingshot_blend4\"",
-    "\"anims/alin_ref_aim_slingshot_blend5\"",
-    "\"anims/alin_ref_aim_slingshot_blend6\"",
-    "\"anims/alin_ref_aim_slingshot_blend7\"",
-    "\"anims/alin_ref_aim_slingshot_blend8\"",
-    "\"anims/alin_ref_aim_slingshot_blend9\"",
-    "fps 30",
-    "loop",
-    "blend XR -90 90"
-   ]
-  },
-  {
-   "slot": 127,
-   "name": "ref_shoot_slingshot",
-   "replaces": "",
-   "source": "tmp/alin.mdl:ref_shoot_slingshot",
-   "lines": [
-    "\"anims/alin_ref_shoot_slingshot_blend1\"",
-    "\"anims/alin_ref_shoot_slingshot_blend2\"",
-    "\"anims/alin_ref_shoot_slingshot_blend3\"",
-    "\"anims/alin_ref_shoot_slingshot_blend4\"",
-    "\"anims/alin_ref_shoot_slingshot_blend5\"",
-    "\"anims/alin_ref_shoot_slingshot_blend6\"",
-    "\"anims/alin_ref_shoot_slingshot_blend7\"",
-    "\"anims/alin_ref_shoot_slingshot_blend8\"",
-    "\"anims/alin_ref_shoot_slingshot_blend9\"",
-    "fps 30",
-    "blend XR -90 90",
-    "{ event 5001 1 \"50\" }"
-   ]
-  },
-  {
-   "slot": 128,
-   "name": "ref_reload_slingshot",
-   "replaces": "",
-   "source": "tmp/alin.mdl:ref_reload_slingshot",
-   "lines": [
-    "\"anims/alin_ref_reload_slingshot\"",
-    "fps 30"
-   ]
-  },
-  {
-   "slot": 129,
-   "name": "emotion01",
-   "replaces": "",
-   "source": "tmp/alin.mdl:emotion01",
-   "lines": [
-    "\"anims/alin_emotion01\"",
-    "fps 30",
-    "loop"
-   ]
-  },
-  {
-   "slot": 130,
-   "name": "emotion02",
-   "replaces": "",
-   "source": "tmp/alin.mdl:emotion02",
-   "lines": [
-    "\"anims/alin_emotion02\"",
-    "fps 30",
-    "loop"
-   ]
-  },
-  {
-   "slot": 131,
-   "name": "emotion03",
-   "replaces": "",
-   "source": "tmp/alin.mdl:emotion03",
-   "lines": [
-    "\"anims/alin_emotion03\"",
-    "fps 30",
-    "loop"
-   ]
-  },
-  {
-   "slot": 132,
-   "name": "emotion04",
-   "replaces": "",
-   "source": "tmp/alin.mdl:emotion04",
-   "lines": [
-    "\"anims/alin_emotion04\"",
-    "fps 30",
-    "loop"
-   ]
-  },
-  {
-   "slot": 133,
-   "name": "emotion05",
-   "replaces": "",
-   "source": "tmp/alin.mdl:emotion05",
-   "lines": [
-    "\"anims/alin_emotion05\"",
-    "fps 30",
-    "loop"
-   ]
-  },
-  {
-   "slot": 134,
-   "name": "emotion06",
-   "replaces": "",
-   "source": "tmp/alin.mdl:emotion06",
-   "lines": [
-    "\"anims/alin_emotion06\"",
-    "fps 30",
-    "loop"
-   ]
-  },
-  {
-   "slot": 135,
-   "name": "emotion07",
-   "replaces": "",
-   "source": "tmp/alin.mdl:emotion11",
-   "lines": [
-    "\"anims/alin_emotion07\"",
-    "fps 30"
-   ]
-  },
-  {
-   "slot": 136,
-   "name": "crouch_aim_sfmg",
-   "replaces": "",
-   "source": "tmp/alin.mdl:crouch_aim_sfmg",
-   "lines": [
-    "\"anims/alin_crouch_aim_sfmg_blend1\"",
-    "\"anims/alin_crouch_aim_sfmg_blend2\"",
-    "\"anims/alin_crouch_aim_sfmg_blend3\"",
-    "\"anims/alin_crouch_aim_sfmg_blend4\"",
-    "\"anims/alin_crouch_aim_sfmg_blend5\"",
-    "\"anims/alin_crouch_aim_sfmg_blend6\"",
-    "\"anims/alin_crouch_aim_sfmg_blend7\"",
-    "\"anims/alin_crouch_aim_sfmg_blend8\"",
-    "\"anims/alin_crouch_aim_sfmg_blend9\"",
-    "fps 10",
-    "loop",
-    "blend XR -90 90"
-   ]
-  },
-  {
-   "slot": 137,
-   "name": "crouch_shoot_sfmg",
-   "replaces": "",
-   "source": "tmp/alin.mdl:crouch_shoot_sfmg",
-   "lines": [
-    "\"anims/alin_crouch_shoot_sfmg_blend1\"",
-    "\"anims/alin_crouch_shoot_sfmg_blend2\"",
-    "\"anims/alin_crouch_shoot_sfmg_blend3\"",
-    "\"anims/alin_crouch_shoot_sfmg_blend4\"",
-    "\"anims/alin_crouch_shoot_sfmg_blend5\"",
-    "\"anims/alin_crouch_shoot_sfmg_blend6\"",
-    "\"anims/alin_crouch_shoot_sfmg_blend7\"",
-    "\"anims/alin_crouch_shoot_sfmg_blend8\"",
-    "\"anims/alin_crouch_shoot_sfmg_blend9\"",
-    "fps 30",
-    "loop",
-    "blend XR -90 90",
-    "{ event 5001 0 \"50\" }"
-   ]
-  },
-  {
-   "slot": 138,
-   "name": "crouch_reload_sfmg",
-   "replaces": "",
-   "source": "tmp/alin.mdl:crouch_reload_sfmg",
-   "lines": [
-    "\"anims/alin_crouch_reload_sfmg\"",
-    "fps 30"
-   ]
-  },
-  {
-   "slot": 139,
-   "name": "ref_aim_sfmg",
-   "replaces": "",
-   "source": "tmp/alin.mdl:ref_aim_sfmg",
-   "lines": [
-    "\"anims/alin_ref_aim_sfmg_blend1\"",
-    "\"anims/alin_ref_aim_sfmg_blend2\"",
-    "\"anims/alin_ref_aim_sfmg_blend3\"",
-    "\"anims/alin_ref_aim_sfmg_blend4\"",
-    "\"anims/alin_ref_aim_sfmg_blend5\"",
-    "\"anims/alin_ref_aim_sfmg_blend6\"",
-    "\"anims/alin_ref_aim_sfmg_blend7\"",
-    "\"anims/alin_ref_aim_sfmg_blend8\"",
-    "\"anims/alin_ref_aim_sfmg_blend9\"",
-    "fps 10",
-    "loop",
-    "blend XR -90 90"
-   ]
-  },
-  {
-   "slot": 140,
-   "name": "ref_shoot_sfmg",
-   "replaces": "",
-   "source": "tmp/alin.mdl:ref_shoot_sfmg",
-   "lines": [
-    "\"anims/alin_ref_shoot_sfmg_blend1\"",
-    "\"anims/alin_ref_shoot_sfmg_blend2\"",
-    "\"anims/alin_ref_shoot_sfmg_blend3\"",
-    "\"anims/alin_ref_shoot_sfmg_blend4\"",
-    "\"anims/alin_ref_shoot_sfmg_blend5\"",
-    "\"anims/alin_ref_shoot_sfmg_blend6\"",
-    "\"anims/alin_ref_shoot_sfmg_blend7\"",
-    "\"anims/alin_ref_shoot_sfmg_blend8\"",
-    "\"anims/alin_ref_shoot_sfmg_blend9\"",
-    "fps 30",
-    "loop",
-    "blend XR -90 90",
-    "{ event 5001 0 \"50\" }"
-   ]
-  },
-  {
-   "slot": 141,
-   "name": "ref_reload_sfmg",
-   "replaces": "",
-   "source": "tmp/alin.mdl:ref_reload_sfmg",
-   "lines": [
-    "\"anims/alin_ref_reload_sfmg\"",
-    "fps 30"
-   ]
-  },
-  {
-   "slot": 142,
-   "name": "ref_aim_tomahawk",
-   "replaces": "",
-   "source": "tmp/alin.mdl:ref_aim_tomahawk",
-   "lines": [
-    "\"anims/alin_ref_aim_tomahawk_blend1\"",
-    "\"anims/alin_ref_aim_tomahawk_blend2\"",
-    "\"anims/alin_ref_aim_tomahawk_blend3\"",
-    "\"anims/alin_ref_aim_tomahawk_blend4\"",
-    "\"anims/alin_ref_aim_tomahawk_blend5\"",
-    "\"anims/alin_ref_aim_tomahawk_blend6\"",
-    "\"anims/alin_ref_aim_tomahawk_blend7\"",
-    "\"anims/alin_ref_aim_tomahawk_blend8\"",
-    "\"anims/alin_ref_aim_tomahawk_blend9\"",
-    "fps 5",
-    "loop",
-    "blend XR -90 90"
-   ]
-  },
-  {
-   "slot": 143,
-   "name": "ref_shoot_tomahawk",
-   "replaces": "",
-   "source": "tmp/alin.mdl:ref_shoot_tomahawk",
-   "lines": [
-    "\"anims/alin_ref_shoot_tomahawk_blend1\"",
-    "\"anims/alin_ref_shoot_tomahawk_blend2\"",
-    "\"anims/alin_ref_shoot_tomahawk_blend3\"",
-    "\"anims/alin_ref_shoot_tomahawk_blend4\"",
-    "\"anims/alin_ref_shoot_tomahawk_blend5\"",
-    "\"anims/alin_ref_shoot_tomahawk_blend6\"",
-    "\"anims/alin_ref_shoot_tomahawk_blend7\"",
-    "\"anims/alin_ref_shoot_tomahawk_blend8\"",
-    "\"anims/alin_ref_shoot_tomahawk_blend9\"",
-    "fps 30",
-    "loop",
-    "blend XR -90 90"
-   ]
-  },
-  {
-   "slot": 144,
-   "name": "crouch_aim_tomahawk",
-   "replaces": "",
-   "source": "tmp/alin.mdl:crouch_aim_tomahawk",
-   "lines": [
-    "\"anims/alin_crouch_aim_tomahawk_blend1\"",
-    "\"anims/alin_crouch_aim_tomahawk_blend2\"",
-    "\"anims/alin_crouch_aim_tomahawk_blend3\"",
-    "\"anims/alin_crouch_aim_tomahawk_blend4\"",
-    "\"anims/alin_crouch_aim_tomahawk_blend5\"",
-    "\"anims/alin_crouch_aim_tomahawk_blend6\"",
-    "\"anims/alin_crouch_aim_tomahawk_blend7\"",
-    "\"anims/alin_crouch_aim_tomahawk_blend8\"",
-    "\"anims/alin_crouch_aim_tomahawk_blend9\"",
-    "fps 5",
-    "loop",
-    "blend XR -90 90"
-   ]
-  },
-  {
-   "slot": 145,
-   "name": "crouch_shoot_tomahawk",
-   "replaces": "",
-   "source": "tmp/alin.mdl:crouch_shoot_tomahawk",
-   "lines": [
-    "\"anims/alin_crouch_shoot_tomahawk_blend1\"",
-    "\"anims/alin_crouch_shoot_tomahawk_blend2\"",
-    "\"anims/alin_crouch_shoot_tomahawk_blend3\"",
-    "\"anims/alin_crouch_shoot_tomahawk_blend4\"",
-    "\"anims/alin_crouch_shoot_tomahawk_blend5\"",
-    "\"anims/alin_crouch_shoot_tomahawk_blend6\"",
-    "\"anims/alin_crouch_shoot_tomahawk_blend7\"",
-    "\"anims/alin_crouch_shoot_tomahawk_blend8\"",
-    "\"anims/alin_crouch_shoot_tomahawk_blend9\"",
-    "fps 30",
-    "blend XR -90 90"
-   ]
-  },
-  {
-   "slot": 146,
-   "name": "crouch_aim_violingun",
-   "replaces": "",
-   "source": "tmp/alin.mdl:crouch_aim_violingun",
-   "lines": [
-    "\"anims/alin_crouch_aim_violingun_blend1\"",
-    "\"anims/alin_crouch_aim_violingun_blend2\"",
-    "\"anims/alin_crouch_aim_violingun_blend3\"",
-    "\"anims/alin_crouch_aim_violingun_blend4\"",
-    "\"anims/alin_crouch_aim_violingun_blend5\"",
-    "\"anims/alin_crouch_aim_violingun_blend6\"",
-    "\"anims/alin_crouch_aim_violingun_blend7\"",
-    "\"anims/alin_crouch_aim_violingun_blend8\"",
-    "\"anims/alin_crouch_aim_violingun_blend9\"",
-    "fps 30",
-    "loop",
-    "blend XR -90 90"
-   ]
-  },
-  {
-   "slot": 147,
-   "name": "crouch_shoot_violingun",
-   "replaces": "",
-   "source": "tmp/alin.mdl:crouch_shoot_violingun",
-   "lines": [
-    "\"anims/alin_crouch_shoot_violingun_blend1\"",
-    "\"anims/alin_crouch_shoot_violingun_blend2\"",
-    "\"anims/alin_crouch_shoot_violingun_blend3\"",
-    "\"anims/alin_crouch_shoot_violingun_blend4\"",
-    "\"anims/alin_crouch_shoot_violingun_blend5\"",
-    "\"anims/alin_crouch_shoot_violingun_blend6\"",
-    "\"anims/alin_crouch_shoot_violingun_blend7\"",
-    "\"anims/alin_crouch_shoot_violingun_blend8\"",
-    "\"anims/alin_crouch_shoot_violingun_blend9\"",
-    "fps 30",
-    "blend XR -90 90",
-    "{ event 5001 0 \"40\" }"
-   ]
-  },
-  {
-   "slot": 148,
-   "name": "crouch_reload_violingun",
-   "replaces": "",
-   "source": "tmp/alin.mdl:crouch_reload_violingun",
-   "lines": [
-    "\"anims/alin_crouch_reload_violingun\"",
-    "fps 30"
-   ]
-  },
-  {
-   "slot": 149,
-   "name": "ref_aim_violingun",
-   "replaces": "",
-   "source": "tmp/alin.mdl:ref_aim_violingun",
-   "lines": [
-    "\"anims/alin_ref_aim_violingun_blend1\"",
-    "\"anims/alin_ref_aim_violingun_blend2\"",
-    "\"anims/alin_ref_aim_violingun_blend3\"",
-    "\"anims/alin_ref_aim_violingun_blend4\"",
-    "\"anims/alin_ref_aim_violingun_blend5\"",
-    "\"anims/alin_ref_aim_violingun_blend6\"",
-    "\"anims/alin_ref_aim_violingun_blend7\"",
-    "\"anims/alin_ref_aim_violingun_blend8\"",
-    "\"anims/alin_ref_aim_violingun_blend9\"",
-    "fps 30",
-    "loop",
-    "blend XR -90 90"
-   ]
-  },
-  {
-   "slot": 150,
-   "name": "ref_shoot_violingun",
-   "replaces": "",
-   "source": "tmp/alin.mdl:ref_shoot_violingun",
-   "lines": [
-    "\"anims/alin_ref_shoot_violingun_blend1\"",
-    "\"anims/alin_ref_shoot_violingun_blend2\"",
-    "\"anims/alin_ref_shoot_violingun_blend3\"",
-    "\"anims/alin_ref_shoot_violingun_blend4\"",
-    "\"anims/alin_ref_shoot_violingun_blend5\"",
-    "\"anims/alin_ref_shoot_violingun_blend6\"",
-    "\"anims/alin_ref_shoot_violingun_blend7\"",
-    "\"anims/alin_ref_shoot_violingun_blend8\"",
-    "\"anims/alin_ref_shoot_violingun_blend9\"",
-    "fps 30",
-    "blend XR -90 90",
-    "{ event 5001 0 \"40\" }"
-   ]
-  },
-  {
-   "slot": 151,
-   "name": "ref_reload_violingun",
-   "replaces": "",
-   "source": "tmp/alin.mdl:ref_reload_violingun",
-   "lines": [
-    "\"anims/alin_ref_reload_violingun\"",
-    "fps 30"
-   ]
-  },
-  {
-   "slot": 152,
-   "name": "ref_aim_nataknife",
-   "replaces": "",
-   "source": "tmp/alin.mdl:ref_aim_nataknife",
-   "lines": [
-    "\"anims/alin_ref_aim_nataknife_blend1\"",
-    "\"anims/alin_ref_aim_nataknife_blend2\"",
-    "\"anims/alin_ref_aim_nataknife_blend3\"",
-    "\"anims/alin_ref_aim_nataknife_blend4\"",
-    "\"anims/alin_ref_aim_nataknife_blend5\"",
-    "\"anims/alin_ref_aim_nataknife_blend6\"",
-    "\"anims/alin_ref_aim_nataknife_blend7\"",
-    "\"anims/alin_ref_aim_nataknife_blend8\"",
-    "\"anims/alin_ref_aim_nataknife_blend9\"",
-    "fps 5",
-    "loop",
-    "blend XR -90 90"
-   ]
-  },
-  {
-   "slot": 153,
-   "name": "ref_shoot_nataknife",
-   "replaces": "",
-   "source": "tmp/alin.mdl:ref_shoot_nataknife",
-   "lines": [
-    "\"anims/alin_ref_shoot_nataknife_blend1\"",
-    "\"anims/alin_ref_shoot_nataknife_blend2\"",
-    "\"anims/alin_ref_shoot_nataknife_blend3\"",
-    "\"anims/alin_ref_shoot_nataknife_blend4\"",
-    "\"anims/alin_ref_shoot_nataknife_blend5\"",
-    "\"anims/alin_ref_shoot_nataknife_blend6\"",
-    "\"anims/alin_ref_shoot_nataknife_blend7\"",
-    "\"anims/alin_ref_shoot_nataknife_blend8\"",
-    "\"anims/alin_ref_shoot_nataknife_blend9\"",
-    "fps 30",
-    "loop",
-    "blend XR -90 90"
-   ]
-  },
-  {
-   "slot": 154,
-   "name": "crouch_aim_nataknife",
-   "replaces": "",
-   "source": "tmp/alin.mdl:crouch_aim_nataknife",
-   "lines": [
-    "\"anims/alin_crouch_aim_nataknife_blend1\"",
-    "\"anims/alin_crouch_aim_nataknife_blend2\"",
-    "\"anims/alin_crouch_aim_nataknife_blend3\"",
-    "\"anims/alin_crouch_aim_nataknife_blend4\"",
-    "\"anims/alin_crouch_aim_nataknife_blend5\"",
-    "\"anims/alin_crouch_aim_nataknife_blend6\"",
-    "\"anims/alin_crouch_aim_nataknife_blend7\"",
-    "\"anims/alin_crouch_aim_nataknife_blend8\"",
-    "\"anims/alin_crouch_aim_nataknife_blend9\"",
-    "fps 5",
-    "loop",
-    "blend XR -90 90"
-   ]
-  },
-  {
-   "slot": 155,
-   "name": "crouch_shoot_nataknife",
-   "replaces": "",
-   "source": "tmp/alin.mdl:crouch_shoot_nataknife",
-   "lines": [
-    "\"anims/alin_crouch_shoot_nataknife_blend1\"",
-    "\"anims/alin_crouch_shoot_nataknife_blend2\"",
-    "\"anims/alin_crouch_shoot_nataknife_blend3\"",
-    "\"anims/alin_crouch_shoot_nataknife_blend4\"",
-    "\"anims/alin_crouch_shoot_nataknife_blend5\"",
-    "\"anims/alin_crouch_shoot_nataknife_blend6\"",
-    "\"anims/alin_crouch_shoot_nataknife_blend7\"",
-    "\"anims/alin_crouch_shoot_nataknife_blend8\"",
-    "\"anims/alin_crouch_shoot_nataknife_blend9\"",
-    "fps 30",
-    "blend XR -90 90"
-   ]
-  },
-  {
-   "slot": 156,
-   "name": "ref_aim_katanad",
-   "replaces": "",
-   "source": "tmp/alin.mdl:ref_aim_katanad",
-   "lines": [
-    "\"anims/alin_ref_aim_katanad_blend1\"",
-    "\"anims/alin_ref_aim_katanad_blend2\"",
-    "\"anims/alin_ref_aim_katanad_blend3\"",
-    "\"anims/alin_ref_aim_katanad_blend4\"",
-    "\"anims/alin_ref_aim_katanad_blend5\"",
-    "\"anims/alin_ref_aim_katanad_blend6\"",
-    "\"anims/alin_ref_aim_katanad_blend7\"",
-    "\"anims/alin_ref_aim_katanad_blend8\"",
-    "\"anims/alin_ref_aim_katanad_blend9\"",
-    "fps 5",
-    "loop",
-    "blend XR -90 90"
-   ]
-  },
-  {
-   "slot": 157,
-   "name": "ref_shoot_katanad",
-   "replaces": "",
-   "source": "tmp/alin.mdl:ref_shoot_katanad",
-   "lines": [
-    "\"anims/alin_ref_shoot_katanad_blend1\"",
-    "\"anims/alin_ref_shoot_katanad_blend2\"",
-    "\"anims/alin_ref_shoot_katanad_blend3\"",
-    "\"anims/alin_ref_shoot_katanad_blend4\"",
-    "\"anims/alin_ref_shoot_katanad_blend5\"",
-    "\"anims/alin_ref_shoot_katanad_blend6\"",
-    "\"anims/alin_ref_shoot_katanad_blend7\"",
-    "\"anims/alin_ref_shoot_katanad_blend8\"",
-    "\"anims/alin_ref_shoot_katanad_blend9\"",
-    "fps 25",
-    "loop",
-    "blend XR -90 90"
-   ]
-  },
-  {
-   "slot": 158,
-   "name": "crouch_aim_katanad",
-   "replaces": "",
-   "source": "tmp/alin.mdl:crouch_aim_katanad",
-   "lines": [
-    "\"anims/alin_crouch_aim_katanad_blend1\"",
-    "\"anims/alin_crouch_aim_katanad_blend2\"",
-    "\"anims/alin_crouch_aim_katanad_blend3\"",
-    "\"anims/alin_crouch_aim_katanad_blend4\"",
-    "\"anims/alin_crouch_aim_katanad_blend5\"",
-    "\"anims/alin_crouch_aim_katanad_blend6\"",
-    "\"anims/alin_crouch_aim_katanad_blend7\"",
-    "\"anims/alin_crouch_aim_katanad_blend8\"",
-    "\"anims/alin_crouch_aim_katanad_blend9\"",
-    "fps 5",
-    "loop",
-    "blend XR -90 90"
-   ]
-  },
-  {
-   "slot": 159,
-   "name": "crouch_shoot_katanad",
-   "replaces": "",
-   "source": "tmp/alin.mdl:crouch_shoot_katanad",
-   "lines": [
-    "\"anims/alin_crouch_shoot_katanad_blend1\"",
-    "\"anims/alin_crouch_shoot_katanad_blend2\"",
-    "\"anims/alin_crouch_shoot_katanad_blend3\"",
-    "\"anims/alin_crouch_shoot_katanad_blend4\"",
-    "\"anims/alin_crouch_shoot_katanad_blend5\"",
-    "\"anims/alin_crouch_shoot_katanad_blend6\"",
-    "\"anims/alin_crouch_shoot_katanad_blend7\"",
-    "\"anims/alin_crouch_shoot_katanad_blend8\"",
-    "\"anims/alin_crouch_shoot_katanad_blend9\"",
-    "fps 25",
-    "blend XR -90 90"
-   ]
-  },
-  {
-   "slot": 160,
-   "name": "crouch_aim_dragonsword",
-   "replaces": "",
-   "source": "tmp/alin.mdl:crouch_aim_dragonsword",
-   "lines": [
-    "\"anims/alin_crouch_aim_dragonsword_blend1\"",
-    "\"anims/alin_crouch_aim_dragonsword_blend2\"",
-    "\"anims/alin_crouch_aim_dragonsword_blend3\"",
-    "\"anims/alin_crouch_aim_dragonsword_blend4\"",
-    "\"anims/alin_crouch_aim_dragonsword_blend5\"",
-    "\"anims/alin_crouch_aim_dragonsword_blend6\"",
-    "\"anims/alin_crouch_aim_dragonsword_blend7\"",
-    "\"anims/alin_crouch_aim_dragonsword_blend8\"",
-    "\"anims/alin_crouch_aim_dragonsword_blend9\"",
-    "fps 12",
-    "loop",
-    "blend XR -90 90"
-   ]
-  },
-  {
-   "slot": 161,
-   "name": "crouch_shoot_dragonsword",
-   "replaces": "",
-   "source": "tmp/alin.mdl:crouch_shoot_dragonsword",
-   "lines": [
-    "\"anims/alin_crouch_shoot_dragonsword_blend1\"",
-    "\"anims/alin_crouch_shoot_dragonsword_blend2\"",
-    "\"anims/alin_crouch_shoot_dragonsword_blend3\"",
-    "\"anims/alin_crouch_shoot_dragonsword_blend4\"",
-    "\"anims/alin_crouch_shoot_dragonsword_blend5\"",
-    "\"anims/alin_crouch_shoot_dragonsword_blend6\"",
-    "\"anims/alin_crouch_shoot_dragonsword_blend7\"",
-    "\"anims/alin_crouch_shoot_dragonsword_blend8\"",
-    "\"anims/alin_crouch_shoot_dragonsword_blend9\"",
-    "fps 30",
-    "blend XR -90 90"
-   ]
-  },
-  {
-   "slot": 162,
-   "name": "ref_aim_dragonsword",
-   "replaces": "",
-   "source": "tmp/alin.mdl:ref_aim_dragonsword",
-   "lines": [
-    "\"anims/alin_ref_aim_dragonsword_blend1\"",
-    "\"anims/alin_ref_aim_dragonsword_blend2\"",
-    "\"anims/alin_ref_aim_dragonsword_blend3\"",
-    "\"anims/alin_ref_aim_dragonsword_blend4\"",
-    "\"anims/alin_ref_aim_dragonsword_blend5\"",
-    "\"anims/alin_ref_aim_dragonsword_blend6\"",
-    "\"anims/alin_ref_aim_dragonsword_blend7\"",
-    "\"anims/alin_ref_aim_dragonsword_blend8\"",
-    "\"anims/alin_ref_aim_dragonsword_blend9\"",
-    "fps 12",
-    "loop",
-    "blend XR -90 90"
-   ]
-  },
-  {
-   "slot": 163,
-   "name": "ref_shoot_dragonsword",
-   "replaces": "",
-   "source": "tmp/alin.mdl:ref_shoot_dragonsword",
-   "lines": [
-    "\"anims/alin_ref_shoot_dragonsword_blend1\"",
-    "\"anims/alin_ref_shoot_dragonsword_blend2\"",
-    "\"anims/alin_ref_shoot_dragonsword_blend3\"",
-    "\"anims/alin_ref_shoot_dragonsword_blend4\"",
-    "\"anims/alin_ref_shoot_dragonsword_blend5\"",
-    "\"anims/alin_ref_shoot_dragonsword_blend6\"",
-    "\"anims/alin_ref_shoot_dragonsword_blend7\"",
-    "\"anims/alin_ref_shoot_dragonsword_blend8\"",
-    "\"anims/alin_ref_shoot_dragonsword_blend9\"",
-    "fps 30",
-    "blend XR -90 90"
-   ]
-  },
-  {
-   "slot": 164,
-   "name": "crouch_aim_m249ep",
-   "replaces": "",
-   "source": "tmp/alin.mdl:crouch_aim_m249ep",
-   "lines": [
-    "\"anims/alin_crouch_aim_m249ep_blend1\"",
-    "\"anims/alin_crouch_aim_m249ep_blend2\"",
-    "\"anims/alin_crouch_aim_m249ep_blend3\"",
-    "\"anims/alin_crouch_aim_m249ep_blend4\"",
-    "\"anims/alin_crouch_aim_m249ep_blend5\"",
-    "\"anims/alin_crouch_aim_m249ep_blend6\"",
-    "\"anims/alin_crouch_aim_m249ep_blend7\"",
-    "\"anims/alin_crouch_aim_m249ep_blend8\"",
-    "\"anims/alin_crouch_aim_m249ep_blend9\"",
-    "fps 30",
-    "loop",
-    "blend XR -90 90"
-   ]
-  },
-  {
-   "slot": 165,
-   "name": "crouch_shoot_m249ep",
-   "replaces": "",
-   "source": "tmp/alin.mdl:crouch_shoot_m249ep",
-   "lines": [
-    "\"anims/alin_crouch_shoot_m249ep_blend1\"",
-    "\"anims/alin_crouch_shoot_m249ep_blend2\"",
-    "\"anims/alin_crouch_shoot_m249ep_blend3\"",
-    "\"anims/alin_crouch_shoot_m249ep_blend4\"",
-    "\"anims/alin_crouch_shoot_m249ep_blend5\"",
-    "\"anims/alin_crouch_shoot_m249ep_blend6\"",
-    "\"anims/alin_crouch_shoot_m249ep_blend7\"",
-    "\"anims/alin_crouch_shoot_m249ep_blend8\"",
-    "\"anims/alin_crouch_shoot_m249ep_blend9\"",
-    "fps 30",
-    "loop",
-    "blend XR -90 90",
-    "{ event 5001 0 \"50\" }"
-   ]
-  },
-  {
-   "slot": 166,
-   "name": "crouch_shoot2_m249ep",
-   "replaces": "",
-   "source": "tmp/alin.mdl:crouch_shoot2_m249ep",
-   "lines": [
-    "\"anims/alin_crouch_shoot2_m249ep_blend1\"",
-    "\"anims/alin_crouch_shoot2_m249ep_blend2\"",
-    "\"anims/alin_crouch_shoot2_m249ep_blend3\"",
-    "\"anims/alin_crouch_shoot2_m249ep_blend4\"",
-    "\"anims/alin_crouch_shoot2_m249ep_blend5\"",
-    "\"anims/alin_crouch_shoot2_m249ep_blend6\"",
-    "\"anims/alin_crouch_shoot2_m249ep_blend7\"",
-    "\"anims/alin_crouch_shoot2_m249ep_blend8\"",
-    "\"anims/alin_crouch_shoot2_m249ep_blend9\"",
-    "fps 30",
-    "blend XR -90 90"
-   ]
-  },
-  {
-   "slot": 167,
-   "name": "crouch_reload_m249ep",
-   "replaces": "",
-   "source": "tmp/alin.mdl:crouch_reload_m249ep",
-   "lines": [
-    "\"anims/alin_crouch_reload_m249ep\"",
-    "fps 30"
-   ]
-  },
-  {
-   "slot": 168,
-   "name": "ref_aim_m249ep",
-   "replaces": "",
-   "source": "tmp/alin.mdl:ref_aim_m249ep",
-   "lines": [
-    "\"anims/alin_ref_aim_m249ep_blend1\"",
-    "\"anims/alin_ref_aim_m249ep_blend2\"",
-    "\"anims/alin_ref_aim_m249ep_blend3\"",
-    "\"anims/alin_ref_aim_m249ep_blend4\"",
-    "\"anims/alin_ref_aim_m249ep_blend5\"",
-    "\"anims/alin_ref_aim_m249ep_blend6\"",
-    "\"anims/alin_ref_aim_m249ep_blend7\"",
-    "\"anims/alin_ref_aim_m249ep_blend8\"",
-    "\"anims/alin_ref_aim_m249ep_blend9\"",
-    "fps 30",
-    "loop",
-    "blend XR -90 90"
-   ]
-  },
-  {
-   "slot": 169,
-   "name": "ref_shoot_m249ep",
-   "replaces": "",
-   "source": "tmp/alin.mdl:ref_shoot_m249ep",
-   "lines": [
-    "\"anims/alin_ref_shoot_m249ep_blend1\"",
-    "\"anims/alin_ref_shoot_m249ep_blend2\"",
-    "\"anims/alin_ref_shoot_m249ep_blend3\"",
-    "\"anims/alin_ref_shoot_m249ep_blend4\"",
-    "\"anims/alin_ref_shoot_m249ep_blend5\"",
-    "\"anims/alin_ref_shoot_m249ep_blend6\"",
-    "\"anims/alin_ref_shoot_m249ep_blend7\"",
-    "\"anims/alin_ref_shoot_m249ep_blend8\"",
-    "\"anims/alin_ref_shoot_m249ep_blend9\"",
-    "fps 30",
-    "loop",
-    "blend XR -90 90",
-    "{ event 5001 0 \"50\" }"
-   ]
-  },
-  {
-   "slot": 170,
-   "name": "ref_shoot2_m249ep",
-   "replaces": "",
-   "source": "tmp/alin.mdl:ref_shoot2_m249ep",
-   "lines": [
-    "\"anims/alin_ref_shoot2_m249ep_blend1\"",
-    "\"anims/alin_ref_shoot2_m249ep_blend2\"",
-    "\"anims/alin_ref_shoot2_m249ep_blend3\"",
-    "\"anims/alin_ref_shoot2_m249ep_blend4\"",
-    "\"anims/alin_ref_shoot2_m249ep_blend5\"",
-    "\"anims/alin_ref_shoot2_m249ep_blend6\"",
-    "\"anims/alin_ref_shoot2_m249ep_blend7\"",
-    "\"anims/alin_ref_shoot2_m249ep_blend8\"",
-    "\"anims/alin_ref_shoot2_m249ep_blend9\"",
-    "fps 30",
-    "blend XR -90 90"
-   ]
-  },
-  {
-   "slot": 171,
-   "name": "ref_reload_m249ep",
-   "replaces": "",
-   "source": "tmp/alin.mdl:ref_reload_m249ep",
-   "lines": [
-    "\"anims/alin_ref_reload_m249ep\"",
-    "fps 30"
-   ]
-  },
-  {
-   "slot": 172,
-   "name": "crouch_aim_chainsaw",
-   "replaces": "",
-   "source": "tmp/alin.mdl:crouch_aim_chainsaw",
-   "lines": [
-    "\"anims/alin_crouch_aim_chainsaw_blend1\"",
-    "\"anims/alin_crouch_aim_chainsaw_blend2\"",
-    "\"anims/alin_crouch_aim_chainsaw_blend3\"",
-    "\"anims/alin_crouch_aim_chainsaw_blend4\"",
-    "\"anims/alin_crouch_aim_chainsaw_blend5\"",
-    "\"anims/alin_crouch_aim_chainsaw_blend6\"",
-    "\"anims/alin_crouch_aim_chainsaw_blend7\"",
-    "\"anims/alin_crouch_aim_chainsaw_blend8\"",
-    "\"anims/alin_crouch_aim_chainsaw_blend9\"",
-    "fps 30",
-    "loop",
-    "blend XR -90 90"
-   ]
-  },
-  {
-   "slot": 173,
-   "name": "crouch_shoot_chainsaw",
-   "replaces": "",
-   "source": "tmp/alin.mdl:crouch_shoot_chainsaw",
-   "lines": [
-    "\"anims/alin_crouch_shoot_chainsaw_blend1\"",
-    "\"anims/alin_crouch_shoot_chainsaw_blend2\"",
-    "\"anims/alin_crouch_shoot_chainsaw_blend3\"",
-    "\"anims/alin_crouch_shoot_chainsaw_blend4\"",
-    "\"anims/alin_crouch_shoot_chainsaw_blend5\"",
-    "\"anims/alin_crouch_shoot_chainsaw_blend6\"",
-    "\"anims/alin_crouch_shoot_chainsaw_blend7\"",
-    "\"anims/alin_crouch_shoot_chainsaw_blend8\"",
-    "\"anims/alin_crouch_shoot_chainsaw_blend9\"",
-    "fps 30",
-    "blend XR -90 90"
-   ]
-  },
-  {
-   "slot": 174,
-   "name": "crouch_shoot2_chainsaw",
-   "replaces": "",
-   "source": "tmp/alin.mdl:crouch_shoot2_chainsaw",
-   "lines": [
-    "\"anims/alin_crouch_shoot2_chainsaw_blend1\"",
-    "\"anims/alin_crouch_shoot2_chainsaw_blend2\"",
-    "\"anims/alin_crouch_shoot2_chainsaw_blend3\"",
-    "\"anims/alin_crouch_shoot2_chainsaw_blend4\"",
-    "\"anims/alin_crouch_shoot2_chainsaw_blend5\"",
-    "\"anims/alin_crouch_shoot2_chainsaw_blend6\"",
-    "\"anims/alin_crouch_shoot2_chainsaw_blend7\"",
-    "\"anims/alin_crouch_shoot2_chainsaw_blend8\"",
-    "\"anims/alin_crouch_shoot2_chainsaw_blend9\"",
-    "fps 30",
-    "blend XR -90 90"
-   ]
-  },
-  {
-   "slot": 175,
-   "name": "crouch_reload_chainsaw",
-   "replaces": "",
-   "source": "tmp/alin.mdl:crouch_reload_chainsaw",
-   "lines": [
-    "\"anims/alin_crouch_reload_chainsaw\"",
-    "fps 30"
-   ]
-  },
-  {
-   "slot": 176,
-   "name": "ref_aim_chainsaw",
-   "replaces": "",
-   "source": "tmp/alin.mdl:ref_aim_chainsaw",
-   "lines": [
-    "\"anims/alin_ref_aim_chainsaw_blend1\"",
-    "\"anims/alin_ref_aim_chainsaw_blend2\"",
-    "\"anims/alin_ref_aim_chainsaw_blend3\"",
-    "\"anims/alin_ref_aim_chainsaw_blend4\"",
-    "\"anims/alin_ref_aim_chainsaw_blend5\"",
-    "\"anims/alin_ref_aim_chainsaw_blend6\"",
-    "\"anims/alin_ref_aim_chainsaw_blend7\"",
-    "\"anims/alin_ref_aim_chainsaw_blend8\"",
-    "\"anims/alin_ref_aim_chainsaw_blend9\"",
-    "fps 30",
-    "loop",
-    "blend XR -90 90"
-   ]
-  },
-  {
-   "slot": 177,
-   "name": "ref_shoot_chainsaw",
-   "replaces": "",
-   "source": "tmp/alin.mdl:ref_shoot_chainsaw",
-   "lines": [
-    "\"anims/alin_ref_shoot_chainsaw_blend1\"",
-    "\"anims/alin_ref_shoot_chainsaw_blend2\"",
-    "\"anims/alin_ref_shoot_chainsaw_blend3\"",
-    "\"anims/alin_ref_shoot_chainsaw_blend4\"",
-    "\"anims/alin_ref_shoot_chainsaw_blend5\"",
-    "\"anims/alin_ref_shoot_chainsaw_blend6\"",
-    "\"anims/alin_ref_shoot_chainsaw_blend7\"",
-    "\"anims/alin_ref_shoot_chainsaw_blend8\"",
-    "\"anims/alin_ref_shoot_chainsaw_blend9\"",
-    "fps 30",
-    "blend XR -90 90"
-   ]
-  },
-  {
-   "slot": 178,
-   "name": "ref_shoot2_chainsaw",
-   "replaces": "",
-   "source": "tmp/alin.mdl:ref_shoot2_chainsaw",
-   "lines": [
-    "\"anims/alin_ref_shoot2_chainsaw_blend1\"",
-    "\"anims/alin_ref_shoot2_chainsaw_blend2\"",
-    "\"anims/alin_ref_shoot2_chainsaw_blend3\"",
-    "\"anims/alin_ref_shoot2_chainsaw_blend4\"",
-    "\"anims/alin_ref_shoot2_chainsaw_blend5\"",
-    "\"anims/alin_ref_shoot2_chainsaw_blend6\"",
-    "\"anims/alin_ref_shoot2_chainsaw_blend7\"",
-    "\"anims/alin_ref_shoot2_chainsaw_blend8\"",
-    "\"anims/alin_ref_shoot2_chainsaw_blend9\"",
-    "fps 30",
-    "loop",
-    "blend XR -90 90"
-   ]
-  },
-  {
-   "slot": 179,
-   "name": "ref_reload_chainsaw",
-   "replaces": "",
-   "source": "tmp/alin.mdl:ref_reload_chainsaw",
-   "lines": [
-    "\"anims/alin_ref_reload_chainsaw\"",
-    "fps 30"
-   ]
-  },
-  {
-   "slot": 180,
-   "name": "crouch_aim_m16a1ep",
-   "replaces": "",
-   "source": "tmp/alin.mdl:crouch_aim_m16a1ep",
-   "lines": [
-    "\"anims/alin_crouch_aim_m16a1ep_blend1\"",
-    "\"anims/alin_crouch_aim_m16a1ep_blend2\"",
-    "\"anims/alin_crouch_aim_m16a1ep_blend3\"",
-    "\"anims/alin_crouch_aim_m16a1ep_blend4\"",
-    "\"anims/alin_crouch_aim_m16a1ep_blend5\"",
-    "\"anims/alin_crouch_aim_m16a1ep_blend6\"",
-    "\"anims/alin_crouch_aim_m16a1ep_blend7\"",
-    "\"anims/alin_crouch_aim_m16a1ep_blend8\"",
-    "\"anims/alin_crouch_aim_m16a1ep_blend9\"",
-    "fps 30",
-    "loop",
-    "blend XR -90 90"
-   ]
-  },
-  {
-   "slot": 181,
-   "name": "crouch_shoot_m16a1ep",
-   "replaces": "",
-   "source": "tmp/alin.mdl:crouch_shoot_m16a1ep",
-   "lines": [
-    "\"anims/alin_crouch_shoot_m16a1ep_blend1\"",
-    "\"anims/alin_crouch_shoot_m16a1ep_blend2\"",
-    "\"anims/alin_crouch_shoot_m16a1ep_blend3\"",
-    "\"anims/alin_crouch_shoot_m16a1ep_blend4\"",
-    "\"anims/alin_crouch_shoot_m16a1ep_blend5\"",
-    "\"anims/alin_crouch_shoot_m16a1ep_blend6\"",
-    "\"anims/alin_crouch_shoot_m16a1ep_blend7\"",
-    "\"anims/alin_crouch_shoot_m16a1ep_blend8\"",
-    "\"anims/alin_crouch_shoot_m16a1ep_blend9\"",
-    "fps 20",
-    "blend XR -90 90",
-    "{ event 5001 0 \"30\" }"
-   ]
-  },
-  {
-   "slot": 182,
-   "name": "crouch_shoot2_m16a1ep",
-   "replaces": "",
-   "source": "tmp/alin.mdl:crouch_shoot2_m16a1ep",
-   "lines": [
-    "\"anims/alin_crouch_shoot2_m16a1ep_blend1\"",
-    "\"anims/alin_crouch_shoot2_m16a1ep_blend2\"",
-    "\"anims/alin_crouch_shoot2_m16a1ep_blend3\"",
-    "\"anims/alin_crouch_shoot2_m16a1ep_blend4\"",
-    "\"anims/alin_crouch_shoot2_m16a1ep_blend5\"",
-    "\"anims/alin_crouch_shoot2_m16a1ep_blend6\"",
-    "\"anims/alin_crouch_shoot2_m16a1ep_blend7\"",
-    "\"anims/alin_crouch_shoot2_m16a1ep_blend8\"",
-    "\"anims/alin_crouch_shoot2_m16a1ep_blend9\"",
-    "fps 30",
-    "blend XR -90 90"
-   ]
-  },
-  {
-   "slot": 183,
-   "name": "crouch_reload_m16a1ep",
-   "replaces": "",
-   "source": "tmp/alin.mdl:crouch_reload_m16a1ep",
-   "lines": [
-    "\"anims/alin_crouch_reload_m16a1ep\"",
-    "fps 30"
-   ]
-  },
-  {
-   "slot": 184,
-   "name": "ref_aim_m16a1ep",
-   "replaces": "",
-   "source": "tmp/alin.mdl:ref_aim_m16a1ep",
-   "lines": [
-    "\"anims/alin_ref_aim_m16a1ep_blend1\"",
-    "\"anims/alin_ref_aim_m16a1ep_blend2\"",
-    "\"anims/alin_ref_aim_m16a1ep_blend3\"",
-    "\"anims/alin_ref_aim_m16a1ep_blend4\"",
-    "\"anims/alin_ref_aim_m16a1ep_blend5\"",
-    "\"anims/alin_ref_aim_m16a1ep_blend6\"",
-    "\"anims/alin_ref_aim_m16a1ep_blend7\"",
-    "\"anims/alin_ref_aim_m16a1ep_blend8\"",
-    "\"anims/alin_ref_aim_m16a1ep_blend9\"",
-    "fps 30",
-    "loop",
-    "blend XR -90 90"
-   ]
-  },
-  {
-   "slot": 185,
-   "name": "ref_shoot_m16a1ep",
-   "replaces": "",
-   "source": "tmp/alin.mdl:ref_shoot_m16a1ep",
-   "lines": [
-    "\"anims/alin_ref_shoot_m16a1ep_blend1\"",
-    "\"anims/alin_ref_shoot_m16a1ep_blend2\"",
-    "\"anims/alin_ref_shoot_m16a1ep_blend3\"",
-    "\"anims/alin_ref_shoot_m16a1ep_blend4\"",
-    "\"anims/alin_ref_shoot_m16a1ep_blend5\"",
-    "\"anims/alin_ref_shoot_m16a1ep_blend6\"",
-    "\"anims/alin_ref_shoot_m16a1ep_blend7\"",
-    "\"anims/alin_ref_shoot_m16a1ep_blend8\"",
-    "\"anims/alin_ref_shoot_m16a1ep_blend9\"",
-    "fps 20",
-    "blend XR -90 90",
-    "{ event 5001 0 \"30\" }"
-   ]
-  },
-  {
-   "slot": 186,
-   "name": "ref_shoot2_m16a1ep",
-   "replaces": "",
-   "source": "tmp/alin.mdl:ref_shoot2_m16a1ep",
-   "lines": [
-    "\"anims/alin_ref_shoot2_m16a1ep_blend1\"",
-    "\"anims/alin_ref_shoot2_m16a1ep_blend2\"",
-    "\"anims/alin_ref_shoot2_m16a1ep_blend3\"",
-    "\"anims/alin_ref_shoot2_m16a1ep_blend4\"",
-    "\"anims/alin_ref_shoot2_m16a1ep_blend5\"",
-    "\"anims/alin_ref_shoot2_m16a1ep_blend6\"",
-    "\"anims/alin_ref_shoot2_m16a1ep_blend7\"",
-    "\"anims/alin_ref_shoot2_m16a1ep_blend8\"",
-    "\"anims/alin_ref_shoot2_m16a1ep_blend9\"",
-    "fps 30",
-    "blend XR -90 90"
-   ]
-  },
-  {
-   "slot": 187,
-   "name": "ref_reload_m16a1ep",
-   "replaces": "",
-   "source": "tmp/alin.mdl:ref_reload_m16a1ep",
-   "lines": [
-    "\"anims/alin_ref_reload_m16a1ep\"",
-    "fps 30"
-   ]
-  },
-  {
-   "slot": 188,
-   "name": "crouch_aim_skull8",
-   "replaces": "",
-   "source": "tmp/alin.mdl:crouch_aim_skull8",
-   "lines": [
-    "\"anims/alin_crouch_aim_skull8_blend1\"",
-    "\"anims/alin_crouch_aim_skull8_blend2\"",
-    "\"anims/alin_crouch_aim_skull8_blend3\"",
-    "\"anims/alin_crouch_aim_skull8_blend4\"",
-    "\"anims/alin_crouch_aim_skull8_blend5\"",
-    "\"anims/alin_crouch_aim_skull8_blend6\"",
-    "\"anims/alin_crouch_aim_skull8_blend7\"",
-    "\"anims/alin_crouch_aim_skull8_blend8\"",
-    "\"anims/alin_crouch_aim_skull8_blend9\"",
-    "fps 30",
-    "loop",
-    "blend XR -90 90"
-   ]
-  },
-  {
-   "slot": 189,
-   "name": "crouch_shoot_skull8",
-   "replaces": "",
-   "source": "tmp/alin.mdl:crouch_shoot_skull8",
-   "lines": [
-    "\"anims/alin_crouch_shoot_skull8_blend1\"",
-    "\"anims/alin_crouch_shoot_skull8_blend2\"",
-    "\"anims/alin_crouch_shoot_skull8_blend3\"",
-    "\"anims/alin_crouch_shoot_skull8_blend4\"",
-    "\"anims/alin_crouch_shoot_skull8_blend5\"",
-    "\"anims/alin_crouch_shoot_skull8_blend6\"",
-    "\"anims/alin_crouch_shoot_skull8_blend7\"",
-    "\"anims/alin_crouch_shoot_skull8_blend8\"",
-    "\"anims/alin_crouch_shoot_skull8_blend9\"",
-    "fps 30",
-    "loop",
-    "blend XR -90 90",
-    "{ event 5001 0 \"50\" }"
-   ]
-  },
-  {
-   "slot": 190,
-   "name": "crouch_shoot2_skull8",
-   "replaces": "",
-   "source": "tmp/alin.mdl:crouch_shoot2_skull8",
-   "lines": [
-    "\"anims/alin_crouch_shoot2_skull8_blend1\"",
-    "\"anims/alin_crouch_shoot2_skull8_blend2\"",
-    "\"anims/alin_crouch_shoot2_skull8_blend3\"",
-    "\"anims/alin_crouch_shoot2_skull8_blend4\"",
-    "\"anims/alin_crouch_shoot2_skull8_blend5\"",
-    "\"anims/alin_crouch_shoot2_skull8_blend6\"",
-    "\"anims/alin_crouch_shoot2_skull8_blend7\"",
-    "\"anims/alin_crouch_shoot2_skull8_blend8\"",
-    "\"anims/alin_crouch_shoot2_skull8_blend9\"",
-    "fps 30",
-    "blend XR -90 90"
-   ]
-  },
-  {
-   "slot": 191,
-   "name": "crouch_reload_skull8",
-   "replaces": "",
-   "source": "tmp/alin.mdl:crouch_reload_skull8",
-   "lines": [
-    "\"anims/alin_crouch_reload_skull8\"",
-    "fps 30"
-   ]
-  },
-  {
-   "slot": 192,
-   "name": "ref_aim_skull8",
-   "replaces": "",
-   "source": "tmp/alin.mdl:ref_aim_skull8",
-   "lines": [
-    "\"anims/alin_ref_aim_skull8_blend1\"",
-    "\"anims/alin_ref_aim_skull8_blend2\"",
-    "\"anims/alin_ref_aim_skull8_blend3\"",
-    "\"anims/alin_ref_aim_skull8_blend4\"",
-    "\"anims/alin_ref_aim_skull8_blend5\"",
-    "\"anims/alin_ref_aim_skull8_blend6\"",
-    "\"anims/alin_ref_aim_skull8_blend7\"",
-    "\"anims/alin_ref_aim_skull8_blend8\"",
-    "\"anims/alin_ref_aim_skull8_blend9\"",
-    "fps 30",
-    "loop",
-    "blend XR -90 90"
-   ]
-  },
-  {
-   "slot": 193,
-   "name": "ref_shoot_skull8",
-   "replaces": "",
-   "source": "tmp/alin.mdl:ref_shoot_skull8",
-   "lines": [
-    "\"anims/alin_ref_shoot_skull8_blend1\"",
-    "\"anims/alin_ref_shoot_skull8_blend2\"",
-    "\"anims/alin_ref_shoot_skull8_blend3\"",
-    "\"anims/alin_ref_shoot_skull8_blend4\"",
-    "\"anims/alin_ref_shoot_skull8_blend5\"",
-    "\"anims/alin_ref_shoot_skull8_blend6\"",
-    "\"anims/alin_ref_shoot_skull8_blend7\"",
-    "\"anims/alin_ref_shoot_skull8_blend8\"",
-    "\"anims/alin_ref_shoot_skull8_blend9\"",
-    "fps 30",
-    "loop",
-    "blend XR -90 90",
-    "{ event 5001 0 \"50\" }"
-   ]
-  },
-  {
-   "slot": 194,
-   "name": "ref_shoot2_skull8",
-   "replaces": "",
-   "source": "tmp/alin.mdl:ref_shoot2_skull8",
-   "lines": [
-    "\"anims/alin_ref_shoot2_skull8_blend1\"",
-    "\"anims/alin_ref_shoot2_skull8_blend2\"",
-    "\"anims/alin_ref_shoot2_skull8_blend3\"",
-    "\"anims/alin_ref_shoot2_skull8_blend4\"",
-    "\"anims/alin_ref_shoot2_skull8_blend5\"",
-    "\"anims/alin_ref_shoot2_skull8_blend6\"",
-    "\"anims/alin_ref_shoot2_skull8_blend7\"",
-    "\"anims/alin_ref_shoot2_skull8_blend8\"",
-    "\"anims/alin_ref_shoot2_skull8_blend9\"",
-    "fps 30",
-    "blend XR -90 90"
-   ]
-  },
-  {
-   "slot": 195,
-   "name": "ref_reload_skull8",
-   "replaces": "",
-   "source": "tmp/alin.mdl:ref_reload_skull8",
-   "lines": [
-    "\"anims/alin_ref_reload_skull8\"",
-    "fps 30"
-   ]
-  },
-  {
-   "slot": 196,
-   "name": "crouch_aim_sfsword",
-   "replaces": "",
-   "source": "tmp/alin.mdl:crouch_aim_sfsword",
-   "lines": [
-    "\"anims/alin_crouch_aim_sfsword_blend1\"",
-    "\"anims/alin_crouch_aim_sfsword_blend2\"",
-    "\"anims/alin_crouch_aim_sfsword_blend3\"",
-    "\"anims/alin_crouch_aim_sfsword_blend4\"",
-    "\"anims/alin_crouch_aim_sfsword_blend5\"",
-    "\"anims/alin_crouch_aim_sfsword_blend6\"",
-    "\"anims/alin_crouch_aim_sfsword_blend7\"",
-    "\"anims/alin_crouch_aim_sfsword_blend8\"",
-    "\"anims/alin_crouch_aim_sfsword_blend9\"",
-    "fps 12",
-    "loop",
-    "blend XR -90 90"
-   ]
-  },
-  {
-   "slot": 197,
-   "name": "crouch_shoot_sfsword",
-   "replaces": "",
-   "source": "tmp/alin.mdl:crouch_shoot_sfsword",
-   "lines": [
-    "\"anims/alin_crouch_shoot_sfsword_blend1\"",
-    "\"anims/alin_crouch_shoot_sfsword_blend2\"",
-    "\"anims/alin_crouch_shoot_sfsword_blend3\"",
-    "\"anims/alin_crouch_shoot_sfsword_blend4\"",
-    "\"anims/alin_crouch_shoot_sfsword_blend5\"",
-    "\"anims/alin_crouch_shoot_sfsword_blend6\"",
-    "\"anims/alin_crouch_shoot_sfsword_blend7\"",
-    "\"anims/alin_crouch_shoot_sfsword_blend8\"",
-    "\"anims/alin_crouch_shoot_sfsword_blend9\"",
-    "fps 30",
-    "blend XR -90 90"
-   ]
-  },
-  {
-   "slot": 198,
-   "name": "crouch_aim2_sfsword",
-   "replaces": "",
-   "source": "tmp/alin.mdl:crouch_aim2_sfsword",
-   "lines": [
-    "\"anims/alin_crouch_aim2_sfsword_blend1\"",
-    "\"anims/alin_crouch_aim2_sfsword_blend2\"",
-    "\"anims/alin_crouch_aim2_sfsword_blend3\"",
-    "\"anims/alin_crouch_aim2_sfsword_blend4\"",
-    "\"anims/alin_crouch_aim2_sfsword_blend5\"",
-    "\"anims/alin_crouch_aim2_sfsword_blend6\"",
-    "\"anims/alin_crouch_aim2_sfsword_blend7\"",
-    "\"anims/alin_crouch_aim2_sfsword_blend8\"",
-    "\"anims/alin_crouch_aim2_sfsword_blend9\"",
-    "fps 12",
-    "loop",
-    "blend XR -90 90"
-   ]
-  },
-  {
-   "slot": 199,
-   "name": "crouch_shoot2_sfsword",
-   "replaces": "",
-   "source": "tmp/alin.mdl:crouch_shoot2_sfsword",
-   "lines": [
-    "\"anims/alin_crouch_shoot2_sfsword_blend1\"",
-    "\"anims/alin_crouch_shoot2_sfsword_blend2\"",
-    "\"anims/alin_crouch_shoot2_sfsword_blend3\"",
-    "\"anims/alin_crouch_shoot2_sfsword_blend4\"",
-    "\"anims/alin_crouch_shoot2_sfsword_blend5\"",
-    "\"anims/alin_crouch_shoot2_sfsword_blend6\"",
-    "\"anims/alin_crouch_shoot2_sfsword_blend7\"",
-    "\"anims/alin_crouch_shoot2_sfsword_blend8\"",
-    "\"anims/alin_crouch_shoot2_sfsword_blend9\"",
-    "fps 30",
-    "blend XR -90 90"
-   ]
-  },
-  {
-   "slot": 200,
-   "name": "ref_aim_sfsword",
-   "replaces": "",
-   "source": "tmp/alin.mdl:ref_aim_sfsword",
-   "lines": [
-    "\"anims/alin_ref_aim_sfsword_blend1\"",
-    "\"anims/alin_ref_aim_sfsword_blend2\"",
-    "\"anims/alin_ref_aim_sfsword_blend3\"",
-    "\"anims/alin_ref_aim_sfsword_blend4\"",
-    "\"anims/alin_ref_aim_sfsword_blend5\"",
-    "\"anims/alin_ref_aim_sfsword_blend6\"",
-    "\"anims/alin_ref_aim_sfsword_blend7\"",
-    "\"anims/alin_ref_aim_sfsword_blend8\"",
-    "\"anims/alin_ref_aim_sfsword_blend9\"",
-    "fps 12",
-    "loop",
-    "blend XR -90 90"
-   ]
-  },
-  {
-   "slot": 201,
-   "name": "ref_shoot_sfsword",
-   "replaces": "",
-   "source": "tmp/alin.mdl:ref_shoot_sfsword",
-   "lines": [
-    "\"anims/alin_ref_shoot_sfsword_blend1\"",
-    "\"anims/alin_ref_shoot_sfsword_blend2\"",
-    "\"anims/alin_ref_shoot_sfsword_blend3\"",
-    "\"anims/alin_ref_shoot_sfsword_blend4\"",
-    "\"anims/alin_ref_shoot_sfsword_blend5\"",
-    "\"anims/alin_ref_shoot_sfsword_blend6\"",
-    "\"anims/alin_ref_shoot_sfsword_blend7\"",
-    "\"anims/alin_ref_shoot_sfsword_blend8\"",
-    "\"anims/alin_ref_shoot_sfsword_blend9\"",
-    "fps 30",
-    "blend XR -90 90"
-   ]
-  },
-  {
-   "slot": 202,
-   "name": "ref_aim2_sfsword",
-   "replaces": "",
-   "source": "tmp/alin.mdl:ref_aim2_sfsword",
-   "lines": [
-    "\"anims/alin_ref_aim2_sfsword_blend1\"",
-    "\"anims/alin_ref_aim2_sfsword_blend2\"",
-    "\"anims/alin_ref_aim2_sfsword_blend3\"",
-    "\"anims/alin_ref_aim2_sfsword_blend4\"",
-    "\"anims/alin_ref_aim2_sfsword_blend5\"",
-    "\"anims/alin_ref_aim2_sfsword_blend6\"",
-    "\"anims/alin_ref_aim2_sfsword_blend7\"",
-    "\"anims/alin_ref_aim2_sfsword_blend8\"",
-    "\"anims/alin_ref_aim2_sfsword_blend9\"",
-    "fps 12",
-    "loop",
-    "blend XR -90 90"
-   ]
-  },
-  {
-   "slot": 203,
-   "name": "ref_shoot2_sfsword",
-   "replaces": "",
-   "source": "tmp/alin.mdl:ref_shoot2_sfsword",
-   "lines": [
-    "\"anims/alin_ref_shoot2_sfsword_blend1\"",
-    "\"anims/alin_ref_shoot2_sfsword_blend2\"",
-    "\"anims/alin_ref_shoot2_sfsword_blend3\"",
-    "\"anims/alin_ref_shoot2_sfsword_blend4\"",
-    "\"anims/alin_ref_shoot2_sfsword_blend5\"",
-    "\"anims/alin_ref_shoot2_sfsword_blend6\"",
-    "\"anims/alin_ref_shoot2_sfsword_blend7\"",
-    "\"anims/alin_ref_shoot2_sfsword_blend8\"",
-    "\"anims/alin_ref_shoot2_sfsword_blend9\"",
-    "fps 30",
-    "blend XR -90 90"
-   ]
-  },
-  {
-   "slot": 204,
-   "name": "crouch_aim_rpg7",
-   "replaces": "",
-   "source": "tmp/alin.mdl:crouch_aim_rpg7",
-   "lines": [
-    "\"anims/alin_crouch_aim_rpg7_blend1\"",
-    "\"anims/alin_crouch_aim_rpg7_blend2\"",
-    "\"anims/alin_crouch_aim_rpg7_blend3\"",
-    "\"anims/alin_crouch_aim_rpg7_blend4\"",
-    "\"anims/alin_crouch_aim_rpg7_blend5\"",
-    "\"anims/alin_crouch_aim_rpg7_blend6\"",
-    "\"anims/alin_crouch_aim_rpg7_blend7\"",
-    "\"anims/alin_crouch_aim_rpg7_blend8\"",
-    "\"anims/alin_crouch_aim_rpg7_blend9\"",
-    "fps 30",
-    "loop",
-    "blend XR -90 90"
-   ]
-  },
-  {
-   "slot": 205,
-   "name": "crouch_shoot_rpg7",
-   "replaces": "",
-   "source": "tmp/alin.mdl:crouch_shoot_rpg7",
-   "lines": [
-    "\"anims/alin_crouch_shoot_rpg7_blend1\"",
-    "\"anims/alin_crouch_shoot_rpg7_blend2\"",
-    "\"anims/alin_crouch_shoot_rpg7_blend3\"",
-    "\"anims/alin_crouch_shoot_rpg7_blend4\"",
-    "\"anims/alin_crouch_shoot_rpg7_blend5\"",
-    "\"anims/alin_crouch_shoot_rpg7_blend6\"",
-    "\"anims/alin_crouch_shoot_rpg7_blend7\"",
-    "\"anims/alin_crouch_shoot_rpg7_blend8\"",
-    "\"anims/alin_crouch_shoot_rpg7_blend9\"",
-    "fps 30",
-    "loop",
-    "blend XR -90 90",
-    "{ event 5001 0 \"50\" }"
-   ]
-  },
-  {
-   "slot": 206,
-   "name": "crouch_reload_rpg7",
-   "replaces": "",
-   "source": "tmp/alin.mdl:crouch_reload_rpg7",
-   "lines": [
-    "\"anims/alin_crouch_reload_rpg7\"",
-    "fps 30"
-   ]
-  },
-  {
-   "slot": 207,
-   "name": "ref_aim_rpg7",
-   "replaces": "",
-   "source": "tmp/alin.mdl:ref_aim_rpg7",
-   "lines": [
-    "\"anims/alin_ref_aim_rpg7_blend1\"",
-    "\"anims/alin_ref_aim_rpg7_blend2\"",
-    "\"anims/alin_ref_aim_rpg7_blend3\"",
-    "\"anims/alin_ref_aim_rpg7_blend4\"",
-    "\"anims/alin_ref_aim_rpg7_blend5\"",
-    "\"anims/alin_ref_aim_rpg7_blend6\"",
-    "\"anims/alin_ref_aim_rpg7_blend7\"",
-    "\"anims/alin_ref_aim_rpg7_blend8\"",
-    "\"anims/alin_ref_aim_rpg7_blend9\"",
-    "fps 30",
-    "loop",
-    "blend XR -90 90"
-   ]
-  },
-  {
-   "slot": 208,
-   "name": "ref_shoot_rpg7",
-   "replaces": "",
-   "source": "tmp/alin.mdl:ref_shoot_rpg7",
-   "lines": [
-    "\"anims/alin_ref_shoot_rpg7_blend1\"",
-    "\"anims/alin_ref_shoot_rpg7_blend2\"",
-    "\"anims/alin_ref_shoot_rpg7_blend3\"",
-    "\"anims/alin_ref_shoot_rpg7_blend4\"",
-    "\"anims/alin_ref_shoot_rpg7_blend5\"",
-    "\"anims/alin_ref_shoot_rpg7_blend6\"",
-    "\"anims/alin_ref_shoot_rpg7_blend7\"",
-    "\"anims/alin_ref_shoot_rpg7_blend8\"",
-    "\"anims/alin_ref_shoot_rpg7_blend9\"",
-    "fps 30",
-    "loop",
-    "blend XR -90 90",
-    "{ event 5001 0 \"50\" }"
-   ]
-  },
-  {
-   "slot": 209,
-   "name": "ref_reload_rpg7",
-   "replaces": "",
-   "source": "tmp/alin.mdl:ref_reload_rpg7",
-   "lines": [
-    "\"anims/alin_ref_reload_rpg7\"",
-    "fps 30"
-   ]
-  },
-  {
-   "slot": 210,
-   "name": "crouch_shoot_stormgiant",
-   "replaces": "",
-   "source": "tmp/alin.mdl:crouch_shoot_stormgiant",
-   "lines": [
-    "\"anims/alin_crouch_shoot_stormgiant_blend1\"",
-    "\"anims/alin_crouch_shoot_stormgiant_blend2\"",
-    "\"anims/alin_crouch_shoot_stormgiant_blend3\"",
-    "\"anims/alin_crouch_shoot_stormgiant_blend4\"",
-    "\"anims/alin_crouch_shoot_stormgiant_blend5\"",
-    "\"anims/alin_crouch_shoot_stormgiant_blend6\"",
-    "\"anims/alin_crouch_shoot_stormgiant_blend7\"",
-    "\"anims/alin_crouch_shoot_stormgiant_blend8\"",
-    "\"anims/alin_crouch_shoot_stormgiant_blend9\"",
-    "fps 30",
-    "blend XR -90 90"
-   ]
-  },
-  {
-   "slot": 211,
-   "name": "crouch_shoot2_stormgiant",
-   "replaces": "",
-   "source": "tmp/alin.mdl:crouch_shoot2_stormgiant",
-   "lines": [
-    "\"anims/alin_crouch_shoot2_stormgiant_blend1\"",
-    "\"anims/alin_crouch_shoot2_stormgiant_blend2\"",
-    "\"anims/alin_crouch_shoot2_stormgiant_blend3\"",
-    "\"anims/alin_crouch_shoot2_stormgiant_blend4\"",
-    "\"anims/alin_crouch_shoot2_stormgiant_blend5\"",
-    "\"anims/alin_crouch_shoot2_stormgiant_blend6\"",
-    "\"anims/alin_crouch_shoot2_stormgiant_blend7\"",
-    "\"anims/alin_crouch_shoot2_stormgiant_blend8\"",
-    "\"anims/alin_crouch_shoot2_stormgiant_blend9\"",
-    "fps 30",
-    "blend XR -90 90"
-   ]
-  },
-  {
-   "slot": 212,
-   "name": "ref_shoot_stormgiant",
-   "replaces": "",
-   "source": "tmp/alin.mdl:ref_shoot_stormgiant",
-   "lines": [
-    "\"anims/alin_ref_shoot_stormgiant_blend1\"",
-    "\"anims/alin_ref_shoot_stormgiant_blend2\"",
-    "\"anims/alin_ref_shoot_stormgiant_blend3\"",
-    "\"anims/alin_ref_shoot_stormgiant_blend4\"",
-    "\"anims/alin_ref_shoot_stormgiant_blend5\"",
-    "\"anims/alin_ref_shoot_stormgiant_blend6\"",
-    "\"anims/alin_ref_shoot_stormgiant_blend7\"",
-    "\"anims/alin_ref_shoot_stormgiant_blend8\"",
-    "\"anims/alin_ref_shoot_stormgiant_blend9\"",
-    "fps 30",
-    "blend XR -90 90"
-   ]
-  },
-  {
-   "slot": 213,
-   "name": "ref_shoot2_stormgiant",
-   "replaces": "",
-   "source": "tmp/alin.mdl:ref_shoot2_stormgiant",
-   "lines": [
-    "\"anims/alin_ref_shoot2_stormgiant_blend1\"",
-    "\"anims/alin_ref_shoot2_stormgiant_blend2\"",
-    "\"anims/alin_ref_shoot2_stormgiant_blend3\"",
-    "\"anims/alin_ref_shoot2_stormgiant_blend4\"",
-    "\"anims/alin_ref_shoot2_stormgiant_blend5\"",
-    "\"anims/alin_ref_shoot2_stormgiant_blend6\"",
-    "\"anims/alin_ref_shoot2_stormgiant_blend7\"",
-    "\"anims/alin_ref_shoot2_stormgiant_blend8\"",
-    "\"anims/alin_ref_shoot2_stormgiant_blend9\"",
-    "fps 30",
-    "blend XR -90 90"
-   ]
-  },
-  {
-   "slot": 214,
-   "name": "crouch_shoot3_dualpistols",
-   "replaces": "",
-   "source": "tmp/alin.mdl:crouch_shoot3_dualpistols",
-   "lines": [
-    "\"anims/alin_crouch_shoot3_dualpistols_blend1\"",
-    "\"anims/alin_crouch_shoot3_dualpistols_blend2\"",
-    "\"anims/alin_crouch_shoot3_dualpistols_blend3\"",
-    "\"anims/alin_crouch_shoot3_dualpistols_blend4\"",
-    "\"anims/alin_crouch_shoot3_dualpistols_blend5\"",
-    "\"anims/alin_crouch_shoot3_dualpistols_blend6\"",
-    "\"anims/alin_crouch_shoot3_dualpistols_blend7\"",
-    "\"anims/alin_crouch_shoot3_dualpistols_blend8\"",
-    "\"anims/alin_crouch_shoot3_dualpistols_blend9\"",
-    "fps 30",
-    "blend XR -90 90",
-    "{ event 5011 0 \"10\" }",
-    "{ event 5001 0 \"10\" }"
-   ]
-  },
-  {
-   "slot": 215,
-   "name": "ref_shoot3_dualpistols",
-   "replaces": "",
-   "source": "tmp/alin.mdl:ref_shoot3_dualpistols",
-   "lines": [
-    "\"anims/alin_ref_shoot3_dualpistols_blend1\"",
-    "\"anims/alin_ref_shoot3_dualpistols_blend2\"",
-    "\"anims/alin_ref_shoot3_dualpistols_blend3\"",
-    "\"anims/alin_ref_shoot3_dualpistols_blend4\"",
-    "\"anims/alin_ref_shoot3_dualpistols_blend5\"",
-    "\"anims/alin_ref_shoot3_dualpistols_blend6\"",
-    "\"anims/alin_ref_shoot3_dualpistols_blend7\"",
-    "\"anims/alin_ref_shoot3_dualpistols_blend8\"",
-    "\"anims/alin_ref_shoot3_dualpistols_blend9\"",
-    "fps 30",
-    "blend XR -90 90",
-    "{ event 5011 0 \"10\" }",
-    "{ event 5001 0 \"10\" }"
-   ]
-  },
-  {
-   "slot": 216,
-   "name": "crouch_aim_bloodhunter",
-   "replaces": "",
-   "source": "tmp/alin.mdl:crouch_aim_bloodhunter",
-   "lines": [
-    "\"anims/alin_crouch_aim_bloodhunter_blend1\"",
-    "\"anims/alin_crouch_aim_bloodhunter_blend2\"",
-    "\"anims/alin_crouch_aim_bloodhunter_blend3\"",
-    "\"anims/alin_crouch_aim_bloodhunter_blend4\"",
-    "\"anims/alin_crouch_aim_bloodhunter_blend5\"",
-    "\"anims/alin_crouch_aim_bloodhunter_blend6\"",
-    "\"anims/alin_crouch_aim_bloodhunter_blend7\"",
-    "\"anims/alin_crouch_aim_bloodhunter_blend8\"",
-    "\"anims/alin_crouch_aim_bloodhunter_blend9\"",
-    "fps 10",
-    "loop",
-    "blend XR -90 90"
-   ]
-  },
-  {
-   "slot": 217,
-   "name": "crouch_shoot_bloodhunter",
-   "replaces": "",
-   "source": "tmp/alin.mdl:crouch_shoot_bloodhunter",
-   "lines": [
-    "\"anims/alin_crouch_shoot_bloodhunter_blend1\"",
-    "\"anims/alin_crouch_shoot_bloodhunter_blend2\"",
-    "\"anims/alin_crouch_shoot_bloodhunter_blend3\"",
-    "\"anims/alin_crouch_shoot_bloodhunter_blend4\"",
-    "\"anims/alin_crouch_shoot_bloodhunter_blend5\"",
-    "\"anims/alin_crouch_shoot_bloodhunter_blend6\"",
-    "\"anims/alin_crouch_shoot_bloodhunter_blend7\"",
-    "\"anims/alin_crouch_shoot_bloodhunter_blend8\"",
-    "\"anims/alin_crouch_shoot_bloodhunter_blend9\"",
-    "fps 30",
-    "blend XR -90 90",
-    "{ event 5001 0 \"10\" }"
-   ]
-  },
-  {
-   "slot": 218,
-   "name": "crouch_shoot2_bloodhunter",
-   "replaces": "",
-   "source": "tmp/alin.mdl:crouch_shoot2_bloodhunter",
-   "lines": [
-    "\"anims/alin_crouch_shoot2_bloodhunter_blend1\"",
-    "\"anims/alin_crouch_shoot2_bloodhunter_blend2\"",
-    "\"anims/alin_crouch_shoot2_bloodhunter_blend3\"",
-    "\"anims/alin_crouch_shoot2_bloodhunter_blend4\"",
-    "\"anims/alin_crouch_shoot2_bloodhunter_blend5\"",
-    "\"anims/alin_crouch_shoot2_bloodhunter_blend6\"",
-    "\"anims/alin_crouch_shoot2_bloodhunter_blend7\"",
-    "\"anims/alin_crouch_shoot2_bloodhunter_blend8\"",
-    "\"anims/alin_crouch_shoot2_bloodhunter_blend9\"",
-    "fps 30",
-    "blend XR -90 90"
-   ]
-  },
-  {
-   "slot": 219,
-   "name": "crouch_reload_bloodhunter",
-   "replaces": "",
-   "source": "tmp/alin.mdl:crouch_reload_bloodhunter",
-   "lines": [
-    "\"anims/alin_crouch_reload_bloodhunter\"",
-    "fps 30"
-   ]
-  },
-  {
-   "slot": 220,
-   "name": "ref_aim_bloodhunter",
-   "replaces": "",
-   "source": "tmp/alin.mdl:ref_aim_bloodhunter",
-   "lines": [
-    "\"anims/alin_ref_aim_bloodhunter_blend1\"",
-    "\"anims/alin_ref_aim_bloodhunter_blend2\"",
-    "\"anims/alin_ref_aim_bloodhunter_blend3\"",
-    "\"anims/alin_ref_aim_bloodhunter_blend4\"",
-    "\"anims/alin_ref_aim_bloodhunter_blend5\"",
-    "\"anims/alin_ref_aim_bloodhunter_blend6\"",
-    "\"anims/alin_ref_aim_bloodhunter_blend7\"",
-    "\"anims/alin_ref_aim_bloodhunter_blend8\"",
-    "\"anims/alin_ref_aim_bloodhunter_blend9\"",
-    "fps 10",
-    "loop",
-    "blend XR -90 90"
-   ]
-  },
-  {
-   "slot": 221,
-   "name": "ref_shoot_bloodhunter",
-   "replaces": "",
-   "source": "tmp/alin.mdl:ref_shoot_bloodhunter",
-   "lines": [
-    "\"anims/alin_ref_shoot_bloodhunter_blend1\"",
-    "\"anims/alin_ref_shoot_bloodhunter_blend2\"",
-    "\"anims/alin_ref_shoot_bloodhunter_blend3\"",
-    "\"anims/alin_ref_shoot_bloodhunter_blend4\"",
-    "\"anims/alin_ref_shoot_bloodhunter_blend5\"",
-    "\"anims/alin_ref_shoot_bloodhunter_blend6\"",
-    "\"anims/alin_ref_shoot_bloodhunter_blend7\"",
-    "\"anims/alin_ref_shoot_bloodhunter_blend8\"",
-    "\"anims/alin_ref_shoot_bloodhunter_blend9\"",
-    "fps 30",
-    "blend XR -90 90",
-    "{ event 5001 0 \"10\" }"
-   ]
-  },
-  {
-   "slot": 222,
-   "name": "ref_shoot2_bloodhunter",
-   "replaces": "",
-   "source": "tmp/alin.mdl:ref_shoot2_bloodhunter",
-   "lines": [
-    "\"anims/alin_ref_shoot2_bloodhunter_blend1\"",
-    "\"anims/alin_ref_shoot2_bloodhunter_blend2\"",
-    "\"anims/alin_ref_shoot2_bloodhunter_blend3\"",
-    "\"anims/alin_ref_shoot2_bloodhunter_blend4\"",
-    "\"anims/alin_ref_shoot2_bloodhunter_blend5\"",
-    "\"anims/alin_ref_shoot2_bloodhunter_blend6\"",
-    "\"anims/alin_ref_shoot2_bloodhunter_blend7\"",
-    "\"anims/alin_ref_shoot2_bloodhunter_blend8\"",
-    "\"anims/alin_ref_shoot2_bloodhunter_blend9\"",
-    "fps 30",
-    "blend XR -90 90"
-   ]
-  },
-  {
-   "slot": 223,
-   "name": "ref_reload_bloodhunter",
-   "replaces": "",
-   "source": "tmp/alin.mdl:ref_reload_bloodhunter",
-   "lines": [
-    "\"anims/alin_ref_reload_bloodhunter\"",
     "fps 30"
    ]
   }

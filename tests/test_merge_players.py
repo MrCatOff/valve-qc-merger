@@ -278,12 +278,13 @@ def test_shipped_zombie_sequences_load():
             for sex in ("male", "female")}
     assert sets["male"] == sets["female"]  # the same sequences, each in its own version
     swaps = sets["male"]
-    # the shield slots and the donor's placeholders swapped, the rest appended
-    assert set(swaps) == {54, 55, *range(83, 99), *range(111, 224)}
+    # all below 101 (the client lays gait and blends there only), into slots
+    # the game never plays; nothing appended, deaths (101-110) as they are
+    assert set(swaps) == {7, 54, 55, *range(64, 73), *range(83, 99)}
     assert swaps[83] == "crouch_aim_hammer" and swaps[93] == "crouch_aim_at4"
-    assert swaps[54] == "ref_aim_mountgun" and swaps[111] == "crouch_aim_katana"
-    names = set(swaps.values())
-    assert "emotion07" in names and "emotion08" not in names  # emotion11 plays as 07
-    assert not any(k in n for n in names for k in ("soccer", "zombiekick", "guilotine", "_gt"))
-    assert "crouch_shoot3_dualpistols" in names
+    assert swaps[7] == "ref_aim_skullaxe" and swaps[69] == "crouch_aim_katana"
+    # chainsaw's 46-frame swing (its shoot2) plays as its shoot
+    assert swaps[66] == "crouch_shoot_chainsaw" and swaps[68] == "ref_shoot_chainsaw"
+    assert not any("shoot2" in n or "emotion" in n for n in swaps.values())
+    assert len(set(swaps.values())) == len(swaps)
     assert all(p.suffix == ".gz" for p in Path("storage/players_zombie/male/anims").iterdir())

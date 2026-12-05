@@ -41,18 +41,21 @@ downloads (CLI, Studio, studiomdl for Windows, macOS and Linux) are on its
   as before. 38 player skins of 14.9 MB at 10 MB: two models, 9.7 + 6.3 MB.
 
 ### Players
-- **For zombie mod** (merge-players, `--zombie-mod`): on our arctic set, the
-  shield slots and the donor's placeholders take the zombie-mod sequences —
-  hammer and m134 (83–92), at4 (93–98), mountgun (54–55) — and katana,
-  skullaxe, dragontail, slingshot, emotion01–07, sfmg, tomahawk, violingun,
-  nataknife, katanad, dragonsword, m249ep, chainsaw, m16a1ep, skull8,
-  sfsword, rpg7, stormgiant, shoot3_dualpistols and bloodhunter are appended
-  after the 111 — 224 sequences (the game looks a player sequence up by
-  name). A female and a male set, the same names in their own versions (CSO
-  animates women apart), each group getting the one of its skeleton. Rebased
-  to each group's proportions; shipped gzipped in `storage/players_zombie`
-  (15 MB). `tools/save_player_anims.py tools/player_anims/male.json` (and
-  `female.json`) rebuilds a set from its recipe.
+- **For zombie mod** (merge-players, `--zombie-mod`): our arctic set of 111
+  with the zombie-mod sets in the slots the game never plays — hammer, m134
+  (83–92) and at4 (93–98) where the shields were; chainsaw (65–68: its
+  46-frame swing as its shoot) and katana (69–72) where the second
+  dualpistols was; skullaxe in longjump (7), the donor's placeholders (54–55)
+  and ref_reload_c4 (64). Nothing is appended: the CS client lays the gait on
+  the legs and turns the torso with the 9 blends for sequences 0–100 only, so
+  anything past 100 played with frozen legs and head (deaths stay at
+  101–110). A female and a male set, the same names in their own versions
+  (CSO animates women apart), each group getting the one of its skeleton;
+  rebased to each group's proportions, feet on our arctic's ground (CSO saves
+  some sequences with the origin at the feet); shipped gzipped in
+  `storage/players_zombie` (3.4 MB). `tools/save_player_anims.py
+  tools/player_anims/male.json` (and `female.json`) rebuilds a set from its
+  recipe.
 - **Fit Valve's delta.lst (pev_body ≤ 255)** for merge-players
   (`--valve-body`): the models split so every skin's pev_body stays 0–255,
   the 8 bits Valve's delta.lst gives players — no wider delta.lst needed on

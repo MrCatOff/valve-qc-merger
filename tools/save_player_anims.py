@@ -1,9 +1,12 @@
 """Save the player sequences merge-players' For zombie mod puts in (a recipe).
 
 A recipe (``tools/player_anims/male.json``, ``female.json``) lists, in order,
-which sequence of which model goes where: a donor slot (the shield ones and
-the donor's placeholders) or ``"+"`` — appended after the donor's 111 (the
-game looks a player sequence up by name) — under its name or ``"as"`` another.
+which sequence of which model goes where: a donor slot or ``"+"`` — appended
+after the donor's 111 — under its name or ``"as"`` another. Everything a
+player plays must sit below 101: the CS client lays the gait on the legs and
+turns the torso with the 9 blends for sequences 0-100 only (and not 8, 9), so
+the shipped recipes put the CSO sets into donor slots the game never plays
+(longjump, the placeholders, ref_reload_c4, the second dualpistols, shields).
 The models are read with the in-app decompiler; each sequence is saved with
 only the donor's bones (props riding the hands are left out), gzipped, with
 its QC lines, into the recipe's ``out`` folder (written anew).
