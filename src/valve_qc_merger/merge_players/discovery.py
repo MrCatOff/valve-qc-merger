@@ -54,6 +54,10 @@ class PlayerModel:
     proportion_sig: str  # rounded label of `proportions` (readable group key)
     height: float  # vertical extent of the body mesh (z), informational
     warnings: list[str] = field(default_factory=list)
+    # bone positions its own animations use (frame 0 of its first sequence):
+    # the engine's bone lengths come from the animation, not from the mesh's
+    # bind (twtrclass: legs bound at 9 u, animated at 16.6)
+    runtime: dict[str, Vector3] = field(default_factory=dict)
 
 
 @dataclass
@@ -87,9 +91,33 @@ def bind_positions(mesh: Smd) -> dict[str, Vector3]:
     return {name_of[p.bone]: p.position for p in mesh.frames[0].poses}
 
 
-def _proportion_vector(mesh: Smd) -> tuple[float, ...]:
-    """Raw core-bone lengths — the axis the stretch lives on."""
-    bp = bind_positions(mesh)
+_SEQUENCE_FILE = re.compile(r'^\s*\$sequence\s+"?[^"\s{]+"?\s*\{?\s*"([^"]+)"', re.MULTILINE)
+
+
+def runtime_positions(model_dir: Path, qc_text: str) -> dict[str, Vector3]:
+    """Bone positions of the model's own first animation (frame 0): the
+    lengths the engine draws it with. Empty when it has none to read."""
+    match = _SEQUENCE_FILE.search(qc_text)
+    if match is None:
+        return {}
+    relative = match.group(1).replace("\\", "/")
+    path = model_dir / (relative if relative.lower().endswith(".smd") else relative + ".smd")
+    try:
+        anim = parse_smd_file(path)
+    except (OSError, ValueError):
+        return {}
+    roots = {n.index for n in anim.nodes if n.parent < 0}
+    name_of = {n.index: n.name for n in anim.nodes}
+    if not anim.frames:
+        return {}
+    return {name_of[p.bone]: p.position for p in anim.frames[0].poses if p.bone not in roots}
+
+
+def _proportion_vector(mesh: Smd, runtime: dict[str, Vector3] | None = None
+                       ) -> tuple[float, ...]:
+    """Raw core-bone lengths — the axis the stretch lives on: as animated
+    (``runtime``) where known, else as bound."""
+    bp = {**bind_positions(mesh), **(runtime or {})}
     out: list[float] = []
     for bone in _SIG_BONES:
         p = bp.get(bone)
@@ -208,13 +236,15 @@ def load_player_body(model_dir: Path) -> PlayerModel:
     if accessories:
         warnings.append(f"dropped accessory bodygroups: {', '.join(accessories)}")
     fullest = max(meshes, key=lambda m: len(m.nodes))
-    vector = _proportion_vector(fullest)
+    runtime = runtime_positions(model_dir, qc_text)
+    vector = _proportion_vector(fullest, runtime)
     return PlayerModel(
         name=model_dir.name, directory=model_dir, qc_path=qc_path, qc_text=qc_text,
         body_meshes=meshes, body_stems=stems,
         hitbox_sig=_hitbox_sig(qc_text), proportions=vector,
         proportion_sig=proportion_label(vector),
         height=round(_mesh_height(meshes[0]), 2), warnings=warnings,
+        runtime=runtime,
     )
 
 

@@ -75,6 +75,9 @@ class MergeViewCommand(Command):
                                  f"dedupe (default {SEQUENCE_BUDGET}; "
                                  f"{SHARED_HANDS_SEQUENCE_BUDGET} with "
                                  "--shared-hands)")
+        parser.add_argument("--max-model-mb", type=float, metavar="MB",
+                            help="split into models of at most MB megabytes each "
+                                 "(estimated; default: under 16)")
         parser.add_argument("--max-texture-size", type=int, metavar="N",
                             help="downscale staged textures larger than N on "
                                  "either axis (8-bit re-quantised)")

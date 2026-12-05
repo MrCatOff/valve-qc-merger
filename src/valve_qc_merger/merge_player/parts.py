@@ -78,7 +78,7 @@ def split_player_parts(
             and len(bones | model_bones) <= budget.bones
             and len(textures | model_tex) <= budget.textures
             and sum(sizes.get(t, 0) for t in textures | model_tex) + meshes
-            + limits.mesh_bytes(model.meshes.values()) <= limits.PART_BYTES  # < 16 MB
+            + limits.mesh_bytes(model.meshes.values()) <= limits.part_bytes()  # < 16 MB
         )
         if current and not fits:
             parts.append(current)

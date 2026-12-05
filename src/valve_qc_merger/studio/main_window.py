@@ -288,6 +288,8 @@ class MainWindow(QMainWindow):
             "[A-Za-z0-9_] — the same on Windows, macOS and Linux (imports do it already)")
         project_menu.addSeparator()
         self.act_previews = project_menu.addAction("Weapon previews…", self.make_previews)
+        self.act_player_previews = project_menu.addAction("Player previews…",
+                                                          self.make_player_previews)
         self.act_server = project_menu.addAction("Server tools…", self.show_server,
                                                  QKeySequence("Ctrl+Shift+S"))
         self.act_workshop = project_menu.addAction("Map Workshop…", self.show_map_workshop,
@@ -489,6 +491,69 @@ class MainWindow(QMainWindow):
             return str(folder)
 
         self.jobs.start("Weapon previews", work)
+        self._open_after_job = folder
+
+    def make_player_previews(self) -> None:
+        """Project ▸ Player previews: every player model in a chosen pose (another
+        model's sequence), a PNG each named like it, a sheet and an HTML page."""
+        from valve_qc_merger.studio.dialogs import PlayerPreviewDialog
+        project = self.project
+        if project is None or self.jobs.busy:
+            return
+        players = [a for a in project.assets.values() if a.kind == "player"]
+        categories = sorted(project.categories, key=str.lower)
+        counts: dict[str | None, int] = {None: len(players)}
+        for category in categories:
+            counts[category] = sum(1 for a in players if a.category == category)
+        if not players:
+            QMessageBox.information(self, "Player previews",
+                                    "The project has no player models yet.")
+            return
+        dialog = PlayerPreviewDialog(
+            str(project.root / "previews" / "players"), categories, counts,
+            str(self.settings.value("player_pose_source", "")),
+            project.root / ".cache" / "poses", self)
+        if dialog.exec() != PlayerPreviewDialog.DialogCode.Accepted:
+            return
+        self.settings.setValue("player_pose_source", dialog.pose_edit.text().strip())
+        category = dialog.category_box.currentData()
+        chosen = sorted((a for a in players if category is None or a.category == category),
+                        key=lambda a: (a.category.lower(), a.name.lower()))
+        folder = Path(dialog.folder_edit.text().strip() or project.root / "previews" / "players")
+        kind, value = dialog.pose()
+        pose_dir = dialog.pose_folder() if kind == "model" and value else None
+        width, height = dialog.size_box.currentData()
+        yaw = float(dialog.yaw_spin.value())
+        columns = dialog.columns_spin.value() if dialog.sheet_box.isChecked() else 0
+        models = [(a.name, a.category, a.notes.strip(), project.asset_dir(a.name))
+                  for a in chosen]
+
+        def work(reporter: Reporter) -> str:
+            from valve_qc_merger.preview.players import (
+                PlayerOptions,
+                build_player_catalog,
+                load_pose,
+                read_pose,
+                saved_poses,
+            )
+            saved = saved_poses()
+            pose = (load_pose(pose_dir, value) if pose_dir is not None
+                    else {sex: read_pose(saved[f"{sex}_{value}"])[0] for sex in ("female", "male")}
+                    if kind == "auto"
+                    else read_pose(saved[value])[0] if kind == "saved" else None)
+            catalog = build_player_catalog(
+                models, folder, pose, PlayerOptions(width=width, height=height, yaw=yaw),
+                title=f"{project.name} — players", reporter=reporter)
+            for line in catalog.failed:
+                reporter.log(f"  warn: {line}")
+            if columns and catalog.previews:
+                from valve_qc_merger.studio.preview_sheet import sheet
+                sheet(catalog.previews, [e.name for e in catalog.entries],
+                      columns).save(str(folder / "sheet.png"))
+            reporter.log(f"  {len(catalog.entries)} preview(s) → {folder}")
+            return str(folder)
+
+        self.jobs.start("Player previews", work)
         self._open_after_job = folder
 
     # -- sounds ----------------------------------------------------------------

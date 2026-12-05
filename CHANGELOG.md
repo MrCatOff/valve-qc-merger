@@ -6,6 +6,12 @@ downloads (CLI, Studio, studiomdl for Windows, macOS and Linux) are on its
 
 ## [Unreleased]
 
+### Merge-v
+- **Hand skins are never packed into an atlas**: halved into a 256 tile, the
+  dark outline painted round each UV island blended across the seams and left
+  a dark line down every finger (worst on light female skins). The one or two
+  hand skins of a merge stay whole at 512; everything else packs as before.
+
 ### Retarget
 - **Several hands on every weapon** (Project ▸ Settings ▸ Hands, `retarget
   --hand-variant name[:skin.bmp]`): our hand in more than one skin — e.g. male
@@ -28,7 +34,33 @@ downloads (CLI, Studio, studiomdl for Windows, macOS and Linux) are on its
   the eye before the original's). Retargeted assets are redone on the next
   build.
 
+### Merges
+- **Max model size (MB)** for merge-players, merge-v, merge-p and merge-props
+  builds (`--max-model-mb`): the merge splits into models of at most that size
+  (estimated; the compile warns when one comes out bigger). Empty: under 16 MB
+  as before. 38 player skins of 14.9 MB at 10 MB: two models, 9.7 + 6.3 MB.
+
 ### Players
+- **For zombie mod** (merge-players, `--zombie-mod`): on our arctic set, the
+  shield slots and the donor's placeholders take the zombie-mod sequences —
+  hammer and m134 (83–92), at4 (93–98), mountgun (54–55) — and katana,
+  skullaxe, dragontail, slingshot, emotion01–07, sfmg, tomahawk, violingun,
+  nataknife, katanad, dragonsword, m249ep, chainsaw, m16a1ep, skull8,
+  sfsword, rpg7, stormgiant, shoot3_dualpistols and bloodhunter are appended
+  after the 111 — 224 sequences (the game looks a player sequence up by
+  name). A female and a male set, the same names in their own versions (CSO
+  animates women apart), each group getting the one of its skeleton. Rebased
+  to each group's proportions; shipped gzipped in `storage/players_zombie`
+  (15 MB). `tools/save_player_anims.py tools/player_anims/male.json` (and
+  `female.json`) rebuilds a set from its recipe.
+- **Fit Valve's delta.lst (pev_body ≤ 255)** for merge-players
+  (`--valve-body`): the models split so every skin's pev_body stays 0–255,
+  the 8 bits Valve's delta.lst gives players — no wider delta.lst needed on
+  the server. (38 skins with two-part bodies spanned up to 574 in one model.)
+- merge-players takes a model's bone lengths from its own animations (what
+  the engine draws it with), not from its mesh's bind: twtrclass (legs bound
+  at 9 units, animated at 16.6) and the allstar pair no longer split off into
+  groups of their own, and twtrclass's run no longer breaks its legs.
 - **Readable model names** like merge-v's: one group → the output name alone
   (`sp_woman.mdl`, not `players_3_4_4_4_2_3_16_17_3_10_3_10.mdl`); several
   groups → `<name>_<group>`, a size group by its number; split parts `_p1`,
@@ -37,6 +69,23 @@ downloads (CLI, Studio, studiomdl for Windows, macOS and Linux) are on its
   (the base skin lacked its proportions).
 
 ### Studio
+- **Project ▸ Player previews**: every player model (of a category) in a pose
+  taken from another model's sequence — a CSO shop model's
+  `shop_Default_Upper`, say (a `.mdl` is read by the in-app decompiler) —
+  from the front (a turn of your choice) on a transparent background: a PNG
+  per model named like it, `sheet.png` and an HTML page for a MOTD. Each
+  bone is turned from its bind as the pose turns it (the twist), then aimed
+  at its main child as in the pose, so rigs with other bone axes or binds
+  (A- / T-pose) take it alike, each with its own proportions (no raised
+  shoulders, no arm through a leg).
+- Shipped poses (`storage/poses`, from the CSO shop models: shop default,
+  carbine, machine gun, sniper… female and male): **Auto** puts the female
+  pose on women and the male one on men — by the nearest skeleton (a woman
+  in a men's category still gets the female pose), else the category or the
+  name — no model to pick. `tools/save_poses.py MODEL --sex female|male`
+  adds more. Posed models are seen along the model axis, as a shop shows
+  them (a bind turned 30°, twctclass, no longer shows side on), with the bone
+  lengths their animations have (twtrclass's legs).
 - The preview unites the skeletons of a model's meshes by bone name, as
   studiomdl does: a merge-players output without the donor's body failed
   to preview ("'Bip01 L Finger1' is not in list").

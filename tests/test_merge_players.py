@@ -216,3 +216,74 @@ def test_donor_body_wraps_as_a_skin_with_its_proportions() -> None:
     from valve_qc_merger.merge_players.merger import _donor_skin
     skin = _donor_skin(load_donor(Path("storage/players_donor")))
     assert skin.name == "base" and skin.proportions and skin.proportion_sig
+
+
+def test_proportions_are_the_animated_bone_lengths(tmp_path):
+    # twtrclass: legs bound at 9 u, animated (and drawn by the engine) at 16.6
+    from valve_qc_merger.merge_players.discovery import runtime_positions
+    anim = tmp_path / "anims"
+    anim.mkdir()
+    (anim / "idle.smd").write_text(
+        "version 1\nnodes\n0 \"Bip01\" -1\n1 \"Bip01 L Calf\" 0\nend\nskeleton\ntime 0\n"
+        "0 0 0 40 0 0 0\n1 16.57 0 0 0 0 0\nend\n")
+    qc = '$modelname "m.mdl"\n$sequence "idle" {\n\t"anims\\\\idle"\n}\n'
+    runtime = runtime_positions(tmp_path, qc)
+    assert "Bip01" not in runtime  # the root moves the model, not a length
+    assert abs(runtime["Bip01 L Calf"].x - 16.57) < 1e-6
+    assert runtime_positions(tmp_path, '$modelname "m.mdl"\n') == {}
+
+
+def test_valve_body_keeps_pev_body_under_256(tmp_path):
+    # two body slots: pev_body spans body0 x (1 + skins with a second part);
+    # 30 two-part skins would span 30 x 31 = 930 > 256
+    from valve_qc_merger.merge_players.parts import split_parts
+    mesh = Smd(nodes=[Node(0, "Bip01", -1)], frames=[], triangles=[])
+    skins = [PlayerModel(f"s{i:02d}", tmp_path, tmp_path / "x.qc", "", [mesh, mesh], ["a", "b"],
+                         hitbox_sig="sig", proportions=(), proportion_sig="p", height=69.0)
+             for i in range(30)]
+    assert len(split_parts(skins, submodel_limit=1024)) == 1
+    parts = split_parts(skins, submodel_limit=1024, body_values=256)
+    assert len(parts) > 1
+    assert all(len(p) * (1 + len(p)) <= 256 for p in parts)
+
+
+def test_zombie_mod_puts_its_sequences_in_the_donor_slots(tmp_path):
+    import json
+
+    from valve_qc_merger.merge_players.discovery import load_donor
+    from valve_qc_merger.merge_players.sequences import (
+        build_sequences,
+        load_replacements,
+        sequence_blocks,
+    )
+    donor = load_donor(_make_donor(tmp_path))
+    names = [n for n, _b in sequence_blocks(donor.qc_text)]
+    slot = len(names) - 1
+    zm = tmp_path / "zm"
+    (zm / "anims").mkdir(parents=True)
+    (zm / "anims" / "ref_aim_hammer.smd").write_text(
+        "version 1\nnodes\n0 \"Bip01\" -1\nend\nskeleton\ntime 0\n0 0 0 0 0 0 0\nend\n")
+    (zm / "replacements.json").write_text(json.dumps({"sequences": [
+        {"slot": slot, "name": "ref_aim_hammer",
+         "lines": ['"anims/ref_aim_hammer"', "fps 12", "loop"]}]}))
+    plan = build_sequences(donor, tmp_path / "out", replacements=load_replacements(zm))
+    assert plan.names[slot] == "ref_aim_hammer" and len(plan.names) == len(names)
+    assert (tmp_path / "out" / "anims" / "ref_aim_hammer.smd").is_file()
+    assert plan.replaced == [f"{names[slot]} -> ref_aim_hammer"]
+
+
+def test_shipped_zombie_sequences_load():
+    from valve_qc_merger.merge_players.sequences import load_replacements
+    sets = {sex: {r.slot: r.name for r in load_replacements(Path("storage/players_zombie") / sex)}
+            for sex in ("male", "female")}
+    assert sets["male"] == sets["female"]  # the same sequences, each in its own version
+    swaps = sets["male"]
+    # the shield slots and the donor's placeholders swapped, the rest appended
+    assert set(swaps) == {54, 55, *range(83, 99), *range(111, 224)}
+    assert swaps[83] == "crouch_aim_hammer" and swaps[93] == "crouch_aim_at4"
+    assert swaps[54] == "ref_aim_mountgun" and swaps[111] == "crouch_aim_katana"
+    names = set(swaps.values())
+    assert "emotion07" in names and "emotion08" not in names  # emotion11 plays as 07
+    assert not any(k in n for n in names for k in ("soccer", "zombiekick", "guilotine", "_gt"))
+    assert "crouch_shoot3_dualpistols" in names
+    assert all(p.suffix == ".gz" for p in Path("storage/players_zombie/male/anims").iterdir())

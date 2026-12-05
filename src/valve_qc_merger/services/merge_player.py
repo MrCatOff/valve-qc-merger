@@ -60,12 +60,14 @@ class MergePlayerOptions:
     pack_textures: bool = False
     no_pack_texture: list[str] = field(default_factory=list)
     no_verify: bool = False
+    # compiled models of at most this many MB (None: under 16): parts split by it
+    max_model_mb: float | None = None
     dry_run: bool = False
     # a model the merge cannot take ships as a model of its own (standalone/)
     standalone_rejects: bool = True
 
 
-def run_merge_player(opts: MergePlayerOptions,
+def _run_merge_player(opts: MergePlayerOptions,
                      reporter: Reporter | None = None) -> ServiceResult:
     """Merge every decompiled p_ model under ``opts.models_dir``."""
     reporter = reporter or Reporter()
@@ -218,3 +220,10 @@ def _entry(directory: Path, name: str, reason: str) -> dict[str, object]:
 
 
 __all__ = ["MergePlayerOptions", "load_player_model", "run_merge_player"]
+
+
+def run_merge_player(opts: MergePlayerOptions, reporter: Reporter | None = None) -> ServiceResult:
+    """merge-player with parts sized for the build's Max model size."""
+    from valve_qc_merger import limits
+    with limits.use(part_bytes=limits.part_bytes_for(opts.max_model_mb)):
+        return _run_merge_player(opts, reporter)

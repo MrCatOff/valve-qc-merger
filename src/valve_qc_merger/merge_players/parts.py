@@ -46,12 +46,15 @@ def split_parts(
     texture_budget: int = TEXTURE_BUDGET,
     max_skins: int | None = None,
     reserve_submodels: int = 0,
+    body_values: int | None = None,
 ) -> list[list[PlayerModel]]:
     """Greedy in-order packing under submodel / texture / max-skins budgets.
 
     Total submodels of a part = ``skins`` (body0, no blank) plus, for each extra
     part slot, ``1 (blank) + skins that own a part there``. ``reserve_submodels``
     (1 with ``--include-base``) counts the single-part donor skin in body0.
+    ``body_values``: the pev_body values a part may span (256 for Valve's
+    delta.lst, 8 bits) — body0's length times each extra slot's.
     """
     if submodel_limit is None:
         submodel_limit = limits.submodels()
@@ -75,9 +78,13 @@ def split_parts(
         over_sub = bool(current) and submodels > submodel_limit
         over_tex = bool(current) and (
             len(textures | mats) > texture_budget
-            or sum(sizes[m] for m in textures | mats) + meshes + mesh > limits.PART_BYTES)
+            or sum(sizes[m] for m in textures | mats) + meshes + mesh > limits.part_bytes())
         over_skins = bool(current) and max_skins is not None and len(cand) > max_skins
-        if current and (over_sub or over_tex or over_skins):
+        span = len(cand) + reserve
+        for k in range(1, slots):
+            span *= 1 + sum(1 for m in cand if len(m.body_meshes) > k)
+        over_body = bool(current) and body_values is not None and span > body_values
+        if current and (over_sub or over_tex or over_skins or over_body):
             parts.append(current)
             current, textures, meshes = [], set(), 0
         current.append(model)

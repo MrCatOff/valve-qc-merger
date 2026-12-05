@@ -103,11 +103,14 @@ def _pack_kinds(model: ModelInput, parts: ModelParts, keys: set[tuple[str, str]]
                         and -_UV_EPSILON <= v.uv.v <= 1 + _UV_EPSILON)
                    for v in triangle.vertices):
                 tiling.add(material)
+    hand_stems = [parts.hands_stem, *parts.hand_variants]
+    hands = {t.material.lower() for stem in hand_stems if stem in model.meshes
+             for t in model.meshes[stem].triangles}  # merger: hand skins stay whole
     kinds = {}
     for key in keys:
         material, digest = key
         mode = modes.get(material)
-        if (not digest or mode in _UNPACKED_MODES or material in tiling
+        if (not digest or mode in _UNPACKED_MODES or material in tiling or material in hands
                 or any(fnmatch.fnmatch(material, glob.lower()) for glob in no_pack)):
             kinds[key] = "single"
         else:
@@ -285,7 +288,7 @@ def split_parts(
         if current and (submodels > budget.submodels
                         or texcount > budget.textures
                         or seqcount > budget.sequences
-                        or part_bytes(trial, textures) > limits.PART_BYTES
+                        or part_bytes(trial, textures) > limits.part_bytes()
                         or view_body_range(trial, shared_hands=shared_hands)
                         > limits.VIEW_BODY_VALUES
                         or not bones_fit(trial)):

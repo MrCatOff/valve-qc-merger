@@ -1926,6 +1926,13 @@ class Project:
         if total.exit_code == EXIT_OK:
             reporter.log(f"compiled {len(total.outputs) - reused} model(s)"
                          + (f", {reused} up to date" if reused else ""))
+            limit_mb = self.builds[name].options.get("max_model_mb")
+            for mdl in total.outputs if limit_mb else []:
+                size = Path(mdl).stat().st_size if Path(mdl).is_file() else 0
+                if size > float(limit_mb) * 1024 * 1024:
+                    reporter.log(f"warn: {Path(mdl).name} is {size / 1048576:.1f} MB, over "
+                                 f"the build's Max model size {float(limit_mb):g} MB (the "
+                                 "split estimates; lower it a little and run again)")
             try:
                 self.stage_server_tree(name, reporter)
             except ProjectError as exc:

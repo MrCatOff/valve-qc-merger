@@ -457,8 +457,6 @@ def render_scene(scene: ModelScene, options: Options | None = None) -> Preview:
                         "as it is")
     rot, trans = scene.world(*scene.local_pose(_sequence(scene, options.sequence),
                                                options.frame))
-    materials = sorted({b.material for b, _t in parts})
-    slot = {m: i for i, m in enumerate(materials)}
     skinned = [scene.skin(batch, rot, trans) for batch, _tris in parts]
     masks, aim = _main_cluster(parts, [pos for pos, _nrm in skinned])
     aim_points = np.concatenate(
@@ -468,6 +466,32 @@ def render_scene(scene: ModelScene, options: Options | None = None) -> Preview:
     if dropped:
         warnings.append(f"left out {dropped} triangle(s) the pose keeps away from the weapon")
     parts = [(batch, tris[mask]) for (batch, tris), mask in zip(parts, masks, strict=True)]
+    width, height = options.width, options.height
+    if not any(len(tris) for _b, tris in parts):
+        return Preview(scene.name, np.zeros((height, width, 4), np.uint8), hands, 0,
+                       warnings + ["nothing to draw"])
+    if len(aim_points) >= 3:  # corners come in threes: the aim cluster's triangles
+        basis = side_view(aim_points, aim_points.reshape(-1, 3, 3))
+    else:
+        world = np.concatenate([pos[(tris[:, None] * 3 + np.arange(3)).reshape(-1)]
+                                for (_b, tris), (pos, _n) in zip(parts, skinned, strict=True)])
+        basis = side_view(world, world.reshape(-1, 3, 3))
+    image, count = draw_triangles(scene, parts, skinned, basis, options, warnings)
+    if options.barrel_left:
+        image = image[:, ::-1].copy()
+    return Preview(scene.name, image, hands, count, warnings)
+
+
+
+def draw_triangles(scene: ModelScene, parts: list[tuple[Batch, np.ndarray]],
+                   skinned: list[tuple[np.ndarray, np.ndarray]], basis: np.ndarray,
+                   options: Options, warnings: list[str]) -> tuple[np.ndarray, int]:
+    """``parts`` (batches and their triangle indices, posed as ``skinned``)
+    seen along ``basis`` (rows: right, up, depth), fitted to the canvas with
+    its padding: an (H, W, 4) image on a transparent background, and the
+    triangles drawn."""
+    materials = sorted({b.material for b, _t in parts})
+    slot = {m: i for i, m in enumerate(materials)}
     positions, normals, uvs, material, fullbright, additive = [], [], [], [], [], []
     for (batch, tris), (pos, nrm) in zip(parts, skinned, strict=True):
         corners = (tris[:, None] * 3 + np.arange(3)).reshape(-1)
@@ -478,14 +502,7 @@ def render_scene(scene: ModelScene, options: Options | None = None) -> Preview:
         fullbright.append(np.full(len(tris), batch.render_mode == "fullbright"))
         additive.append(np.full(len(tris), batch.render_mode == "additive"))
     width, height = options.width, options.height
-    if not positions:
-        return Preview(scene.name, np.zeros((height, width, 4), np.uint8), hands, 0,
-                       warnings + ["nothing to draw"])
     world = np.concatenate(positions)
-    if len(aim_points) >= 3:  # corners come in threes: the aim cluster's triangles
-        basis = side_view(aim_points, aim_points.reshape(-1, 3, 3))
-    else:
-        basis = side_view(world.reshape(-1, 3), world)
     camera = world @ basis.T  # (T,3,3): right, up, depth
     factor = max(int(options.supersample), 1)
     big_w, big_h = width * factor, height * factor
@@ -516,10 +533,7 @@ def render_scene(scene: ModelScene, options: Options | None = None) -> Preview:
         glow = _shade(mesh, textures, tri, bary)[..., :3]
         frame[..., :3] = np.clip(frame[..., :3] + glow, 0, 255)
         frame[..., 3] = np.maximum(frame[..., 3], glow.max(axis=2))
-    image = _downsample(frame, factor)
-    if options.barrel_left:
-        image = image[:, ::-1].copy()
-    return Preview(scene.name, image, hands, len(mesh.screen), warnings)
+    return _downsample(frame, factor), len(mesh.screen)
 
 
 def render_model(directory: Path, options: Options | None = None) -> Preview:

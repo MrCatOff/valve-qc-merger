@@ -372,7 +372,149 @@ class SettingsDialog(QDialog):
         settings.hand_variants = self.hands_editor.variants()
 
 
-__all__ = ["HandsEditor", "NewProjectDialog", "SettingsDialog"]
+class PlayerPreviewDialog(QDialog):
+    """Project ▸ Player previews: which player models, in which pose, how
+    big, where to."""
+
+    def __init__(self, folder: str, categories: list[str], counts: dict[str | None, int],
+                 pose_source: str, cache: Path, parent: QWidget | None = None) -> None:
+        from PySide6.QtWidgets import QSpinBox
+
+        from valve_qc_merger.preview.players import PLAYER_SIZES
+        super().__init__(parent)
+        self.setWindowTitle("Player previews")
+        self._cache = cache
+        layout = kit.dialog_layout(self)
+        layout.addWidget(kit.header(
+            "Player previews", "Every player model in a pose of your choice, from the front "
+            "on a transparent background: a PNG per model named like it, a grid sheet and "
+            "an HTML page (MOTD or a site). Auto puts the female shop pose on women and "
+            "the male one on men (by the category, else the name); each model keeps its "
+            "own proportions."))
+        self.category_box = QComboBox()
+        self.category_box.addItem(f"Every player model ({counts.get(None, 0)})", None)
+        for category in categories:
+            if counts.get(category):
+                self.category_box.addItem(f"{category} ({counts[category]})", category)
+        from valve_qc_merger.preview.players import saved_poses
+        self.pose_choice = QComboBox()
+        names = list(saved_poses())
+        pairs = sorted({n.split("_", 1)[1] for n in names if n.startswith("female_")}
+                       & {n.split("_", 1)[1] for n in names if n.startswith("male_")},
+                       key=lambda k: (k != "shop_default", k))
+        for suffix in pairs:
+            self.pose_choice.addItem(f"Auto: {suffix.replace('_', ' ')} (female / male)",
+                                     ("auto", suffix))
+        for name in names:
+            self.pose_choice.addItem(name.replace("_", " "), ("saved", name))
+        self.pose_choice.addItem("From a model…", ("model", ""))
+        self.pose_choice.addItem("Each model's own first frame", ("own", ""))
+        self.pose_edit = QLineEdit(pose_source)
+        self.pose_edit.setPlaceholderText("a model (.mdl or its folder) with the pose")
+        self.pose_edit.editingFinished.connect(self._load_sequences)
+        self.sequence_box = QComboBox()
+        self.sequence_box.setToolTip("Its sequence (frame 0) — empty: each model's own first frame")
+        self.size_box = QComboBox()
+        for width, height in PLAYER_SIZES:
+            self.size_box.addItem(f"{width} × {height}", (width, height))
+        self.size_box.setCurrentIndex(2)
+        self.yaw_spin = kit.number_spin(QSpinBox())
+        self.yaw_spin.setRange(-60, 60)
+        self.yaw_spin.setValue(20)
+        self.yaw_spin.setSuffix("°")
+        self.yaw_spin.setToolTip("0: facing the camera; 20: a three-quarter view")
+        self.sheet_box = QCheckBox("Grid sheet (sheet.png), columns")
+        self.sheet_box.setChecked(True)
+        self.columns_spin = kit.number_spin(QSpinBox())
+        self.columns_spin.setRange(1, 16)
+        self.columns_spin.setValue(6)
+        self.sheet_box.toggled.connect(self.columns_spin.setEnabled)
+        sheet_row = QWidget()
+        row = QHBoxLayout(sheet_row)
+        row.setContentsMargins(0, 0, 0, 0)
+        row.addWidget(self.sheet_box)
+        row.addWidget(self.columns_spin)
+        row.addStretch(1)
+        self.folder_edit = QLineEdit(folder)
+        form = kit.form()
+        form.addRow("Players", self.category_box)
+        form.addRow("Pose", self.pose_choice)
+        self._model_row = _path_row(self.pose_edit, self._pick_pose)
+        form.addRow("Pose model", self._model_row)
+        form.addRow("Its pose", self.sequence_box)
+        self._model_rows = (self._model_row, self.sequence_box,
+                            form.labelForField(self._model_row),
+                            form.labelForField(self.sequence_box))
+        self.pose_choice.currentIndexChanged.connect(self._show_model_rows)
+        self._show_model_rows()
+        form.addRow("Image size", self.size_box)
+        form.addRow("Turn", self.yaw_spin)
+        form.addRow("", sheet_row)
+        form.addRow("Save into", _path_row(self.folder_edit, self._pick))
+        layout.addLayout(form)
+        buttons = QDialogButtonBox(QDialogButtonBox.StandardButton.Ok
+                                   | QDialogButtonBox.StandardButton.Cancel)
+        buttons.button(QDialogButtonBox.StandardButton.Ok).setText("Make previews")
+        buttons.accepted.connect(self.accept)
+        buttons.rejected.connect(self.reject)
+        layout.addSpacing(6)
+        layout.addWidget(buttons)
+        self.resize(620, self.sizeHint().height())
+        if pose_source:
+            self._load_sequences()
+
+    def _show_model_rows(self) -> None:
+        shown = (self.pose_choice.currentData() or ("",))[0] == "model"
+        for widget in self._model_rows:
+            if widget is not None:
+                widget.setVisible(shown)
+
+    def pose(self) -> tuple[str, str]:
+        """("auto", suffix) | ("saved", name) | ("model", sequence) | ("own", "")."""
+        kind, value = self.pose_choice.currentData() or ("own", "")
+        if kind == "model":
+            return ("model", self.sequence_box.currentData() or "")
+        return (kind, value)
+
+    def pose_folder(self) -> Path | None:
+        """The pose source's decompiled folder (a .mdl read once into the cache)."""
+        from valve_qc_merger.preview.players import pose_folder
+        text = self.pose_edit.text().strip()
+        if not text or not Path(text).exists():
+            return None
+        return pose_folder(Path(text), self._cache)
+
+    def _load_sequences(self) -> None:
+        from valve_qc_merger.preview.players import pose_sequences
+        self.sequence_box.clear()
+        self.sequence_box.addItem("(each model's own first frame)", "")
+        try:
+            folder = self.pose_folder()
+            names = pose_sequences(folder) if folder is not None else []
+        except Exception as exc:  # noqa: BLE001 - shown, not fatal
+            self.sequence_box.setToolTip(f"Could not read the pose model: {exc}")
+            return
+        for name in names:
+            self.sequence_box.addItem(name, name)
+        if names:
+            self.sequence_box.setCurrentIndex(1)
+
+    def _pick_pose(self) -> None:
+        path, _ = QFileDialog.getOpenFileName(self, "Model with the pose", self.pose_edit.text(),
+                                              "Models (*.mdl *.qc)")
+        if path:
+            self.pose_edit.setText(str(Path(path).parent) if path.lower().endswith(".qc")
+                                   else path)
+            self._load_sequences()
+
+    def _pick(self) -> None:
+        folder = QFileDialog.getExistingDirectory(self, "Save previews into",
+                                                  self.folder_edit.text())
+        if folder:
+            self.folder_edit.setText(folder)
+
+
+__all__ = ["HandsEditor", "NewProjectDialog", "PlayerPreviewDialog", "SettingsDialog"]
 
 
 PREVIEW_SIZES = [(256, 128), (384, 192), (512, 256), (768, 384), (1024, 512)]

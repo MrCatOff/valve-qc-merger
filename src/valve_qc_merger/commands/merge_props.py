@@ -39,6 +39,9 @@ class MergePropsCommand(Command):
                             action="store_false",
                             help="leave out models too big to merge instead of shipping "
                                  "each on its own (standalone/<name>/)")
+        parser.add_argument("--max-model-mb", type=float, metavar="MB",
+                            help="split into models of at most MB megabytes each "
+                                 "(estimated; default: under 16)")
         parser.add_argument("--dry-run", action="store_true",
                             help="load and analyse only; print the inventory")
 

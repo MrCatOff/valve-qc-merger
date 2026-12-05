@@ -498,9 +498,17 @@ def merge_models(
                            report.warnings)
     if textures is not None and textures.pack:
         flat_kept = [smd for smds in kept.values() for smd in smds]
+        # the hands' skins stay whole: halved into a 256 tile their islands'
+        # painted outline and the background blend at the seams (dark lines
+        # down the fingers); a merge holds one or two of them
+        hand_meshes = [mesh for _v, mesh in shared_hand_meshes] + [
+            model.meshes[parts.hands_stem] for model, parts in pairs
+            if not shared_hands and parts.hands_stem is not None
+            and parts.hands_stem in model.meshes]
+        hand_skins = {t.material.lower() for mesh in hand_meshes for t in mesh.triangles}
         report.atlas = pack_textures(
             out_dir, flat_kept, staged_names, render_modes, textures,
-            report.warnings,
+            report.warnings, standalone=hand_skins,
         )
         atlas_files = {target.split(":")[0] for target in report.atlas.values()}
         for packed in report.atlas:

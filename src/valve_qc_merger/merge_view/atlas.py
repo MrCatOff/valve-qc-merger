@@ -120,6 +120,7 @@ def pack_textures(
     render_modes: dict[str, str],
     options: TextureOptions,
     warnings: list[str],
+    standalone: set[str] | None = None,
 ) -> dict[str, str]:
     """Pack eligible staged textures four-to-a-file; rewrite mesh UVs.
 
@@ -140,6 +141,8 @@ def pack_textures(
             continue
         if any(fnmatch.fnmatch(name, glob) for glob in options.no_pack):
             continue
+        if standalone and name.lower() in standalone:
+            continue  # the hands' skins: shrunk into a tile, their seams showed dark lines
         try:
             read_bmp8((out_dir / name).read_bytes())
         except (OSError, BmpError) as exc:

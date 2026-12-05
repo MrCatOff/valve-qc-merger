@@ -1,0 +1,667 @@
+{
+ "out": "storage/players_zombie/male",
+ "sources": {
+  "arctic": "tmp/arctic.mdl",
+  "dominique": "tmp/dominique.mdl"
+ },
+ "sequences": [
+  {
+   "slot": 83,
+   "from": "arctic",
+   "name": "crouch_aim_hammer"
+  },
+  {
+   "slot": 84,
+   "from": "arctic",
+   "name": "crouch_shoot_hammer"
+  },
+  {
+   "slot": 85,
+   "from": "arctic",
+   "name": "ref_aim_hammer"
+  },
+  {
+   "slot": 86,
+   "from": "arctic",
+   "name": "ref_shoot_hammer"
+  },
+  {
+   "slot": 87,
+   "from": "arctic",
+   "name": "crouch_aim_m134"
+  },
+  {
+   "slot": 88,
+   "from": "arctic",
+   "name": "crouch_shoot_m134"
+  },
+  {
+   "slot": 89,
+   "from": "arctic",
+   "name": "crouch_reload_m134"
+  },
+  {
+   "slot": 90,
+   "from": "arctic",
+   "name": "ref_aim_m134"
+  },
+  {
+   "slot": 91,
+   "from": "arctic",
+   "name": "ref_shoot_m134"
+  },
+  {
+   "slot": 92,
+   "from": "arctic",
+   "name": "ref_reload_m134"
+  },
+  {
+   "slot": 93,
+   "from": "arctic",
+   "name": "crouch_aim_at4"
+  },
+  {
+   "slot": 94,
+   "from": "arctic",
+   "name": "crouch_shoot_at4"
+  },
+  {
+   "slot": 95,
+   "from": "arctic",
+   "name": "crouch_reload_at4"
+  },
+  {
+   "slot": 96,
+   "from": "arctic",
+   "name": "ref_aim_at4"
+  },
+  {
+   "slot": 97,
+   "from": "arctic",
+   "name": "ref_shoot_at4"
+  },
+  {
+   "slot": 98,
+   "from": "arctic",
+   "name": "ref_reload_at4"
+  },
+  {
+   "slot": 54,
+   "from": "arctic",
+   "name": "ref_aim_mountgun"
+  },
+  {
+   "slot": 55,
+   "from": "arctic",
+   "name": "ref_shoot_mountgun"
+  },
+  {
+   "slot": "+",
+   "from": "arctic",
+   "name": "crouch_aim_katana"
+  },
+  {
+   "slot": "+",
+   "from": "arctic",
+   "name": "crouch_shoot_katana"
+  },
+  {
+   "slot": "+",
+   "from": "arctic",
+   "name": "ref_aim_katana"
+  },
+  {
+   "slot": "+",
+   "from": "arctic",
+   "name": "ref_shoot_katana"
+  },
+  {
+   "slot": "+",
+   "from": "arctic",
+   "name": "crouch_aim_skullaxe"
+  },
+  {
+   "slot": "+",
+   "from": "arctic",
+   "name": "crouch_shoot_skullaxe"
+  },
+  {
+   "slot": "+",
+   "from": "arctic",
+   "name": "ref_aim_skullaxe"
+  },
+  {
+   "slot": "+",
+   "from": "arctic",
+   "name": "ref_shoot_skullaxe"
+  },
+  {
+   "slot": "+",
+   "from": "arctic",
+   "name": "ref_aim_dragontail"
+  },
+  {
+   "slot": "+",
+   "from": "arctic",
+   "name": "ref_shoot_dragontail"
+  },
+  {
+   "slot": "+",
+   "from": "arctic",
+   "name": "crouch_aim_dragontail"
+  },
+  {
+   "slot": "+",
+   "from": "arctic",
+   "name": "crouch_shoot_dragontail"
+  },
+  {
+   "slot": "+",
+   "from": "arctic",
+   "name": "crouch_aim_slingshot"
+  },
+  {
+   "slot": "+",
+   "from": "arctic",
+   "name": "crouch_shoot_slingshot"
+  },
+  {
+   "slot": "+",
+   "from": "arctic",
+   "name": "crouch_reload_slingshot"
+  },
+  {
+   "slot": "+",
+   "from": "arctic",
+   "name": "ref_aim_slingshot"
+  },
+  {
+   "slot": "+",
+   "from": "arctic",
+   "name": "ref_shoot_slingshot"
+  },
+  {
+   "slot": "+",
+   "from": "arctic",
+   "name": "ref_reload_slingshot"
+  },
+  {
+   "slot": "+",
+   "from": "dominique",
+   "name": "emotion01"
+  },
+  {
+   "slot": "+",
+   "from": "dominique",
+   "name": "emotion02"
+  },
+  {
+   "slot": "+",
+   "from": "dominique",
+   "name": "emotion03"
+  },
+  {
+   "slot": "+",
+   "from": "dominique",
+   "name": "emotion04"
+  },
+  {
+   "slot": "+",
+   "from": "dominique",
+   "name": "emotion05"
+  },
+  {
+   "slot": "+",
+   "from": "dominique",
+   "name": "emotion06"
+  },
+  {
+   "slot": "+",
+   "from": "dominique",
+   "name": "emotion11",
+   "as": "emotion07"
+  },
+  {
+   "slot": "+",
+   "from": "arctic",
+   "name": "crouch_aim_sfmg"
+  },
+  {
+   "slot": "+",
+   "from": "arctic",
+   "name": "crouch_shoot_sfmg"
+  },
+  {
+   "slot": "+",
+   "from": "arctic",
+   "name": "crouch_reload_sfmg"
+  },
+  {
+   "slot": "+",
+   "from": "arctic",
+   "name": "ref_aim_sfmg"
+  },
+  {
+   "slot": "+",
+   "from": "arctic",
+   "name": "ref_shoot_sfmg"
+  },
+  {
+   "slot": "+",
+   "from": "arctic",
+   "name": "ref_reload_sfmg"
+  },
+  {
+   "slot": "+",
+   "from": "arctic",
+   "name": "ref_aim_tomahawk"
+  },
+  {
+   "slot": "+",
+   "from": "arctic",
+   "name": "ref_shoot_tomahawk"
+  },
+  {
+   "slot": "+",
+   "from": "arctic",
+   "name": "crouch_aim_tomahawk"
+  },
+  {
+   "slot": "+",
+   "from": "arctic",
+   "name": "crouch_shoot_tomahawk"
+  },
+  {
+   "slot": "+",
+   "from": "arctic",
+   "name": "crouch_aim_violingun"
+  },
+  {
+   "slot": "+",
+   "from": "arctic",
+   "name": "crouch_shoot_violingun"
+  },
+  {
+   "slot": "+",
+   "from": "arctic",
+   "name": "crouch_reload_violingun"
+  },
+  {
+   "slot": "+",
+   "from": "arctic",
+   "name": "ref_aim_violingun"
+  },
+  {
+   "slot": "+",
+   "from": "arctic",
+   "name": "ref_shoot_violingun"
+  },
+  {
+   "slot": "+",
+   "from": "arctic",
+   "name": "ref_reload_violingun"
+  },
+  {
+   "slot": "+",
+   "from": "arctic",
+   "name": "ref_aim_nataknife"
+  },
+  {
+   "slot": "+",
+   "from": "arctic",
+   "name": "ref_shoot_nataknife"
+  },
+  {
+   "slot": "+",
+   "from": "arctic",
+   "name": "crouch_aim_nataknife"
+  },
+  {
+   "slot": "+",
+   "from": "arctic",
+   "name": "crouch_shoot_nataknife"
+  },
+  {
+   "slot": "+",
+   "from": "arctic",
+   "name": "ref_aim_katanad"
+  },
+  {
+   "slot": "+",
+   "from": "arctic",
+   "name": "ref_shoot_katanad"
+  },
+  {
+   "slot": "+",
+   "from": "arctic",
+   "name": "crouch_aim_katanad"
+  },
+  {
+   "slot": "+",
+   "from": "arctic",
+   "name": "crouch_shoot_katanad"
+  },
+  {
+   "slot": "+",
+   "from": "dominique",
+   "name": "crouch_aim_dragonsword"
+  },
+  {
+   "slot": "+",
+   "from": "dominique",
+   "name": "crouch_shoot_dragonsword"
+  },
+  {
+   "slot": "+",
+   "from": "dominique",
+   "name": "ref_aim_dragonsword"
+  },
+  {
+   "slot": "+",
+   "from": "dominique",
+   "name": "ref_shoot_dragonsword"
+  },
+  {
+   "slot": "+",
+   "from": "dominique",
+   "name": "crouch_aim_m249ep"
+  },
+  {
+   "slot": "+",
+   "from": "dominique",
+   "name": "crouch_shoot_m249ep"
+  },
+  {
+   "slot": "+",
+   "from": "dominique",
+   "name": "crouch_shoot2_m249ep"
+  },
+  {
+   "slot": "+",
+   "from": "dominique",
+   "name": "crouch_reload_m249ep"
+  },
+  {
+   "slot": "+",
+   "from": "dominique",
+   "name": "ref_aim_m249ep"
+  },
+  {
+   "slot": "+",
+   "from": "dominique",
+   "name": "ref_shoot_m249ep"
+  },
+  {
+   "slot": "+",
+   "from": "dominique",
+   "name": "ref_shoot2_m249ep"
+  },
+  {
+   "slot": "+",
+   "from": "dominique",
+   "name": "ref_reload_m249ep"
+  },
+  {
+   "slot": "+",
+   "from": "dominique",
+   "name": "crouch_aim_chainsaw"
+  },
+  {
+   "slot": "+",
+   "from": "dominique",
+   "name": "crouch_shoot_chainsaw"
+  },
+  {
+   "slot": "+",
+   "from": "dominique",
+   "name": "crouch_shoot2_chainsaw"
+  },
+  {
+   "slot": "+",
+   "from": "dominique",
+   "name": "crouch_reload_chainsaw"
+  },
+  {
+   "slot": "+",
+   "from": "dominique",
+   "name": "ref_aim_chainsaw"
+  },
+  {
+   "slot": "+",
+   "from": "dominique",
+   "name": "ref_shoot_chainsaw"
+  },
+  {
+   "slot": "+",
+   "from": "dominique",
+   "name": "ref_shoot2_chainsaw"
+  },
+  {
+   "slot": "+",
+   "from": "dominique",
+   "name": "ref_reload_chainsaw"
+  },
+  {
+   "slot": "+",
+   "from": "dominique",
+   "name": "crouch_aim_m16a1ep"
+  },
+  {
+   "slot": "+",
+   "from": "dominique",
+   "name": "crouch_shoot_m16a1ep"
+  },
+  {
+   "slot": "+",
+   "from": "dominique",
+   "name": "crouch_shoot2_m16a1ep"
+  },
+  {
+   "slot": "+",
+   "from": "dominique",
+   "name": "crouch_reload_m16a1ep"
+  },
+  {
+   "slot": "+",
+   "from": "dominique",
+   "name": "ref_aim_m16a1ep"
+  },
+  {
+   "slot": "+",
+   "from": "dominique",
+   "name": "ref_shoot_m16a1ep"
+  },
+  {
+   "slot": "+",
+   "from": "dominique",
+   "name": "ref_shoot2_m16a1ep"
+  },
+  {
+   "slot": "+",
+   "from": "dominique",
+   "name": "ref_reload_m16a1ep"
+  },
+  {
+   "slot": "+",
+   "from": "dominique",
+   "name": "crouch_aim_skull8"
+  },
+  {
+   "slot": "+",
+   "from": "dominique",
+   "name": "crouch_shoot_skull8"
+  },
+  {
+   "slot": "+",
+   "from": "dominique",
+   "name": "crouch_shoot2_skull8"
+  },
+  {
+   "slot": "+",
+   "from": "dominique",
+   "name": "crouch_reload_skull8"
+  },
+  {
+   "slot": "+",
+   "from": "dominique",
+   "name": "ref_aim_skull8"
+  },
+  {
+   "slot": "+",
+   "from": "dominique",
+   "name": "ref_shoot_skull8"
+  },
+  {
+   "slot": "+",
+   "from": "dominique",
+   "name": "ref_shoot2_skull8"
+  },
+  {
+   "slot": "+",
+   "from": "dominique",
+   "name": "ref_reload_skull8"
+  },
+  {
+   "slot": "+",
+   "from": "dominique",
+   "name": "crouch_aim_sfsword"
+  },
+  {
+   "slot": "+",
+   "from": "dominique",
+   "name": "crouch_shoot_sfsword"
+  },
+  {
+   "slot": "+",
+   "from": "dominique",
+   "name": "crouch_aim2_sfsword"
+  },
+  {
+   "slot": "+",
+   "from": "dominique",
+   "name": "crouch_shoot2_sfsword"
+  },
+  {
+   "slot": "+",
+   "from": "dominique",
+   "name": "ref_aim_sfsword"
+  },
+  {
+   "slot": "+",
+   "from": "dominique",
+   "name": "ref_shoot_sfsword"
+  },
+  {
+   "slot": "+",
+   "from": "dominique",
+   "name": "ref_aim2_sfsword"
+  },
+  {
+   "slot": "+",
+   "from": "dominique",
+   "name": "ref_shoot2_sfsword"
+  },
+  {
+   "slot": "+",
+   "from": "dominique",
+   "name": "crouch_aim_rpg7"
+  },
+  {
+   "slot": "+",
+   "from": "dominique",
+   "name": "crouch_shoot_rpg7"
+  },
+  {
+   "slot": "+",
+   "from": "dominique",
+   "name": "crouch_reload_rpg7"
+  },
+  {
+   "slot": "+",
+   "from": "dominique",
+   "name": "ref_aim_rpg7"
+  },
+  {
+   "slot": "+",
+   "from": "dominique",
+   "name": "ref_shoot_rpg7"
+  },
+  {
+   "slot": "+",
+   "from": "dominique",
+   "name": "ref_reload_rpg7"
+  },
+  {
+   "slot": "+",
+   "from": "dominique",
+   "name": "crouch_shoot_stormgiant"
+  },
+  {
+   "slot": "+",
+   "from": "dominique",
+   "name": "crouch_shoot2_stormgiant"
+  },
+  {
+   "slot": "+",
+   "from": "dominique",
+   "name": "ref_shoot_stormgiant"
+  },
+  {
+   "slot": "+",
+   "from": "dominique",
+   "name": "ref_shoot2_stormgiant"
+  },
+  {
+   "slot": "+",
+   "from": "dominique",
+   "name": "crouch_shoot3_dualpistols_1",
+   "as": "crouch_shoot3_dualpistols"
+  },
+  {
+   "slot": "+",
+   "from": "dominique",
+   "name": "ref_shoot3_dualpistols_1",
+   "as": "ref_shoot3_dualpistols"
+  },
+  {
+   "slot": "+",
+   "from": "dominique",
+   "name": "crouch_aim_bloodhunter"
+  },
+  {
+   "slot": "+",
+   "from": "dominique",
+   "name": "crouch_shoot_bloodhunter"
+  },
+  {
+   "slot": "+",
+   "from": "dominique",
+   "name": "crouch_shoot2_bloodhunter"
+  },
+  {
+   "slot": "+",
+   "from": "dominique",
+   "name": "crouch_reload_bloodhunter"
+  },
+  {
+   "slot": "+",
+   "from": "dominique",
+   "name": "ref_aim_bloodhunter"
+  },
+  {
+   "slot": "+",
+   "from": "dominique",
+   "name": "ref_shoot_bloodhunter"
+  },
+  {
+   "slot": "+",
+   "from": "dominique",
+   "name": "ref_shoot2_bloodhunter"
+  },
+  {
+   "slot": "+",
+   "from": "dominique",
+   "name": "ref_reload_bloodhunter"
+  }
+ ]
+}

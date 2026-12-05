@@ -103,6 +103,19 @@ def test_pack_exclusions(tmp_path: Path) -> None:
         assert (tmp_path / name).exists()
 
 
+def test_pack_keeps_standalone_skins_whole(tmp_path: Path) -> None:
+    names = ["a.bmp", "b.bmp", "c.bmp", "d.bmp", "hands.bmp"]
+    for name in names:
+        (tmp_path / name).write_bytes(_bmp(8, 8, 1))
+    hands = _mesh("hands.bmp")
+    mapping = pack_textures(tmp_path, [_mesh(n) for n in names[:4]] + [hands], names, {},
+                            TextureOptions(), [], standalone={"hands.bmp"})
+    assert set(mapping) == set(names[:4])
+    assert (tmp_path / "hands.bmp").exists()
+    assert hands.triangles[0].material == "hands.bmp"
+    assert hands.triangles[0].vertices[0].uv == Vector2(0.25, 0.75)
+
+
 def test_masked_pack_reserves_index_255(tmp_path: Path) -> None:
     # two masked textures: half masked (index 255), half solid green
     palette = [(0, 0, 0)] * 256

@@ -36,7 +36,11 @@ MAX_MDL_BYTES = 16 * 1024 * 1024
 PART_BYTES = int(14.5 * 1024 * 1024)
 PART_TEXTURE_BYTES = PART_BYTES  # (textures alone: the same ceiling)
 
-_state: dict[str, int] = {"submodels": STOCK_SUBMODELS, "body_bits": DEFAULT_BODY_BITS}
+# what the animations and headers add on top of a part's textures and meshes
+PART_MARGIN_BYTES = MAX_MDL_BYTES - PART_BYTES
+
+_state: dict[str, int] = {"submodels": STOCK_SUBMODELS, "body_bits": DEFAULT_BODY_BITS,
+                          "part_bytes": PART_BYTES}
 _BANNER = re.compile(rb"MAXSTUDIOMODELS\s+(\d+)")
 _cache: dict[tuple[str, int, float], int] = {}
 
@@ -51,14 +55,31 @@ def body_values() -> int:
     return 2 ** _state["body_bits"]
 
 
+def part_bytes() -> int:
+    """Textures + meshes (estimated) one part may hold in this run."""
+    return _state["part_bytes"]
+
+
+def part_bytes_for(max_model_mb: float | None) -> int | None:
+    """The part budget for compiled models of at most ``max_model_mb`` MB
+    (a build's Max model size): the animations' margin taken off, as the
+    default 14.5 MB is to 16. None: the default."""
+    if not max_model_mb:
+        return None
+    return max(int(max_model_mb * 1024 * 1024) - PART_MARGIN_BYTES, 512 * 1024)
+
+
 @contextmanager
-def use(*, submodels: int | None = None, body_bits: int | None = None) -> Iterator[None]:
+def use(*, submodels: int | None = None, body_bits: int | None = None,
+        part_bytes: int | None = None) -> Iterator[None]:
     """Run merges under these limits (restored afterwards)."""
     saved = dict(_state)
     if submodels is not None:
         _state["submodels"] = submodels
     if body_bits is not None:
         _state["body_bits"] = body_bits
+    if part_bytes is not None:
+        _state["part_bytes"] = part_bytes
     try:
         yield
     finally:
@@ -114,6 +135,7 @@ def texture_bytes(path: Path) -> int:
         return 0
 
 
-__all__ = ["DEFAULT_BODY_BITS", "MAX_MDL_BYTES", "PART_BYTES", "PART_TEXTURE_BYTES",
+__all__ = ["DEFAULT_BODY_BITS", "MAX_MDL_BYTES", "PART_BYTES", "PART_MARGIN_BYTES",
+           "PART_TEXTURE_BYTES", "part_bytes", "part_bytes_for",
            "STOCK_SUBMODELS", "VIEW_BODY_VALUES", "body_values", "mesh_bytes",
            "studiomdl_submodels", "submodels", "texture_bytes", "use"]

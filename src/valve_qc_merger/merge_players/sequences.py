@@ -20,7 +20,7 @@ from pathlib import Path
 from valve_qc_merger.merge_players.discovery import Donor
 from valve_qc_merger.models.geometry import Vector3
 from valve_qc_merger.models.smd import BonePose, Frame, Smd
-from valve_qc_merger.parsers.smd import parse_smd_file
+from valve_qc_merger.parsers.smd import parse_smd_text
 from valve_qc_merger.retarget.qc_build import _matching_brace
 from valve_qc_merger.writers.smd import write_smd_text
 
@@ -38,6 +38,8 @@ class SequencePlan:
     qc_lines: list[str] = field(default_factory=list)
     names: list[str] = field(default_factory=list)
     placeholdered: list[str] = field(default_factory=list)
+    replaced: list[str] = field(default_factory=list)  # "donor -> replacement"
+    appended: list[str] = field(default_factory=list)  # after the donor's
     copied: int = 0
     warnings: list[str] = field(default_factory=list)
 
@@ -71,38 +73,31 @@ def _rebase_positions(smd: Smd, bind: dict[str, Vector3]) -> Smd:
 
 
 def _emit_smd(src: Path, dst: Path, bind: dict[str, Vector3] | None) -> bool:
-    """Write an anim SMD to ``dst``: rebased to ``bind`` if given, else copied (LF)."""
-    if not src.exists():
+    """Write an anim SMD to ``dst``: rebased to ``bind`` if given, else copied
+    (LF). ``src`` may be stored gzipped beside its name (``<stem>.smd.gz``:
+    the shipped zombie-mod set)."""
+    packed = src.with_name(src.name + ".gz")
+    if not src.exists() and not packed.exists():
         return False
     if dst.exists():
         return True
-    if bind is None:
-        dst.write_bytes(src.read_bytes().replace(b"\r\n", b"\n"))
+    if src.exists():
+        data = src.read_bytes()
     else:
-        dst.write_text(write_smd_text(_rebase_positions(parse_smd_file(src), bind)),
-                       encoding="latin-1")
+        import gzip
+        data = gzip.decompress(packed.read_bytes())
+    if bind is None:
+        dst.write_bytes(data.replace(b"\r\n", b"\n"))
+    else:
+        smd = parse_smd_text(data.decode("latin-1"))
+        dst.write_text(write_smd_text(_rebase_positions(smd, bind)), encoding="latin-1")
     return True
 
 
-def build_sequences(
-    donor: Donor,
-    out_dir: Path,
-    *,
-    placeholder_globs: tuple[str, ...] = DEFAULT_PLACEHOLDER_GLOBS,
-    anims_subdir: str = "anims",
-    bind_positions: dict[str, Vector3] | None = None,
-) -> SequencePlan:
-    """Emit the donor's sequence blocks (paths rewritten) and copy/rebase their SMDs.
-
-    With ``bind_positions`` (the target group's bind), each anim is rebased so it
-    carries only rotations — the meshes keep their own proportions (no stretch).
-    """
-    plan = SequencePlan()
-    anims_out = out_dir / anims_subdir
-    anims_out.mkdir(parents=True, exist_ok=True)
-    text = donor.qc_text
-    donor_anim_dirs: list[str] = []
-
+def sequence_blocks(text: str) -> list[tuple[str, str]]:
+    """``(name, body)`` of every ``$sequence`` of a QC, in order (body: what
+    follows the name — the braces' content, or the rest of the line)."""
+    blocks = []
     for kw in _SEQ_KW_RE.finditer(text):
         name_m = _TOKEN_RE.match(text, kw.end())
         if name_m is None:
@@ -116,6 +111,80 @@ def build_sequences(
         else:
             end = text.find("\n", cursor)
             body = text[cursor:len(text) if end == -1 else end]
+        blocks.append((name, body))
+    return blocks
+
+
+@dataclass(frozen=True)
+class Replacement:
+    """A sequence put in a donor slot (For zombie mod: ``ref_aim_hammer`` where
+    the donor has ``crouch_aim_shieldgren``): its name, its QC lines (paths
+    ``anims/<stem>``), and the folder its SMDs are in."""
+
+    slot: int
+    name: str
+    lines: tuple[str, ...]
+    directory: Path
+
+
+def load_replacements(folder: Path) -> list[Replacement]:
+    """The replacement set of ``folder`` (``storage/players_zombie``):
+    ``replacements.json`` + its ``anims/``."""
+    import json
+    data = json.loads((Path(folder) / "replacements.json").read_text(encoding="utf-8"))
+    return [Replacement(int(e["slot"]), str(e["name"]), tuple(e["lines"]), Path(folder))
+            for e in data["sequences"]]
+
+
+def build_sequences(
+    donor: Donor,
+    out_dir: Path,
+    *,
+    placeholder_globs: tuple[str, ...] = DEFAULT_PLACEHOLDER_GLOBS,
+    anims_subdir: str = "anims",
+    bind_positions: dict[str, Vector3] | None = None,
+    replacements: list[Replacement] | None = None,
+) -> SequencePlan:
+    """Emit the donor's sequence blocks (paths rewritten) and copy/rebase their SMDs.
+
+    With ``bind_positions`` (the target group's bind), each anim is rebased so it
+    carries only rotations — the meshes keep their own proportions (no stretch).
+    ``replacements``: sequences put in donor slots instead of the donor's,
+    or (a slot past them) appended after them — For zombie mod — rebased the
+    same way.
+    """
+    plan = SequencePlan()
+    anims_out = out_dir / anims_subdir
+    anims_out.mkdir(parents=True, exist_ok=True)
+    text = donor.qc_text
+    donor_anim_dirs: list[str] = []
+
+    by_slot = {r.slot: r for r in replacements or []}
+
+    def emit(swap: Replacement) -> None:
+        plan.names.append(swap.name)
+        plan.qc_lines.append(f'$sequence "{swap.name}" {{')
+        for line in swap.lines:
+            path_m = _QUOTED_PATH_RE.match(line)
+            if path_m:
+                _src_dir, stem = _split_token(path_m.group(1))
+                if _emit_smd(swap.directory / "anims" / f"{stem}.smd",
+                             anims_out / f"{stem}.smd", bind_positions):
+                    plan.copied += 1
+                else:
+                    plan.warnings.append(f"sequence {swap.name!r}: missing anim {stem}.smd")
+                plan.qc_lines.append(f'\t"{anims_subdir}/{stem}"')
+            else:
+                plan.qc_lines.append(f"\t{line}")
+        plan.qc_lines.append("}")
+
+    blocks = sequence_blocks(text)
+    for slot, (name, body) in enumerate(blocks):
+        swap = by_slot.get(slot)
+        if swap is not None:
+            plan.replaced.append(f"{name} -> {swap.name}")
+            emit(swap)
+            continue
 
         plan.names.append(name)
         placeholder = any(fnmatch(name, g) for g in placeholder_globs)
@@ -153,6 +222,12 @@ def build_sequences(
                 plan.qc_lines.append(f"\t{stripped}")
         plan.qc_lines.append("}")
 
+    # past the donor's slots: appended, in slot order (the game looks a
+    # player's sequence up by name, so where it sits does not matter)
+    for slot in sorted(s for s in by_slot if s >= len(blocks)):
+        plan.appended.append(by_slot[slot].name)
+        emit(by_slot[slot])
+
     # Ensure the placeholder SMD is present whenever any slot was voided.
     if plan.placeholdered:
         anim_dir = max(set(donor_anim_dirs), key=donor_anim_dirs.count) \
@@ -166,5 +241,5 @@ def build_sequences(
     return plan
 
 
-__all__ = ["build_sequences", "SequencePlan", "PLACEHOLDER_STEM",
-           "DEFAULT_PLACEHOLDER_GLOBS"]
+__all__ = ["DEFAULT_PLACEHOLDER_GLOBS", "PLACEHOLDER_STEM", "Replacement", "SequencePlan",
+           "build_sequences", "load_replacements", "sequence_blocks"]

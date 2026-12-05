@@ -73,6 +73,8 @@ class MergePropsOptions:
     manifest_format: str = "ini"
     texture_budget: int = TEXTURE_BUDGET
     sequence_budget: int = SHARED_HANDS_SEQUENCE_BUDGET
+    # compiled models of at most this many MB (None: under 16): parts split by it
+    max_model_mb: float | None = None
     dry_run: bool = False
     # pev_body values a part may span: None = an entity's (limits.body_values,
     # the server's delta.lst); a view model's part (merge-v's no-hands) 256
@@ -233,7 +235,7 @@ def split_prop_parts(pairs: list[Pair], *, textures: int = TEXTURE_BUDGET,
             return False
         if body_range(part, blank_first) > (body_values or limits.body_values()):
             return False
-        if part_bytes(part, texture_keys) > limits.PART_BYTES:
+        if part_bytes(part, texture_keys) > limits.part_bytes():
             return False
         models = [m for m, _p in part]
         return len(merged_skeleton(models)) + attachment_slots(models) <= BONE_LIMIT
@@ -267,7 +269,7 @@ def alone_problem(pair: Pair, opts: MergePropsOptions) -> str | None:
     return None
 
 
-def run_merge_props(opts: MergePropsOptions,
+def _run_merge_props(opts: MergePropsOptions,
                     reporter: Reporter | None = None) -> ServiceResult:
     """Merge every decompiled model under ``opts.models_dir``."""
     reporter = reporter or Reporter()
@@ -385,3 +387,10 @@ def run_merge_props(opts: MergePropsOptions,
 
 __all__ = ["MergePropsOptions", "body_range", "prop_parts", "run_merge_props",
            "split_prop_parts"]
+
+
+def run_merge_props(opts: MergePropsOptions, reporter: Reporter | None = None) -> ServiceResult:
+    """merge-props with parts sized for the build's Max model size."""
+    from valve_qc_merger import limits
+    with limits.use(part_bytes=limits.part_bytes_for(opts.max_model_mb)):
+        return _run_merge_props(opts, reporter)

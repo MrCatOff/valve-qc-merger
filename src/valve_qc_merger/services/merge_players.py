@@ -38,6 +38,27 @@ from valve_qc_merger.services.base import (
     ServiceResult,
 )
 
+# the zombie-mod sets, male/ and female/ (tools/save_player_anims.py + its recipes)
+ZOMBIE_SEQUENCES = Path("storage") / "players_zombie"
+
+
+def group_sex(members: list[PlayerModel]) -> str:
+    """female / male for a group (its zombie-mod set): its skeleton against the
+    shipped female and male poses' (storage/poses), else the members' names."""
+    import numpy as np
+
+    from valve_qc_merger.preview.players import read_pose, saved_poses
+    saved = saved_poses()
+    refs = {sex: read_pose(saved[f"{sex}_shop_default"])[0].proportions
+            for sex in ("female", "male") if f"{sex}_shop_default" in saved}
+    mine = members[0].proportions
+    if len(refs) == 2 and all(refs.values()) and mine:
+        return min(refs, key=lambda sex: float(np.abs(np.array(refs[sex][:len(mine)])
+                                                      - np.array(mine[:len(refs[sex])])).sum()))
+    from valve_qc_merger.merge_players.grouping import classify_sex
+    votes = [classify_sex(m.name) for m in members]
+    return "female" if votes.count("female") > len(votes) / 2 else "male"
+
 
 def _slug(text: str) -> str:
     return re.sub(r"[^0-9A-Za-z]+", "_", text).strip("_") or "group"
@@ -62,6 +83,12 @@ class MergePlayersOptions:
     placeholder_seq: list[str] = field(default_factory=list)
     include_base: bool = False
     max_skins: int | None = None
+    # pev_body stays 0..255: the players' 8 bits of Valve's delta.lst (no
+    # need to widen it on the server)
+    valve_body: bool = False
+    # zombie-mod sequences in the donor's shield slots (storage/players_zombie:
+    # hammer, m134…) for the weapons that play them
+    zombie_mod: bool = False
     submodel_limit: int | None = None  # None: the compiler's (limits.submodels())
     exclude: list[str] = field(default_factory=list)
     manifest_format: str = "ini"
@@ -70,6 +97,8 @@ class MergePlayersOptions:
     pack_textures: bool = False
     no_pack_texture: list[str] = field(default_factory=list)
     no_verify: bool = False
+    # compiled models of at most this many MB (None: under 16): parts split by it
+    max_model_mb: float | None = None
     dry_run: bool = False
 
 
@@ -82,7 +111,7 @@ def _load_labels(path: Path | None) -> dict[str, str]:
     return {str(k): str(v) for k, v in data.items()}
 
 
-def run_merge_players(opts: MergePlayersOptions,  # noqa: C901 - orchestration
+def _run_merge_players(opts: MergePlayersOptions,  # noqa: C901 - orchestration
                       reporter: Reporter | None = None) -> ServiceResult:
     """Merge CSO player bodies under ``opts.models_dir`` onto the donor rig."""
     reporter = reporter or Reporter()
@@ -143,7 +172,8 @@ def run_merge_players(opts: MergePlayersOptions,  # noqa: C901 - orchestration
         return split_parts(members, submodel_limit=opts.submodel_limit,
                            texture_budget=opts.texture_budget,
                            max_skins=opts.max_skins,
-                           reserve_submodels=1 if opts.include_base else 0)
+                           reserve_submodels=1 if opts.include_base else 0,
+                           body_values=256 if opts.valve_body else None)
 
     reporter.log(f"  group-by {opts.group_by}: {len(groups)} group(s)")
     for key, members in groups:
@@ -156,6 +186,14 @@ def run_merge_players(opts: MergePlayersOptions,  # noqa: C901 - orchestration
         result.exit_code = EXIT_FAIL if failures else EXIT_OK
         return result
 
+    zombie: dict[str, list] = {}
+    if opts.zombie_mod:
+        from valve_qc_merger.merge_players.sequences import load_replacements
+        for sex in ("male", "female"):
+            zombie[sex] = load_replacements(resource_path(ZOMBIE_SEQUENCES / sex))
+        reporter.log(f"  for zombie mod: {len(zombie['male'])} sequence(s) in the donor's "
+                     "slots and after them — a female and a male set, by each group's "
+                     "skeleton")
     textures = TextureOptions(max_size=opts.max_texture_size,
                               pack=opts.pack_textures, no_pack=opts.no_pack_texture)
     aggregate: dict[str, dict[str, object]] = {}
@@ -163,6 +201,11 @@ def run_merge_players(opts: MergePlayersOptions,  # noqa: C901 - orchestration
         reporter.check()
         reporter.progress(gnum, len(groups), key)
         gslug = _group_slug(key, gnum, opts.group_by)
+        replacements = None
+        if zombie:
+            sex = group_sex(members)
+            replacements = zombie[sex]
+            reporter.log(f"    {key}: the {sex} zombie-mod set")
         parts = parts_of(members)
         multi = len(parts) > 1
         for pnum, part in enumerate(parts, 1):
@@ -179,6 +222,7 @@ def run_merge_players(opts: MergePlayersOptions,  # noqa: C901 - orchestration
                     include_base=include_base, placeholder_globs=globs,
                     submodel_limit=opts.submodel_limit, textures=textures,
                     manifest_format=opts.manifest_format, write_manifest=True,
+                    replacements=replacements,
                 )
             except MergeError as exc:
                 reporter.log(f"error: merge failed ({stem}): {exc}")
@@ -201,6 +245,7 @@ def run_merge_players(opts: MergePlayersOptions,  # noqa: C901 - orchestration
                         [(m.name, m.directory, m.body_stems) for m in part]
                 gate = verify_players_part(
                     part_out, f"{stem}.qc", donor, skins,
+                    replacements=replacements,
                     placeholder_globs=globs, submodel_limit=opts.submodel_limit,
                     texture_count=report.textures,
                 )
@@ -219,3 +264,10 @@ def run_merge_players(opts: MergePlayersOptions,  # noqa: C901 - orchestration
 
 
 __all__ = ["MergePlayersOptions", "run_merge_players"]
+
+
+def run_merge_players(opts: MergePlayersOptions, reporter: Reporter | None = None) -> ServiceResult:
+    """merge-players with parts sized for the build's Max model size."""
+    from valve_qc_merger import limits
+    with limits.use(part_bytes=limits.part_bytes_for(opts.max_model_mb)):
+        return _run_merge_players(opts, reporter)

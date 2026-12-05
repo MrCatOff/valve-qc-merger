@@ -40,6 +40,10 @@ SPECS: dict[str, FieldSpec] = {
                     placeholder="e.g. v_knife, v_c4"),
     "manifest_format": _adv("Manifest format", "Format of the per-model manifest "
                             "(which weapon sits at which pev->body) the game plugin reads."),
+    "max_model_mb": _adv("Max model size (MB)", "Split the merge into models of at most this "
+                         "size each (estimated before compiling; the compile warns if one "
+                         "comes out bigger). Empty: under 16 MB, the client's limit.",
+                         placeholder="16"),
     "texture_budget": _adv("Textures per part", "Most textures one compiled part may hold "
                            "(the engine's hard cap is 100)."),
     "max_texture_size": _adv("Max texture size", "Downscale textures larger than this many "
@@ -111,6 +115,14 @@ SPECS: dict[str, FieldSpec] = {
                                           placeholder="*shield*"),
     "merge-players.include_base": _adv("Include the donor body", "Add the donor's own body "
                                        "as skin 0."),
+    "merge-players.zombie_mod": FieldSpec(
+        "For zombie mod", "Put the zombie-mod sequences in the donor's shield slots "
+        "(ref_aim_hammer, ref_shoot_m134… from storage/players_zombie), so the weapons "
+        "that use them animate the players. The shield sequences are gone then."),
+    "merge-players.valve_body": FieldSpec(
+        "Fit Valve's delta.lst (pev_body ≤ 255)", "Split the models so every skin's pev_body "
+        "stays 0–255: players get 8 bits in Valve's delta.lst, so the server needs no wider "
+        "one. Off: up to the 32 bits a widened delta.lst can give."),
     "merge-players.max_skins": _adv("Skins per part", "Most skins one output part may hold.",
                                     placeholder="no limit"),
     "merge-players.submodel_limit": _adv("Submodels per bodypart", "Stock studiomdl allows "

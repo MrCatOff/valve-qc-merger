@@ -81,6 +81,7 @@ def verify_players_part(
     placeholder_globs: tuple[str, ...] = DEFAULT_PLACEHOLDER_GLOBS,
     submodel_limit: int | None = None,
     texture_count: int = 0,
+    replacements: list | None = None,
 ) -> list[GateResult]:
     """Run every gate check for one emitted part; one row per check."""
     results: list[GateResult] = []
@@ -141,9 +142,12 @@ def verify_players_part(
     # sequences_canonical
     emitted_names = _SEQ_NAME_RE.findall(qc_text)
     donor_seq = donor_names_seq(donor.qc_text)
-    order_ok = emitted_names == donor_seq
-    placeholdered = [n for n in donor_seq
-                     if any(fnmatch(n, g) for g in placeholder_globs)]
+    swapped = {r.slot: r.name for r in replacements or []}  # For zombie mod
+    expected = [swapped.get(i, n) for i, n in enumerate(donor_seq)]
+    expected += [swapped[i] for i in sorted(swapped) if i >= len(donor_seq)]  # appended
+    order_ok = emitted_names == expected
+    placeholdered = [n for i, n in enumerate(donor_seq) if i not in swapped
+                     and any(fnmatch(n, g) for g in placeholder_globs)]
     voided_ok = all(
         (_seq_first_source(qc_text, name) or "").endswith(PLACEHOLDER_STEM)
         for name in placeholdered
@@ -151,7 +155,8 @@ def verify_players_part(
     results.append(GateResult(
         "sequences_canonical", order_ok and voided_ok,
         f"{len(emitted_names)} sequences, order "
-        + ("== donor" if order_ok else "!= donor")
+        + (("== donor" + (f" ({len(swapped)} for zombie mod)" if swapped else ""))
+           if order_ok else "!= donor")
         + ("" if voided_ok else "; a voided slot lost its placeholder"),
     ))
 

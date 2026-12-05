@@ -50,6 +50,12 @@ class MergePlayersCommand(Command):
                                  f"(repeatable; default {DEFAULT_PLACEHOLDER_GLOBS[0]!r})")
         parser.add_argument("--include-base", action="store_true",
                             help="include the donor body as skin 0")
+        parser.add_argument("--zombie-mod", action="store_true",
+                            help="put the zombie-mod sequences (storage/players_zombie: "
+                                 "hammer, m134…) in the donor's shield slots")
+        parser.add_argument("--valve-body", action="store_true",
+                            help="keep pev_body 0..255 (Valve's delta.lst gives players 8 "
+                                 "bits): parts split so, no delta.lst change on the server")
         parser.add_argument("--max-skins", type=int, metavar="N",
                             help="cap skins per output part")
         parser.add_argument("--submodel-limit", type=int, default=DEFAULT_SUBMODEL_LIMIT,
@@ -61,6 +67,9 @@ class MergePlayersCommand(Command):
                             default="ini", help="per-model manifest format")
         parser.add_argument("--texture-budget", type=int, default=TEXTURE_BUDGET,
                             help=f"max textures per part (default {TEXTURE_BUDGET})")
+        parser.add_argument("--max-model-mb", type=float, metavar="MB",
+                            help="split into models of at most MB megabytes each "
+                                 "(estimated; default: under 16)")
         parser.add_argument("--max-texture-size", type=int, metavar="N",
                             help="downscale staged textures larger than N (8-bit)")
         parser.add_argument("--pack-textures", action="store_true",
@@ -81,7 +90,8 @@ class MergePlayersCommand(Command):
 
 _CONFIG_DEFAULTS: dict[str, object] = {
     "name": "players", "group_by": "size", "proportion_tolerance": 2.0,
-    "placeholder_seq": [], "include_base": False, "max_skins": None,
+    "placeholder_seq": [], "include_base": False, "max_skins": None, "valve_body": False,
+    "zombie_mod": False,
     "submodel_limit": DEFAULT_SUBMODEL_LIMIT, "exclude": [],
     "manifest_format": "ini", "texture_budget": TEXTURE_BUDGET,
     "max_texture_size": None, "pack_textures": False, "no_pack_texture": [],

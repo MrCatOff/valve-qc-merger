@@ -63,3 +63,15 @@ def test_view_body_range() -> None:
     assert view_body_range([(None, one)] * 15) == 272  # over a view model's byte
     # shared hands: (N + 1) x 4
     assert view_body_range([(None, shared)] * 63, shared_hands=True) == 256
+
+
+def test_max_model_size_sets_the_part_budget() -> None:
+    from valve_qc_merger import limits
+    assert limits.part_bytes() == limits.PART_BYTES
+    assert limits.part_bytes_for(None) is None
+    assert limits.part_bytes_for(16) == limits.PART_BYTES  # the default, as before
+    ten = limits.part_bytes_for(10)
+    assert ten == 10 * 1024 * 1024 - limits.PART_MARGIN_BYTES
+    with limits.use(part_bytes=ten):
+        assert limits.part_bytes() == ten
+    assert limits.part_bytes() == limits.PART_BYTES  # restored

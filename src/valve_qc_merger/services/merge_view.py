@@ -90,6 +90,8 @@ class MergeViewOptions:
     max_decimation: float = 0.15  # --shared-hands: fold multi-part weapons
     skin_variants: bool = True  # each extra $texturegroup row -> <model>_skin<k>
     no_verify: bool = False
+    # compiled models of at most this many MB (None: under 16): parts split by it
+    max_model_mb: float | None = None
     dry_run: bool = False
     # stop once the parts are known: result.data["plan"], nothing written but
     # inventory.json (the studio's Plan button)
@@ -100,7 +102,7 @@ class MergeViewOptions:
     standalone_rejects: bool = True
 
 
-def run_merge_view(opts: MergeViewOptions, reporter: Reporter | None = None) -> ServiceResult:
+def _run_merge_view(opts: MergeViewOptions, reporter: Reporter | None = None) -> ServiceResult:
     """Merge every decompiled view-model under ``opts.models_dir``."""
     reporter = reporter or Reporter()
     result = ServiceResult()
@@ -555,3 +557,10 @@ def _merge_parts(
 
 
 __all__ = ["MergeViewOptions", "run_merge_view"]
+
+
+def run_merge_view(opts: MergeViewOptions, reporter: Reporter | None = None) -> ServiceResult:
+    """merge-view with parts sized for the build's Max model size."""
+    from valve_qc_merger import limits
+    with limits.use(part_bytes=limits.part_bytes_for(opts.max_model_mb)):
+        return _run_merge_view(opts, reporter)

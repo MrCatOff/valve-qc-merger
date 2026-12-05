@@ -23,7 +23,7 @@ from valve_qc_merger.merge_players.discovery import (
     donor_body_mesh,
     proportion_label,
 )
-from valve_qc_merger.merge_players.sequences import build_sequences
+from valve_qc_merger.merge_players.sequences import Replacement, build_sequences
 from valve_qc_merger.merge_players.skeleton import reduce_body
 from valve_qc_merger.merge_view.atlas import (
     TextureOptions,
@@ -140,6 +140,7 @@ def merge_players_part(
     textures: TextureOptions | None = None,
     manifest_format: str = "ini",
     write_manifest: bool = True,
+    replacements: list[Replacement] | None = None,
 ) -> MergeReport:
     """Write one merged players part; returns the budget report."""
     report = MergeReport()
@@ -235,9 +236,11 @@ def merge_players_part(
     # A representative member's bind lengths; every skin here shares the rig
     # (grouped by proportion), so the rebased animations fit all with no stretch.
     rep = max(models[0].body_meshes, key=lambda m: len(m.nodes)) if models else None
-    group_bind = bind_positions(rep) if rep is not None else None
+    # the lengths its own animations use, where they differ from its bind
+    group_bind = {**bind_positions(rep), **models[0].runtime} if rep is not None else None
     seq = build_sequences(donor, out_dir, placeholder_globs=placeholder_globs,
-                          bind_positions=group_bind)
+                          bind_positions=group_bind,
+                          replacements=replacements)
     report.sequences = len(seq.names)
     report.warnings.extend(seq.warnings)
 
