@@ -23,6 +23,7 @@ from __future__ import annotations
 
 import re
 import subprocess
+import tempfile
 from collections.abc import Iterator
 from contextlib import contextmanager
 from pathlib import Path
@@ -100,8 +101,11 @@ def studiomdl_submodels(studiomdl: str | Path | None) -> int:
     key = (str(path.resolve()), stat.st_size, stat.st_mtime)
     if key not in _cache:
         try:
-            run = subprocess.run([str(path)], capture_output=True, timeout=10,
-                                 stdin=subprocess.DEVNULL)
+            # in a throwaway folder: whatever it writes (the tests' fake
+            # compilers write their .mdl) stays out of the working directory
+            with tempfile.TemporaryDirectory() as scratch:
+                run = subprocess.run([str(path.resolve())], capture_output=True, timeout=10,
+                                     stdin=subprocess.DEVNULL, cwd=scratch)
             match = _BANNER.search(run.stdout + run.stderr)
             _cache[key] = int(match.group(1)) if match else STOCK_SUBMODELS
         except (OSError, subprocess.SubprocessError):

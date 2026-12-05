@@ -75,3 +75,15 @@ def test_max_model_size_sets_the_part_budget() -> None:
     with limits.use(part_bytes=ten):
         assert limits.part_bytes() == ten
     assert limits.part_bytes() == limits.PART_BYTES  # restored
+
+
+@pytest.mark.skipif(sys.platform == "win32", reason="POSIX shell script")
+def test_submodel_probe_writes_nothing_where_it_runs(tmp_path: Path, monkeypatch) -> None:
+    fake = tmp_path / "studiomdl"
+    fake.write_text("#!/bin/sh\nprintf 'IDST' > stray.mdl\n")
+    fake.chmod(fake.stat().st_mode | stat.S_IEXEC)
+    here = tmp_path / "here"
+    here.mkdir()
+    monkeypatch.chdir(here)
+    assert limits.studiomdl_submodels(fake) == limits.STOCK_SUBMODELS
+    assert list(here.iterdir()) == []
