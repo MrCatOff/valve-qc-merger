@@ -82,6 +82,11 @@ class Pose:
     turns: dict[str, np.ndarray] = field(default_factory=dict)
 
 
+# hands and fingers are not posed: they carry on from the forearm as the
+# model's bind has them — the poses' hands do not fit other rigs (the female
+# one has no fingers and bends the wrist 90 deg; the male one has mitten
+# fingers that curled two of five)
+_UNPOSED = re.compile(r"(?i)\b(hand|finger\d*)")
 POSED_FORWARD = np.array([0.0, -1.0, 0.0])  # SMD space: a model faces -Y
 POSES_DIR = Path("storage") / "poses"  # saved poses (tools/save_poses.py), shipped
 _FEMALE = re.compile(r"(?i)wom[ae]n|female|girl")
@@ -226,6 +231,10 @@ def _posed(scene: ModelScene, pose: Pose) -> tuple[np.ndarray, np.ndarray]:
         parent = scene.parents[b]
         name = scene.bone_names[b]
         frame = local[b] if parent < 0 else rot[parent] @ local[b]
+        if parent >= 0 and _UNPOSED.search(name):
+            rot[b] = frame
+            trans[b] = rot[parent] @ lengths[b] + trans[parent]
+            continue
         if name in pose.turns:  # turned from its bind as the pose turns it: the twist
             frame = pose.turns[name] @ bind_rot[b]
         elif parent < 0 and name in pose.root_turn:
@@ -261,8 +270,17 @@ def render_player(directory: Path, pose: Pose | None,
     else:
         rot, trans = scene.world(*scene.local_pose(0 if scene.sequences else None, 0.0))
     batches = [b for b in scene.visible_batches({}) if len(b.bones) >= 3]
-    parts = [(b, np.arange(len(b.bones) // 3)) for b in batches]
     skinned = [scene.skin(b, rot, trans) for b in batches]
+    parts = []
+    for b, (pos, _n) in zip(batches, skinned, strict=True):
+        # no faces of no area: a part collapsed to a point (buffclass19s4tr's,
+        # under its feet) set the frame and the model floated in it
+        corners = pos.reshape(-1, 3, 3)
+        area = np.linalg.norm(np.cross(corners[:, 1] - corners[:, 0],
+                                       corners[:, 2] - corners[:, 0]), axis=1)
+        parts.append((b, np.nonzero(area > 1e-6)[0]))
+    keep = [i for i, (_b, tris) in enumerate(parts) if len(tris)]
+    parts, skinned = [parts[i] for i in keep], [skinned[i] for i in keep]
     warnings: list[str] = []
     if not parts:
         return Preview(scene.name, np.zeros((options.height, options.width, 4), np.uint8),

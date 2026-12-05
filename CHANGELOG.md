@@ -86,6 +86,10 @@ downloads (CLI, Studio, studiomdl for Windows, macOS and Linux) are on its
   adds more. Posed models are seen along the model axis, as a shop shows
   them (a bind turned 30°, twctclass, no longer shows side on), with the bone
   lengths their animations have (twtrclass's legs).
+- Hands and fingers keep the model's own (straight) hand on the forearm — the
+  poses' did not fit other rigs (the female wrist bent 90°, the male mitten
+  fingers curled two of five); faces of no area no longer set the frame (a
+  part collapsed to a point left buffclass19s4tr floating).
 - The preview unites the skeletons of a model's meshes by bone name, as
   studiomdl does: a merge-players output without the donor's body failed
   to preview ("'Bip01 L Finger1' is not in list").
