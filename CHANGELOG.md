@@ -56,6 +56,15 @@ downloads (CLI, Studio, studiomdl for Windows, macOS and Linux) are on its
   `storage/players_zombie` (3.4 MB). `tools/save_player_anims.py
   tools/player_anims/male.json` (and `female.json`) rebuilds a set from its
   recipe.
+- The zombie-mod sets hold their head as CS does: CSO's heads stood upright
+  or raised (20–30° prouder than CS's in the aim). Each set, posture and
+  blend gets one turn of the head (in the neck's space) that makes its aim
+  look like our arctic's mean head, on every frame of the set — the motion
+  stays; the neck is left alone (the clavicles hang on it). A recipe's
+  `"align_head": true` (`tools/save_player_anims.py`).
+- Every part of a merge-players group takes the bone lengths of the group's
+  first model (each part took its own first before: the women's toes differed
+  by 2.5 units between parts).
 - **Fit Valve's delta.lst (pev_body ≤ 255)** for merge-players
   (`--valve-body`): the models split so every skin's pev_body stays 0–255,
   the 8 bits Valve's delta.lst gives players — no wider delta.lst needed on

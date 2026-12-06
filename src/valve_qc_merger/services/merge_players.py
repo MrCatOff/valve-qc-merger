@@ -223,6 +223,9 @@ def _run_merge_players(opts: MergePlayersOptions,  # noqa: C901 - orchestration
                     submodel_limit=opts.submodel_limit, textures=textures,
                     manifest_format=opts.manifest_format, write_manifest=True,
                     replacements=replacements,
+                    # one set of bone lengths for the whole group: its parts
+                    # (and banks made from them) animate alike
+                    lengths_from=parts[0][0],
                 )
             except MergeError as exc:
                 reporter.log(f"error: merge failed ({stem}): {exc}")

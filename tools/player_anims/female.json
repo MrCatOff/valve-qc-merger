@@ -1,5 +1,6 @@
 {
  "out": "storage/players_zombie/female",
+ "align_head": true,
  "sources": {
   "alin": "tmp/alin.mdl"
  },

@@ -141,8 +141,12 @@ def merge_players_part(
     manifest_format: str = "ini",
     write_manifest: bool = True,
     replacements: list[Replacement] | None = None,
+    lengths_from: PlayerModel | None = None,
 ) -> MergeReport:
-    """Write one merged players part; returns the budget report."""
+    """Write one merged players part; returns the budget report.
+    ``lengths_from``: the member whose bone lengths the animations take (the
+    group's first, so every part of a group has the same; default: the
+    part's first)."""
     report = MergeReport()
     skins: list[PlayerModel] = ([_donor_skin(donor)] if include_base else []) + models
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -235,9 +239,10 @@ def merge_players_part(
     # --- canonical sequence set + shared anims (rebased to THIS group's rig) --
     # A representative member's bind lengths; every skin here shares the rig
     # (grouped by proportion), so the rebased animations fit all with no stretch.
-    rep = max(models[0].body_meshes, key=lambda m: len(m.nodes)) if models else None
+    source = lengths_from or (models[0] if models else None)
+    rep = max(source.body_meshes, key=lambda m: len(m.nodes)) if source else None
     # the lengths its own animations use, where they differ from its bind
-    group_bind = {**bind_positions(rep), **models[0].runtime} if rep is not None else None
+    group_bind = {**bind_positions(rep), **source.runtime} if rep is not None else None
     seq = build_sequences(donor, out_dir, placeholder_globs=placeholder_globs,
                           bind_positions=group_bind,
                           replacements=replacements)

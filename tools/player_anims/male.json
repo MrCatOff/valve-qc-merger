@@ -1,5 +1,6 @@
 {
  "out": "storage/players_zombie/male",
+ "align_head": true,
  "sources": {
   "arctic": "tmp/arctic.mdl",
   "dominique": "tmp/dominique.mdl"

@@ -20,10 +20,13 @@ from __future__ import annotations
 import argparse
 import gzip
 import json
+import re
 import shutil
 import sys
 import tempfile
 from pathlib import Path
+
+import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
@@ -122,6 +125,86 @@ def _donor_ground() -> dict[str, float]:
             "crouch": _feet_z(parse_smd_file(anims / "crouch_idle.smd"))}
 
 
+HEAD = "Bip01 Head"
+_SET = re.compile(r"^(crouch|ref)_[A-Za-z0-9]+_(.+)$")
+
+
+def _world_rotations(smd: Smd, frame: int = 0) -> dict[str, np.ndarray]:
+    """World rotation of every bone at ``frame`` (rotations only)."""
+    from valve_qc_merger.studio.scene import euler_to_quat, quat_to_matrix
+    parent = {n.index: n.parent for n in smd.nodes}
+    name = {n.index: n.name for n in smd.nodes}
+    local = {p.bone: quat_to_matrix(euler_to_quat(np.array([tuple(p.rotation)])))[0]
+             for p in smd.frames[frame].poses}
+    world: dict[int, np.ndarray] = {}
+
+    def resolve(b: int) -> np.ndarray:
+        while b not in world:
+            chain = [b]
+            while parent[chain[-1]] >= 0 and parent[chain[-1]] not in world:
+                chain.append(parent[chain[-1]])
+            for c in reversed(chain):
+                rot = local.get(c, np.eye(3))
+                world[c] = rot if parent[c] < 0 else world[parent[c]] @ rot
+        return world[b]
+    return {name[b]: resolve(b) for b in name}
+
+
+def _mean_rotation(rotations: list[np.ndarray]) -> np.ndarray:
+    u, _s, vt = np.linalg.svd(sum(rotations))
+    if np.linalg.det(u @ vt) < 0:
+        u[:, -1] *= -1
+    return u @ vt
+
+
+def _stock_heads() -> dict[tuple[str, int], np.ndarray]:
+    """Where our arctic's head looks in its weapon sets' aims: the mean world
+    rotation of the head per posture (ref / crouch) and blend (0-8)."""
+    folder = DONOR_QC.parent
+    found: dict[tuple[str, int], list[np.ndarray]] = {}
+    for name, body in sequence_blocks(DONOR_QC.read_text(encoding="latin-1")):
+        m = _SET.match(name)
+        stems = re.findall(r'"([^"]+)"', body)
+        if not m or "_aim_" not in name or "shield" in name or len(stems) != 9:
+            continue
+        for blend, path in enumerate(stems):
+            smd = parse_smd_file(folder / f"{path.replace(chr(92), '/')}.smd")
+            found.setdefault((m.group(1), blend), []).append(_world_rotations(smd)[HEAD])
+    return {key: _mean_rotation(rots) for key, rots in found.items()}
+
+
+def _head_turn(aim: Smd, target: np.ndarray) -> np.ndarray:
+    """The turn, in the neck's space, that puts the head of ``aim`` (frame 0)
+    where ``target`` looks: CSO's heads stand 20-30 deg prouder than CS's."""
+    from valve_qc_merger.studio.scene import euler_to_quat, quat_to_matrix
+    world = _world_rotations(aim)
+    parent_name = {n.index: n.name for n in aim.nodes}[
+        next(n.parent for n in aim.nodes if n.name == HEAD)]
+    head = next(n.index for n in aim.nodes if n.name == HEAD)
+    local = quat_to_matrix(euler_to_quat(np.array([tuple(
+        next(p.rotation for p in aim.frames[0].poses if p.bone == head))])))[0]
+    neck = world[parent_name]
+    return neck.T @ target @ local.T
+
+
+def _turn_head(smd: Smd, turn: np.ndarray) -> Smd:
+    from valve_qc_merger.handswap.math3d import mat3_to_euler
+    from valve_qc_merger.models.geometry import Vector3
+    from valve_qc_merger.studio.scene import euler_to_quat, quat_to_matrix
+    head = next(n.index for n in smd.nodes if n.name == HEAD)
+
+    def turned(p: BonePose) -> BonePose:
+        local = quat_to_matrix(euler_to_quat(np.array([tuple(p.rotation)])))[0]
+        return BonePose(p.bone, p.position, Vector3(*mat3_to_euler(turn @ local)))
+    return Smd(nodes=smd.nodes, triangles=smd.triangles, frames=[
+        Frame(f.time, tuple(turned(p) if p.bone == head else p for p in f.poses))
+        for f in smd.frames])
+
+
+def _degrees(rotation: np.ndarray) -> float:
+    return float(np.degrees(np.arccos(np.clip((np.trace(rotation) - 1) / 2, -1, 1))))
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("recipe", type=Path)
@@ -133,6 +216,9 @@ def main(argv: list[str] | None = None) -> int:
     keep = _donor_bones()
     ground = _donor_ground()
     moved: list[str] = []
+    heads = _stock_heads() if recipe.get("align_head") else None
+    turns: dict[tuple[str, str, int], np.ndarray] = {}
+    turned: dict[str, float] = {}
     shutil.rmtree(out, ignore_errors=True)
     (out / "anims").mkdir(parents=True)
     entries = []
@@ -150,6 +236,9 @@ def main(argv: list[str] | None = None) -> int:
             else:
                 slot = int(item["slot"])
             lines = []
+            anim_lines = [r.strip() for r in blocks[source][name].splitlines()
+                          if r.strip().startswith('"')]
+            blend = -1
             for raw in blocks[source][name].splitlines():
                 line = raw.strip()
                 if not line:
@@ -158,6 +247,22 @@ def main(argv: list[str] | None = None) -> int:
                     stem = line.strip('"').replace("\\", "/").split("/")[-1]
                     smd = _keep_bones(parse_smd_file(folders[source] / "anims" / f"{stem}.smd"),
                                       keep)
+                    blend += 1
+                    m = _SET.match(name)
+                    aim_name = f"{m.group(1)}_aim_{m.group(2)}" if m else ""
+                    if heads is not None and aim_name in blocks[source]:
+                        # the head looks as in CS: one turn per set, posture and
+                        # blend (from the aim), on every frame — the motion stays
+                        b = blend if len(anim_lines) == 9 else 4
+                        key = (source, aim_name, b)
+                        if key not in turns:
+                            aim_stems = re.findall(r'"([^"]+)"', blocks[source][aim_name])
+                            aim_path = aim_stems[min(b, len(aim_stems) - 1)].replace("\\", "/")
+                            aim = _keep_bones(parse_smd_file(
+                                folders[source] / "anims" / f"{aim_path.split('/')[-1]}.smd"), keep)
+                            turns[key] = _head_turn(aim, heads[(m.group(1), b)])
+                        smd = _turn_head(smd, turns[key])
+                        turned[m.group(2)] = max(turned.get(m.group(2), 0.0), _degrees(turns[key]))
                     posture = "crouch" if target.startswith("crouch") else "stand"
                     before = _feet_z(smd)
                     smd = _grounded(smd, ground[posture])
@@ -178,6 +283,9 @@ def main(argv: list[str] | None = None) -> int:
     if moved:
         print(f"grounded {len(moved)} SMD(s) (feet onto ours): " + ", ".join(moved[:6])
               + (" …" if len(moved) > 6 else ""))
+    if turned:
+        print("heads turned as in CS (max deg per set): "
+              + ", ".join(f"{k} {v:.0f}" for k, v in sorted(turned.items())))
     appended = sum(1 for e in entries if e["slot"] >= len(donor_names))
     print(f"{out}: {len(entries)} sequences, {len(donor_names) + appended} in all")
     return 0
