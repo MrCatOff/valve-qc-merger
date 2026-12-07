@@ -6,6 +6,8 @@ downloads (CLI, Studio, studiomdl for Windows, macOS and Linux) are on its
 
 ## [Unreleased]
 
+## [0.24.0] - 2026-12-07
+
 ### Merge-v
 - **Hand skins are never packed into an atlas**: halved into a 256 tile, the
   dark outline painted round each UV island blended across the seams and left
